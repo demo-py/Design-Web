@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biểu mẫu HTML | Web Design</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><nav aria-label="Trang chủ"><a href="../../index.html">Web Design</a></nav></header>
+  <main class="container">
+    <h1>Biểu mẫu HTML</h1>
+    <p>Ví dụ kiểm tra dữ liệu trong trình duyệt. Dữ liệu không được gửi đến máy chủ.</p>
+    <form id="demo-form">
+      <label for="name">Họ tên</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button type="submit" disabled>Kiểm tra</button>
+      <noscript>Cần bật JavaScript để chạy ví dụ này.</noscript>
+      <p id="form-result" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>
