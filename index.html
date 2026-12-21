@@ -3,20 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Web Design | Bài thực hành</title>
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/main.js" defer></script>
+  <title>Bài thực hành | Web Design</title>
+  <link rel="icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script defer src="Config/config.js"></script>
+  <script defer src="Routes/web.js"></script>
+  <script defer src="assets/js/catalog.js"></script>
 </head>
 <body>
-  <header class="site-header"><nav aria-label="Trang chủ"><a href="index.html">Web Design</a></nav></header>
-  <main class="container">
-    <h1>Bài thực hành Web Design</h1>
-    <p>Chọn một bài để xem ví dụ.</p>
-    <ul class="lesson-list">
-      <li><a href="exercises/html-basics/index.html">HTML cơ bản</a></li>
-      <li><a href="exercises/css-basics/index.html">CSS cơ bản</a></li>
-      <li><a href="exercises/forms/index.html">Biểu mẫu HTML</a></li>
-    </ul>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/images/logo.svg" alt="" width="40" height="40">Web Design</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="index.html" aria-current="page">Bài thực hành</a>
+        <a href="Examples/index.html">Nhật ký học tập</a>
+      </nav>
+      <a class="button" href="Examples/index.html#new"><span aria-hidden="true">＋</span> Ghi giờ học</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker"><span aria-hidden="true">&lt;/&gt;</span> Góc thực hành</p>
+        <h1>Thiết kế web</h1>
+        <p>Học HTML, CSS và JavaScript qua từng bài tập nhỏ.<br> Ghi lại thời gian thực hành của bạn mỗi ngày.</p>
+      </div>
+      <img src="assets/images/studio.svg" alt="" width="460" height="260">
+    </section>
+    <section aria-labelledby="heading">
+      <div class="heading">
+        <h2 id="heading">Bài thực hành</h2>
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" aria-label="Tìm bài thực hành" type="search" placeholder="Tìm bài thực hành…">
+        </label>
+      </div>
+      <div class="cards" id="lessons"></div>
+      <template id="card">
+        <a class="card">
+          <div class="cover"><span class="number"></span><img alt="" width="240" height="140"></div>
+          <div class="copy">
+            <h3></h3><p></p>
+            <span class="open">Mở bài học <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </template>
+      <p id="result" role="status"></p>
+      <noscript>Bật JavaScript để tìm bài hoặc mở trực tiếp
+        <a href="exercises/html-basics/index.html">HTML</a>,
+        <a href="exercises/css-basics/index.html">CSS</a>,
+        <a href="exercises/forms/index.html">Biểu mẫu</a>.
+      </noscript>
+    </section>
   </main>
 </body>
 </html>

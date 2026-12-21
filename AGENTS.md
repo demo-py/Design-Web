@@ -2,6 +2,8 @@
 
 ## Phạm vi
 - Mỗi thư mục `exercises/<ten-bai>/` là một bài thực hành độc lập. Xác định bài đang làm từ yêu cầu trước khi chỉnh sửa.
+- Khi thêm bài, cập nhật danh mục trong `Config/config.js` và kiểm tra liên kết do `Routes/web.js` tạo từ cả trang chủ lẫn nhật ký.
+- Bài tổng hợp Nhật ký học tập nằm trong `Examples/`. Đọc `REQUIREMENTS.md` và `Examples/README.md` trước khi sửa. Khi thay đổi logic tính giờ, cập nhật dữ liệu thử liên quan và chạy `node --test tests/workflow.test.cjs`.
 - Đọc hướng dẫn và tài liệu liên quan trong `docs/` và thư mục bài (nếu có) trước khi viết mã.
 - Giữ mã và hình ảnh riêng của bài trong thư mục bài. Chỉ chia sẻ tài nguyên dùng chung qua `assets/`. Không phụ thuộc vào bài thực hành khác.
 - Giữ nguyên thay đổi của người khác và tránh sửa bài ngoài phạm vi yêu cầu.
