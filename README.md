@@ -126,6 +126,7 @@ Design-Web/
 ├── .gitignore
 ├── AGENTS.md
 ├── AI_USAGE.md
+├── markdown.md
 ├── README.md
 ├── REQUIREMENTS.md
 ├── Rule.md
@@ -150,3 +151,5 @@ node --test tests/workflow.test.cjs
 Xem [tiêu chí kiểm tra bản demo](REQUIREMENTS.md), [các bước thử trên trình duyệt](Examples/README.md) và [quy tắc làm việc](AGENTS.md).
 
 Xem thêm [Rule.md](Rule.md) và [AI_USAGE.md](AI_USAGE.md) để tra cứu quy tắc và nhật ký sử dụng AI.
+
+Theo dõi phần trăm hoàn thành của từng thành viên trong [markdown.md](markdown.md).
