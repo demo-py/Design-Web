@@ -1,8 +1,10 @@
 # TSH-AI-02 · Gán nhãn mô tả cho khách hàng
 
-**Bản nháp 0.1 · TV5 chuẩn bị.** Xem [manifest](dataset_manifest.json) và [protocol](../../experiment_protocol.md). Phải có quyền sử dụng dữ liệu trước khi thu thập. Chỉ xử lý trong hệ thống nội bộ, lưu mã tham chiếu thay cho nội dung khách hàng trong hồ sơ Git.
+**Bản nháp 0.2 · TV5 chuẩn bị.** Xem [manifest](dataset_manifest.json) và [protocol](../../experiment_protocol.md). Phải có quyền sử dụng dữ liệu trước khi thu thập. Chỉ xử lý trong hệ thống nội bộ, lưu mã tham chiếu thay cho nội dung khách hàng trong hồ sơ Git.
 
 ## Đơn vị và quy trình
+
+Ghi `source_status` cho từng đầu vào. Dùng `ok` khi đủ căn cứ nhất quán, `missing` khi thiếu căn cứ và `conflicting` khi có nguồn mâu thuẫn. Nếu cùng thiếu và mâu thuẫn, chọn conflicting để chỉ đếm một lần. Không suy ngược từ quyết định warn hoặc abstain. Xem [hướng dẫn kiểm kê](../README.md).
 
 Một `input_id` liên kết dòng nháp, ghi chú và task ở thời điểm `as_of` với mô tả đã được người phụ trách duyệt hoặc quyết định cảnh báo, từ chối. Đặt hạn chờ xác nhận vào `label_horizon`. Không dùng câu trả lời đã duyệt làm đầu vào dự đoán.
 

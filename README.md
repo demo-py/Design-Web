@@ -2,7 +2,7 @@
 
 **Timesheets (TSH)** là phân hệ nhân sự của ERP.Core giúp doanh nghiệp ghi nhận thời gian thực tế theo nhân viên, dự án và công việc. Nhân viên nộp bảng giờ theo kỳ, quản lý xét duyệt từng dòng và bộ phận lập hóa đơn tiếp nhận phần giờ đủ điều kiện tính phí.
 
-**Bài làm Laravel tuần 1** nằm trong [Modules/Timesheets](Modules/Timesheets/README.md). Phần đầu của TSH-MF-01 cho phép nhân viên chọn công việc theo phân công, lưu giờ nháp và xem tổng theo ngày. Xem [hướng dẫn chạy trên ERP.Core](Modules/Timesheets/README.md) và [phạm vi triển khai](Modules/Timesheets/CUSTOMIZATION.md). Bộ đếm, phê duyệt, điều chỉnh, bàn giao và hai mô hình AI vẫn đang chờ triển khai.
+**Bài làm Laravel tuần 1** nằm trong [Modules/Timesheets](Modules/Timesheets/README.md). Phần đầu của TSH-MF-01 cho phép nhân viên chọn công việc theo phân công, lưu giờ nháp và xem tổng theo ngày. Xem [hướng dẫn chạy trên ERP.Core](Modules/Timesheets/README.md) và [phạm vi triển khai](Modules/Timesheets/CUSTOMIZATION.md). Đã bổ sung [thiết kế 10 bảng](Modules/Timesheets/docs/erd.md), kiểm tra quyền duyệt theo dự án và [công cụ chuẩn bị dữ liệu](Modules/Timesheets/AI/README.md). Xem [bảng tiến độ T001–T025](docs/timesheets/tuan-1.md) để phân biệt kết quả kỹ thuật với phê duyệt G0–G1.
 
 **Bản demo Web Design** vẫn chạy độc lập tại [Nhật ký học tập](Examples/index.html). Đây là bài web tĩnh sử dụng dữ liệu riêng trên trình duyệt.
 

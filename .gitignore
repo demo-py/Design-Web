@@ -7,3 +7,7 @@ node_modules/
 .env.*
 !.env.example
 /.timesheets-test/
+/Modules/Timesheets/AI/**/.private/
+/Modules/Timesheets/AI/**/.prepared/
+/Modules/Timesheets/AI/**/*.jsonl
+/Modules/Timesheets/**/__pycache__/

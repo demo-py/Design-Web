@@ -3,6 +3,7 @@
 namespace Modules\Timesheets\Services;
 
 use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -24,8 +25,11 @@ final class DraftEntries
         $day = $data['day'];
         $start = $this->minutes($data['start']);
         $end = $this->minutes($data['end']);
-        if ($end <= $start) {
-            throw ValidationException::withMessages(['end' => 'Giờ kết thúc phải sau giờ bắt đầu trong cùng ngày.']);
+        if ($end < $start) {
+            $end += 1440;
+        }
+        if ($end === $start || $end - $start > TimePolicy::DAILY_LIMIT) {
+            throw ValidationException::withMessages(['end' => 'Thời lượng phải lớn hơn 0 và tối đa 12 giờ.']);
         }
 
         DB::transaction(function () use ($user, $data, $day, $start, $end) {
@@ -64,10 +68,28 @@ final class DraftEntries
                 throw ValidationException::withMessages(['day' => 'Kỳ đã khóa hoặc chưa xác định được kỳ mở duy nhất. Hãy kiểm tra lại ngày.']);
             }
 
-            // Half-open intervals allow 09:00–10:00 followed by 10:00–10:45.
-            if ($this->forDay($user, $day)->where('start_minute', '<', $end)
-                ->where('end_minute', '>', $start)->lockForUpdate()->first()) {
-                throw ValidationException::withMessages(['start' => 'Khoảng giờ trùng với một dòng đã ghi. Hãy chọn giờ khác.']);
+            // Compare [start, end) on a common axis, even on either side of a week boundary.
+            $previousDay = Carbon::parse($day)->subDay()->toDateString();
+            $nextDay = Carbon::parse($day)->addDay()->toDateString();
+            $nearby = DB::table('tsh_entries')->where('user_id', $user)
+                ->whereBetween('work_date', [$previousDay, $nextDay])
+                ->lockForUpdate()->get(['work_date', 'start_minute', 'end_minute']);
+            $minutes = $end - $start;
+            foreach ($nearby as $row) {
+                $offset = match ($row->work_date) {
+                    $previousDay => -1440,
+                    $nextDay => 1440,
+                    default => 0,
+                };
+                if ($row->start_minute + $offset < $end && $row->end_minute + $offset > $start) {
+                    throw ValidationException::withMessages(['start' => 'Khoảng giờ trùng với một dòng đã ghi. Hãy chọn giờ khác.']);
+                }
+                if ($offset === 0) {
+                    $minutes += $row->end_minute - $row->start_minute;
+                }
+            }
+            if ($minutes > TimePolicy::DAILY_LIMIT) {
+                throw ValidationException::withMessages(['end' => 'Tổng giờ của ngày bắt đầu không được vượt 12 giờ.']);
             }
 
             $now = now();

@@ -8,7 +8,7 @@
 </head>
 <body>
 @php
-    $clock = static fn ($n) => sprintf('%02d:%02d', intdiv($n, 60), $n % 60);
+    $clock = static fn ($n) => sprintf('%02d:%02d', intdiv($n, 60) % 24, $n % 60).($n >= 1440 ? ' (+1 ngày)' : '');
     $duration = static fn ($n) => $n < 60 ? $n.' phút' : intdiv($n, 60).' giờ'.($n % 60 ? ' '.($n % 60).' phút' : '');
 @endphp
 <header><nav class="wrap" aria-label="Điều hướng">
@@ -54,6 +54,7 @@
                         <label>Bắt đầu<input type="time" name="start" required value="{{ old('start') }}"></label>
                         <label>Kết thúc<input type="time" name="end" required value="{{ old('end') }}"></label>
                     </div>
+                    <small>Giờ kết thúc sớm hơn được tính sang hôm sau. Tối đa 12 giờ theo ngày bắt đầu.</small>
                     <label>Mô tả công việc<textarea name="description" rows="3" required maxlength="500" placeholder="Bạn đã làm gì trong khoảng giờ này?">{{ old('description') }}</textarea></label>
                     <label>Loại giờ
                         <select name="billable" required>

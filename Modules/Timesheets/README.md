@@ -1,6 +1,6 @@
 # Bảng giờ cá nhân trên ERP.Core
 
-Tuần 1 có bản thử **TSH-MF-01** và [12 quy tắc nghiệp vụ](CUSTOMIZATION.md). Xem [đề cương G0–G1](experiment_protocol.md), [nhãn AI-01](AI/AI-01/labeling_guide.md) và [nhãn AI-02](AI/AI-02/labeling_guide.md). Các manifest là khung chưa có dữ liệu.
+Tuần 1 có bản thử **TSH-MF-01**, kiểm tra quyền duyệt MF-03, [ERD 10 bảng](docs/erd.md), [ma trận kiểm thử](Tests/test-matrix.md), [công cụ kiểm kê AI](AI/README.md) và [12 quy tắc nghiệp vụ](CUSTOMIZATION.md). Xem [đề cương G0–G1](experiment_protocol.md), [nhãn AI-01](AI/AI-01/labeling_guide.md) và [nhãn AI-02](AI/AI-02/labeling_guide.md). Các manifest là khung chưa có dữ liệu.
 
 Nhóm giữ nguyên `Config/config.php`, `REQUIREMENTS.md` và bốn tệp `Examples/` từ [ERP.Core tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/tree/1cc701cd7e665cac809556e568fd24106a5cdff3). Các liên kết đi ra ngoài module trong tài liệu gốc được hiểu theo cây ERP.Core tại commit đó. Route chính mở bảng giờ cá nhân, bộ ví dụ vẫn nằm tại `/modules/timesheets/examples`. Nhóm chỉ lưu module và tài liệu của nhóm vào Git, không lưu bản sao môi trường Laravel.
 
@@ -25,7 +25,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Cài thư viện Laravel thất bại.' }
 
 ## Kiểm tra lại từ gốc repo nhóm
 
-Đồng bộ module vào bản chạy thử mỗi lần sửa. Chỉ chỉnh mã ở `Modules/Timesheets/` của nhóm. Dùng bản chạy thử mới nếu xóa hoặc đổi tên tệp để tránh giữ lại mã cũ.
+Đồng bộ module vào bản chạy thử mỗi lần sửa. Giữ dữ liệu thật ngoài repo và ngoài thư mục chạy thử. Chỉ chỉnh mã ở `Modules/Timesheets/` của nhóm. Dùng bản chạy thử mới nếu xóa hoặc đổi tên tệp để tránh giữ lại mã cũ.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -36,11 +36,13 @@ Push-Location ./.timesheets-test
 try {
     php Modules/Timesheets/Tests/verify.php
     if ($LASTEXITCODE -ne 0) { throw 'Kiểm tra thất bại.' }
+    php Modules/Timesheets/Tests/approval-access.php
+    if ($LASTEXITCODE -ne 0) { throw 'Kiểm tra duyệt thất bại.' }
     php artisan route:list --path=modules/timesheets
 } finally { Pop-Location }
 ```
 
-Kết quả mong đợi là `27 checks passed.` và 10 route. Không cần seed hoặc migrate để chạy verify.
+Kết quả mong đợi là `43 checks passed.`, `19 checks passed.` và 11 route. Không cần seed hoặc migrate để chạy verify.
 
 ## Chạy thử giao diện
 
@@ -53,11 +55,11 @@ php Modules/Timesheets/Tests/seed-local.php
 php artisan serve --host=127.0.0.1 --port=8196
 ```
 
-Mở [/modules/timesheets](http://127.0.0.1:8196/modules/timesheets). Đăng nhập bằng tài khoản thử do lệnh seed vừa in. Mỗi lần chạy tạo một tài khoản riêng, ba phân công mẫu và một kỳ mở trong tháng hiện tại. Chỉ chạy seed trên cơ sở dữ liệu thử riêng. Không có dữ liệu thử thì giao diện sẽ báo chưa có phân công. Bài thực hành ERP cũ vẫn ở `/modules/timesheets/examples`.
+Mở [/modules/timesheets](http://127.0.0.1:8196/modules/timesheets). Đăng nhập bằng tài khoản thử do lệnh seed vừa in. Mỗi lần chạy tạo hai tài khoản thử, ba phân công trên hai dự án, một kỳ mở tuần hiện tại và một kỳ khóa tuần trước. Chỉ chạy seed trên cơ sở dữ liệu thử riêng. Không có dữ liệu thử thì giao diện sẽ báo chưa có phân công. Bài thực hành ERP cũ vẫn ở `/modules/timesheets/examples`.
 
 ## Cách kiểm chứng
 
-1. Chọn một ngày trong tháng hiện tại. Lưu công việc đầu tiên từ 09:00 đến 10:00, chọn có thể tính phí.
+1. Chọn một ngày trong tuần hiện tại. Lưu công việc đầu tiên từ 09:00 đến 10:00, chọn có thể tính phí.
 2. Thử lưu công việc khác từ 09:59 đến 10:45. Hệ thống phải báo trùng và giữ tổng một giờ.
 3. Đổi thành 10:00–10:45, chọn nội bộ. Tổng ngày phải là 1 giờ 45 phút, trong đó 1 giờ có thể tính phí và 45 phút nội bộ.
 4. Đổi sang ngày trống rồi quay lại. Chỉ hai dòng đã lưu xuất hiện ở ngày ban đầu.

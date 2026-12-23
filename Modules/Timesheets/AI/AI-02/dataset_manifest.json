@@ -27,13 +27,14 @@
   "dataset": {
     "version": null,
     "unit": "reviewed_note_comment_pair",
-    "schema_version": "draft-0.1",
+    "schema_version": "draft-0.2",
     "schema": {
       "input_id": "string",
       "group_id": "string",
       "as_of": "datetime",
       "entry_ref": "string",
       "source_refs": "string[]",
+      "source_status": "ok|missing|conflicting",
       "claim_spans": "array of {claim_id,source_ref,start,end}",
       "decision": "answer|warn|abstain|unknown",
       "comment_ref": "string|null",

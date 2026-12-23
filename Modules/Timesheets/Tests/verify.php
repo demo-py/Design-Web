@@ -1,45 +1,13 @@
 <?php
 // From a development checkout of ERP.Core: php Modules/Timesheets/Tests/verify.php
 use App\Models\User;
-use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Spatie\Permission\Models\Permission;
+use Modules\Timesheets\Services\TimePolicy;
 
-if (PHP_SAPI !== 'cli') {
-    exit(1);
-}
-
-$root = dirname(__DIR__, 3);
-require $root.'/vendor/autoload.php';
-$app = require $root.'/bootstrap/app.php';
-// Switch stores before the permission service captures its cache repository.
-$app->afterBootstrapping(Illuminate\Foundation\Bootstrap\LoadConfiguration::class, function () {
-    config(['cache.default' => 'array', 'session.driver' => 'array']);
-});
-$app->instance('request', Request::create('http://localhost'));
-$kernel = $app->make(Kernel::class);
-$kernel->bootstrap();
-$app->instance('env', 'testing');
-config([
-    'app.key' => 'base64:'.base64_encode(random_bytes(32)),
-    'database.default' => 'tsh_test',
-    'database.connections.tsh_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'foreign_key_constraints' => true],
-    'hashing.bcrypt.rounds' => 4,
-]);
-
-$checks = 0;
-function check(bool $condition, string $label): void
-{
-    global $checks;
-    if (!$condition) {
-        throw new RuntimeException('FAIL: '.$label);
-    }
-    $checks++;
-    echo "OK  $label\n";
-}
+require __DIR__.'/bootstrap.php';
 
 function visit(?User $user, array $payload = [], string $query = ''): \Symfony\Component\HttpFoundation\Response
 {
@@ -53,27 +21,6 @@ function visit(?User $user, array $payload = [], string $query = ''): \Symfony\C
     return $kernel->handle($request);
 }
 
-check(DB::connection()->getDatabaseName() === ':memory:', 'isolated test DB');
-foreach (glob($root.'/database/migrations/2026_12_14_00000[012]_*.php') as $file) {
-    (require $file)->up();
-}
-$migration = require dirname(__DIR__).'/Database/Migrations/2026_12_23_000001_create_timesheet_drafts.php';
-$migration->up();
-
-$person = fn ($name) => User::create(['name' => $name, 'email' => $name.'@example.test', 'password' => Str::random(32)]);
-$owner = $person('owner');
-$other = $person('other');
-$permission = Permission::create(['name' => 'access Timesheets', 'guard_name' => 'web']);
-$owner->givePermissionTo($permission);
-$assignment = [
-    'company_ref' => 'C1', 'project_ref' => 'P1', 'project_name' => 'Shop',
-    'task_name' => 'CSS', 'valid_from' => '2026-12-01', 'valid_until' => '2026-12-31',
-];
-foreach ([[$owner, 'A'], [$owner, 'B'], [$other, 'C']] as [$user, $task]) {
-    DB::table('tsh_assignments')->insert($assignment + ['user_id' => $user->id, 'task_ref' => $task]);
-}
-$period = ['company_ref' => 'C1', 'starts_on' => '2026-12-01', 'ends_on' => '2026-12-30', 'status' => 'open'];
-DB::table('tsh_periods')->insert($period);
 $data = [
     'day' => '2026-12-23', 'assignment' => '1:1', 'start' => '09:00', 'end' => '10:00',
     'description' => '<b>Private</b>', 'billable' => '1', 'request_id' => (string) Str::uuid(),
@@ -102,9 +49,9 @@ foreach ([
     check(visit($owner, $change($changes))->getStatusCode() === 422, $label);
 }
 $next = $change(['start' => '10:00', 'end' => '10:45', 'billable' => '0']);
-DB::table('tsh_periods')->update(['status' => 'locked']);
+DB::table('tsh_periods')->where('id', $period)->update(['status' => 'locked']);
 check(visit($owner, $next)->getStatusCode() === 422, 'locked period');
-DB::table('tsh_periods')->update(['status' => 'open']);
+DB::table('tsh_periods')->where('id', $period)->update(['status' => 'open']);
 check(visit($owner, $next)->getStatusCode() === 302, 'adjacent interval allowed');
 check(DB::table('tsh_entries')->count() === 2 && DB::table('tsh_events')->count() === 2, 'no duplicate drafts or events');
 $page = visit($owner, [], $day);
@@ -114,10 +61,45 @@ foreach (['1 giờ 45 phút', '1 giờ', '45 phút'] as $total) {
 }
 check(!str_contains(visit($other, [], $day)->getContent(), 'Private'), 'private to owner');
 check(!str_contains(visit($owner, [], '?day=2026-12-24')->getContent(), 'Private'), 'filter by day');
+check(visit($owner, $change(['day' => '2026-12-16']))->getStatusCode() === 422, 'previous week locked');
+foreach ([
+    ['2026-12-23', '10:45', '21:00', 302], // 105 + 615 = 720
+    ['2026-12-23', '21:00', '21:01', 422],
+    ['2026-12-24', '23:00', '01:00', 302],
+    ['2026-12-25', '00:59', '01:30', 422],
+    ['2026-12-25', '01:00', '02:00', 302],
+    ['2026-12-27', '00:00', '00:30', 302],
+    ['2026-12-26', '23:00', '00:01', 422],
+] as [$date, $start, $end, $expected]) {
+    $post = $change(['day' => $date, 'start' => $start, 'end' => $end]);
+    check(visit($owner, $post)->getStatusCode() === $expected, "$date $start - $end");
+}
+check(DB::table('tsh_entries')->where('work_date', '2026-12-24')->value('end_minute') === 1500, 'night shift anchored');
+check(TimePolicy::week('2026-12-27') === [
+    'starts_on' => '2026-12-21', 'ends_on' => '2026-12-27',
+    'remind_submit' => '2026-12-28', 'remind_approve' => '2026-12-30',
+], 'weekly reminders');
+foreach ([1 => 15, 900 => 15, 901 => 30] as $seconds => $expected) {
+    check(TimePolicy::timerMinutes($seconds) === $expected, "round $seconds seconds");
+}
+$timer = [
+    'run_id' => (string) Str::uuid(), 'user_id' => $owner->id, 'assignment_id' => 1, 'assignment_version' => 1,
+    'started_at' => '2026-12-23 01:00:00', 'work_date' => '2026-12-23', 'timezone' => 'Asia/Ho_Chi_Minh',
+];
+$runs = DB::table('tsh_timer_runs');
+$runs->insert($timer);
+$second = ['run_id' => (string) Str::uuid()] + $timer;
+checkUnique('tsh_timer_runs', $second);
+$runs->insert(['user_id' => $other->id, 'assignment_id' => 3, 'run_id' => (string) Str::uuid()] + $timer);
+(clone $runs)->where('run_id', $timer['run_id'])->update([
+    'status' => 'stopped', 'slot' => $timer['run_id'], 'stopped_at' => '2026-12-23 01:15:00', 'rounded_minutes' => 15,
+]);
+$runs->insert($second);
+check($runs->where('status', 'running')->count() === 2, 'release slot and run independently');
+
 DB::table('tsh_assignments')->where('id', 1)->update(['active' => false]);
 check(visit($owner, $change(['start' => '11:00', 'end' => '12:00']))->getStatusCode() === 403, 'revoked assignment');
 DB::table('system_modules')->insert(['code' => 'Timesheets', 'label' => 'Timesheets', 'enabled' => false]);
 check(visit($owner, [], $day)->getStatusCode() === 404, 'module disabled');
-$migration->down();
-check(!Illuminate\Support\Facades\Schema::hasTable('tsh_entries'), 'rollback');
+rollbackModule();
 echo "$checks checks passed.\n";

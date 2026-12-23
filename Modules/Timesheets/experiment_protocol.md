@@ -19,6 +19,8 @@
 - Hai người chấm độc lập ≥20% mẫu kiểm tra có nhãn chủ quan. Báo cáo tỷ lệ đồng thuận, bất đồng, kết luận phân xử và phân bố theo nhóm. Người đánh giá xác nhận tập test. Kiểm tra trùng ID, nội dung, biến thể, thông tin tương lai và nguồn dùng chung giữa hai tác vụ.
 - Ghi mã phiên bản và SHA-256 của bộ dữ liệu, danh sách ID mỗi tập và tập ứng viên AI-01 trong manifest tương ứng. Quy ước tệp ID UTF-8, mỗi dòng một ID ẩn danh duy nhất theo thứ tự tăng, xuống dòng LF. Đối chiếu lại checksum khi tái lập. Các trường `null` biểu thị chưa xác minh.
 
+[Công cụ kiểm kê](AI/README.md) dùng group_id, tách theo các khối thời gian không giao nhau ở AI-01 và thứ tự hash nhóm ở AI-02. Chỉ số thiếu nguồn dựa vào source_status do người rà soát xác nhận. Kết quả tự động kiểm tra ID trong từng tác vụ. Người phụ trách vẫn phải rà nội dung, giao nguồn liên tác vụ, hạn quan sát và quyền từng bản ghi.
+
 ## 2. Thiết kế so sánh trước huấn luyện
 
 | Thành phần | AI-01 | AI-02 |
