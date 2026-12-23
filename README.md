@@ -86,40 +86,51 @@ Truy cập [Nhật ký học tập trên máy](http://127.0.0.1:8000/Examples/in
 
 ```text
 Design-Web/
-├── index.html                  # Trang chủ
-├── README.md                   # Tổng quan và hướng dẫn
-├── REQUIREMENTS.md             # Yêu cầu bản demo
-├── AGENTS.md                   # Quy tắc làm việc
 ├── Config/
-│   └── config.js               # Danh mục bài thực hành
-├── Routes/
-│   └── web.js                  # Đường dẫn bài học
+│   └── config.js
 ├── Examples/
-│   ├── index.html              # Màn hình ghi giờ Timesheets
-│   ├── journal.css             # Giao diện nhật ký
-│   ├── journal.js              # Xử lý biểu mẫu và lưu dữ liệu
-│   ├── workflow.js             # Kiểm tra và tính thời lượng
-│   ├── fixtures.json           # Dữ liệu kiểm thử
-│   └── README.md               # Kịch bản thực hành
+│   ├── README.md
+│   ├── fixtures.json
+│   ├── index.html
+│   ├── journal.css
+│   ├── journal.js
+│   └── workflow.js
+├── Routes/
+│   └── web.js
 ├── assets/
 │   ├── css/
-│   │   ├── site.css            # Giao diện trang chủ và nhật ký
-│   │   └── styles.css          # Kiểu dùng cho các bài mẫu
-│   ├── js/
-│   │   ├── catalog.js          # Hiển thị và tìm kiếm bài
-│   │   └── main.js             # Điều hướng dùng chung
-│   └── images/                # Hình minh họa
+│   │   ├── site.css
+│   │   └── styles.css
+│   ├── images/
+│   │   ├── .gitkeep
+│   │   ├── css.svg
+│   │   ├── forms.svg
+│   │   ├── html.svg
+│   │   ├── logo.svg
+│   │   └── studio.svg
+│   └── js/
+│       ├── catalog.js
+│       └── main.js
+├── docs/
+│   └── .gitkeep
 ├── exercises/
-│   ├── html-basics/index.html  # HTML cơ bản
-│   ├── css-basics/index.html   # CSS cơ bản
-│   └── forms/
-│       ├── index.html          # Biểu mẫu HTML
-│       └── form.js             # Kiểm tra biểu mẫu
-├── docs/                       # Tài liệu môn học
-└── tests/
-    └── workflow.test.cjs       # Kiểm thử logic tính giờ
+│   ├── css-basics/
+│   │   └── index.html
+│   ├── forms/
+│   │   ├── form.js
+│   │   └── index.html
+│   └── html-basics/
+│       └── index.html
+├── tests/
+│   └── workflow.test.cjs
+├── .gitignore
+├── AGENTS.md
+├── AI_USAGE.md
+├── README.md
+├── REQUIREMENTS.md
+├── Rule.md
+└── index.html
 ```
-
 ### Mã nguồn và kiểm thử
 
 | Thành phần | Vai trò trong bản demo |
@@ -137,3 +148,5 @@ node --test tests/workflow.test.cjs
 ```
 
 Xem [tiêu chí kiểm tra bản demo](REQUIREMENTS.md), [các bước thử trên trình duyệt](Examples/README.md) và [quy tắc làm việc](AGENTS.md).
+
+Xem thêm [Rule.md](Rule.md) và [AI_USAGE.md](AI_USAGE.md) để tra cứu quy tắc và nhật ký sử dụng AI.
