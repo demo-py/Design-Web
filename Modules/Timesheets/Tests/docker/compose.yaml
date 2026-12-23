@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:8.4
+    tmpfs:
+      - /var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${TSH_SMOKE_ROOT:?}
+      MYSQL_DATABASE: tsh_smoke_app
+      MYSQL_USER: tsh_runner
+      MYSQL_PASSWORD: ${TSH_SMOKE_PASSWORD:?}
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u tsh_runner -D tsh_smoke_app -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  pgsql:
+    image: postgres:16-alpine
+    tmpfs:
+      - /var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: tsh_smoke_app
+      RUNNER_PASSWORD: ${TSH_SMOKE_PASSWORD:?}
+      POSTGRES_PASSWORD: ${TSH_SMOKE_ROOT:?}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "tsh_smoke_app"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+  erp:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+      pgsql:
+        condition: service_healthy
+    environment:
+      APP_ENV: local
+      APP_KEY: ${TSH_SMOKE_KEY:?}
+      APP_URL: http://127.0.0.1:8080
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_DATABASE: tsh_smoke_app
+      DB_USERNAME: tsh_runner
+      DB_PASSWORD: ${TSH_SMOKE_PASSWORD:?}
+      SESSION_DRIVER: file
+      CACHE_STORE: array
+networks:
+  default:
+    internal: true

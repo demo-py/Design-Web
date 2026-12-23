@@ -18,10 +18,29 @@ $app->instance('request', Request::create('http://localhost'));
 $kernel = $app->make(Kernel::class);
 $kernel->bootstrap();
 $app->instance('env', 'testing');
+$driver = getenv('TSH_SMOKE_DRIVER');
+$connection = ['driver' => 'sqlite', 'database' => ':memory:', 'foreign_key_constraints' => true];
+if ($driver !== false) {
+    // Never use the ERP's regular database or accept an arbitrary host/database.
+    $port = match ($driver) {
+        'mysql' => 3306,
+        'pgsql' => 5432,
+        default => throw new RuntimeException('Unknown smoke driver'),
+    };
+    $suite = match (basename($_SERVER['SCRIPT_FILENAME'])) {
+        'verify.php' => 'verify',
+        'approval-access.php' => 'access',
+    };
+    $connection = [
+        'driver' => $driver, 'host' => $driver, 'port' => $port, 'database' => 'tsh_smoke_'.$suite,
+        'username' => 'tsh_runner', 'password' => getenv('DB_PASSWORD'),
+        'charset' => $driver === 'mysql' ? 'utf8mb4' : 'utf8', 'strict' => true,
+    ];
+}
 config([
     'app.key' => 'base64:'.base64_encode(random_bytes(32)),
     'database.default' => 'tsh_test',
-    'database.connections.tsh_test' => ['driver' => 'sqlite', 'database' => ':memory:', 'foreign_key_constraints' => true],
+    'database.connections.tsh_test' => $connection,
     'hashing.bcrypt.rounds' => 4,
 ]);
 
@@ -36,7 +55,29 @@ function check(bool $condition, string $label): void
     echo "OK  $label\n";
 }
 
-check(DB::connection()->getDatabaseName() === ':memory:', 'isolated test DB');
+$pdo = DB::connection()->getPdo();
+$actual = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME);
+$name = match ($actual) {
+    'mysql' => DB::selectOne('select database() as db')->db,
+    'pgsql' => DB::selectOne('select current_database() as db')->db,
+    'sqlite' => DB::connection()->getDatabaseName(),
+};
+// MySQL lists tables in other accessible databases if the schema is omitted.
+function currentTables(): array
+{
+    $schema = DB::getSchemaBuilder();
+    return $schema->getTableListing($schema->getCurrentSchemaName(), false);
+}
+
+check($actual === $connection['driver'] && $name === $connection['database']
+    && currentTables() === [], 'isolated test DB');
+printf("PDO %s %s database=%s\n", $actual, $pdo->getAttribute(PDO::ATTR_SERVER_VERSION), $name);
+
+function timesheetTables(): array
+{
+    return array_filter(currentTables(), fn ($name) => str_starts_with($name, 'tsh_'));
+}
+
 foreach (glob($root.'/database/migrations/*.php') as $file) {
     (require $file)->up();
 }
@@ -46,7 +87,7 @@ foreach (glob(dirname(__DIR__).'/Database/Migrations/*.php') as $file) {
     $migration->up();
     $migrations[] = $migration;
 }
-check(count($migrations) === 7 && count(array_filter(DB::getSchemaBuilder()->getTableListing('main', false), fn ($name) => str_starts_with($name, 'tsh_'))) === 10, 'all module migrations up');
+check(count($migrations) === 7 && count(timesheetTables()) === 10, 'all module migrations up (7 files, 10 tables)');
 
 function rollbackModule(): void
 {
@@ -54,8 +95,7 @@ function rollbackModule(): void
     foreach (array_reverse($migrations) as $migration) {
         $migration->down();
     }
-    check(!array_filter(DB::getSchemaBuilder()->getTableListing('main', false),
-        fn ($name) => str_starts_with($name, 'tsh_')), 'all module migrations down');
+    check(!timesheetTables() && DB::getSchemaBuilder()->hasTable('users'), 'all module migrations down (0 tsh_ tables, users retained)');
 }
 
 function checkUnique(string $table, array $row): void

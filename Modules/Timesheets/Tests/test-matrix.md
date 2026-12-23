@@ -1,6 +1,6 @@
 # T004 và T010 · Bộ kiểm thử bàn giao TV1
 
-Từ thư mục ERP.Core thử đã nạp module và Composer, chạy `php Modules/Timesheets/Tests/verify.php` và `php Modules/Timesheets/Tests/approval-access.php`. Mỗi lệnh dùng SQLite trong bộ nhớ, bật khóa ngoại, chạy migration lõi và cả 7 migration Timesheets rồi gỡ 10 bảng theo thứ tự ngược. Không cần seed trước. `fixtures/week.php` tạo NV01 có A/P1 và B/P2, NV02 có C/P2, công ty C1. Tuần 21–27/12/2026 mở, tuần trước khóa. Dữ liệu hoàn toàn dành cho kiểm thử phần mềm, cấm đưa vào AI.
+Từ thư mục ERP.Core thử đã nạp module và Composer, chạy `php Modules/Timesheets/Tests/verify.php` và `php Modules/Timesheets/Tests/approval-access.php`. Mặc định mỗi lệnh dùng SQLite trong bộ nhớ, bật khóa ngoại, chạy migration lõi và cả 7 migration Timesheets rồi gỡ 10 bảng theo thứ tự ngược. Không cần seed trước. `fixtures/week.php` tạo NV01 có A/P1 và B/P2, NV02 có C/P2, công ty C1. Tuần 21–27/12/2026 mở, tuần trước khóa. Dữ liệu hoàn toàn dành cho kiểm thử phần mềm, cấm đưa vào AI.
 
 | Nhóm | Dữ kiện hoặc thao tác | Kết quả mong đợi |
 |---|---|---|
@@ -18,5 +18,7 @@ Từ thư mục ERP.Core thử đã nạp module và Composer, chạy `php Modul
 | approval-access · chống lặp | Cùng mã điều chỉnh, cùng yêu cầu hóa đơn hoặc khác mã phân bổ nhưng trùng điểm bắt đầu trên dòng duyệt | Vi phạm khóa duy nhất cả ba ca |
 
 Quyền web `access Timesheets` và `approve Timesheets C1/P1` độc lập. Quyền thứ hai phải do quản trị cấp theo phạm vi đã xác minh. Chỉ gán trong fixture kiểm thử. Hàng nộp được chuẩn bị trực tiếp để kiểm tra quyền, chưa kiểm thử luồng tạo đơn từ giao diện.
+
+[T001 trên Docker](../docs/docker-smoke.md) chạy hai bộ kiểm thử trực tiếp trên MySQL và PostgreSQL cùng kiểm tra đăng nhập HTTP. Chạy `sh Modules/Timesheets/Tests/docker/smoke.sh` từ gốc repo trong Linux hoặc WSL.
 
 `php Modules/Timesheets/Tests/schema-sql.php mysql` sinh toàn bộ SQL up/down ngoại tuyến, hỗ trợ thêm `pgsql` và `sqlsrv`. Không đưa đầu ra vào DB đang sử dụng vì có lệnh xóa bảng. Khi kiểm tra thực tế cần DB biệt lập có users.id tương thích. Kiểm thử cạnh tranh nhiều kết nối, tích hợp liên nhóm và nghiệm thu người dùng vẫn cần môi trường riêng.
