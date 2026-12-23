@@ -82,6 +82,44 @@ Truy cập [Nhật ký học tập trên máy](http://127.0.0.1:8000/Examples/in
 2. Thử thêm buổi CSS từ 09:59 đến 10:45. Giao diện báo trùng giờ và giữ nguyên tổng.
 3. Đổi giờ bắt đầu thành 10:00 rồi lưu lại. Hai buổi liền nhau cho tổng **1 giờ 45 phút**.
 
+### Cấu trúc thư mục Design-Web
+
+```text
+Design-Web/
+├── index.html                  # Trang chủ
+├── README.md                   # Tổng quan và hướng dẫn
+├── REQUIREMENTS.md             # Yêu cầu bản demo
+├── AGENTS.md                   # Quy tắc làm việc
+├── Config/
+│   └── config.js               # Danh mục bài thực hành
+├── Routes/
+│   └── web.js                  # Đường dẫn bài học
+├── Examples/
+│   ├── index.html              # Màn hình ghi giờ Timesheets
+│   ├── journal.css             # Giao diện nhật ký
+│   ├── journal.js              # Xử lý biểu mẫu và lưu dữ liệu
+│   ├── workflow.js             # Kiểm tra và tính thời lượng
+│   ├── fixtures.json           # Dữ liệu kiểm thử
+│   └── README.md               # Kịch bản thực hành
+├── assets/
+│   ├── css/
+│   │   ├── site.css            # Giao diện trang chủ và nhật ký
+│   │   └── styles.css          # Kiểu dùng cho các bài mẫu
+│   ├── js/
+│   │   ├── catalog.js          # Hiển thị và tìm kiếm bài
+│   │   └── main.js             # Điều hướng dùng chung
+│   └── images/                # Hình minh họa
+├── exercises/
+│   ├── html-basics/index.html  # HTML cơ bản
+│   ├── css-basics/index.html   # CSS cơ bản
+│   └── forms/
+│       ├── index.html          # Biểu mẫu HTML
+│       └── form.js             # Kiểm tra biểu mẫu
+├── docs/                       # Tài liệu môn học
+└── tests/
+    └── workflow.test.cjs       # Kiểm thử logic tính giờ
+```
+
 ### Mã nguồn và kiểm thử
 
 | Thành phần | Vai trò trong bản demo |
