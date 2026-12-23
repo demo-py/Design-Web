@@ -1,0 +1,108 @@
+{
+  "manifest_version": "0.1",
+  "task_id": "TSH-AI-01",
+  "status": "draft",
+  "approval": {
+    "g0": "pending",
+    "g1": "pending",
+    "reviewer": null,
+    "decision_ref": null,
+    "date": null
+  },
+  "third_party_api_allowed": false,
+  "training_authorized": false,
+  "source": {
+    "owner": null,
+    "source_ref": null,
+    "license_or_consent_ref": null,
+    "access_scope": null,
+    "collected_at": null,
+    "period_start": null,
+    "period_end": null,
+    "timezone": null,
+    "retention_policy_ref": null,
+    "deidentification_review_ref": null,
+    "shared_dataset_refs": []
+  },
+  "dataset": {
+    "version": null,
+    "unit": "context_task_pair",
+    "schema_version": "draft-0.1",
+    "schema": {
+      "context_id": "string",
+      "group_id": "string",
+      "as_of": "datetime",
+      "user_ref": "pseudonym",
+      "assignment_ref": "string",
+      "task_ref": "string",
+      "project_ref": "string",
+      "note_ref": "string",
+      "label": "positive|negative|unknown",
+      "hard_negative": "boolean",
+      "no_match": "boolean|null",
+      "review_ref": "string"
+    },
+    "cutoff_rule": "as_of_request",
+    "label_horizon": null,
+    "sha256": null,
+    "raw_count": null,
+    "clean_count": null,
+    "excluded_count": null,
+    "exclusions_by_reason": {},
+    "label_distribution": {},
+    "slice_counts": {}
+  },
+  "requirements": {
+    "min_contexts": 500,
+    "min_unique_candidates": 2000,
+    "min_labeled_pairs": 5000,
+    "min_test_contexts": 100,
+    "min_hard_negative_fraction_of_negatives": 0.3
+  },
+  "observed": {
+    "contexts": null,
+    "unique_candidates": null,
+    "labeled_pairs": null,
+    "test_contexts": null,
+    "negative_pairs": null,
+    "hard_negative_pairs": null,
+    "hard_negative_fraction_of_negatives": null,
+    "candidate_pool_sha256": null
+  },
+  "split": {
+    "status": "proposed",
+    "strategy": "grouped_chronological_by_user_session",
+    "unit": "context_id",
+    "target_fractions": {
+      "train": 0.65,
+      "validation": 0.15,
+      "test": 0.2
+    },
+    "min_rolling_origin_folds": 3,
+    "folds": [],
+    "train": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "validation": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "test": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "leakage_audit_ref": null
+  },
+  "annotation": {
+    "guide": "labeling_guide.md",
+    "min_independent_double_review_fraction": 0.2,
+    "double_review_fraction": null,
+    "agreement": null,
+    "adjudication_ref": null,
+    "test_validation_ref": null
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "manifest_version": "0.1",
+  "task_id": "TSH-AI-02",
+  "status": "draft",
+  "approval": {
+    "g0": "pending",
+    "g1": "pending",
+    "reviewer": null,
+    "decision_ref": null,
+    "date": null
+  },
+  "third_party_api_allowed": false,
+  "training_authorized": false,
+  "source": {
+    "owner": null,
+    "source_ref": null,
+    "license_or_consent_ref": null,
+    "access_scope": null,
+    "collected_at": null,
+    "period_start": null,
+    "period_end": null,
+    "timezone": null,
+    "retention_policy_ref": null,
+    "deidentification_review_ref": null,
+    "shared_dataset_refs": []
+  },
+  "dataset": {
+    "version": null,
+    "unit": "reviewed_note_comment_pair",
+    "schema_version": "draft-0.1",
+    "schema": {
+      "input_id": "string",
+      "group_id": "string",
+      "as_of": "datetime",
+      "entry_ref": "string",
+      "source_refs": "string[]",
+      "claim_spans": "array of {claim_id,source_ref,start,end}",
+      "decision": "answer|warn|abstain|unknown",
+      "comment_ref": "string|null",
+      "required_claim_ids": "string[]",
+      "redaction_checked": "boolean",
+      "review_ref": "string"
+    },
+    "cutoff_rule": "as_of_request",
+    "label_horizon": null,
+    "sha256": null,
+    "raw_count": null,
+    "clean_count": null,
+    "excluded_count": null,
+    "exclusions_by_reason": {},
+    "label_distribution": {},
+    "slice_counts": {}
+  },
+  "requirements": {
+    "min_reviewed_pairs": 500,
+    "min_test_inputs": 100,
+    "min_missing_or_conflicting_source_fraction_of_test": 0.2
+  },
+  "observed": {
+    "reviewed_pairs": null,
+    "test_inputs": null,
+    "missing_or_conflicting_test_inputs": null,
+    "missing_or_conflicting_source_fraction_of_test": null
+  },
+  "split": {
+    "status": "proposed",
+    "strategy": "group_by_original_record_and_variants",
+    "unit": "input_id",
+    "target_fractions": {
+      "train": 0.65,
+      "validation": 0.15,
+      "test": 0.2
+    },
+    "train": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "validation": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "test": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "leakage_audit_ref": null
+  },
+  "annotation": {
+    "guide": "labeling_guide.md",
+    "min_independent_double_review_fraction": 0.2,
+    "double_review_fraction": null,
+    "agreement": null,
+    "adjudication_ref": null,
+    "test_validation_ref": null
+  }
+}

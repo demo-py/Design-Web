@@ -2,7 +2,9 @@
 
 **Timesheets (TSH)** là phân hệ nhân sự của ERP.Core giúp doanh nghiệp ghi nhận thời gian thực tế theo nhân viên, dự án và công việc. Nhân viên nộp bảng giờ theo kỳ, quản lý xét duyệt từng dòng và bộ phận lập hóa đơn tiếp nhận phần giờ đủ điều kiện tính phí.
 
-**Hiện trạng của Design-Web** · Bản demo môn Web Design mô phỏng một phần luồng ghi giờ thủ công bằng [Nhật ký học tập](Examples/index.html). Bạn có thể nhập giờ, kiểm tra trùng lịch và xem tổng theo ngày. Các luồng phê duyệt, bàn giao hóa đơn và hai mô hình AI thuộc phạm vi đề tài đầy đủ, chưa có trong bản demo.
+**Bài làm Laravel tuần 1** nằm trong [Modules/Timesheets](Modules/Timesheets/README.md). Phần đầu của TSH-MF-01 cho phép nhân viên chọn công việc theo phân công, lưu giờ nháp và xem tổng theo ngày. Xem [hướng dẫn chạy trên ERP.Core](Modules/Timesheets/README.md) và [phạm vi triển khai](Modules/Timesheets/CUSTOMIZATION.md). Bộ đếm, phê duyệt, điều chỉnh, bàn giao và hai mô hình AI vẫn đang chờ triển khai.
+
+**Bản demo Web Design** vẫn chạy độc lập tại [Nhật ký học tập](Examples/index.html). Đây là bài web tĩnh sử dụng dữ liệu riêng trên trình duyệt.
 
 ## Từ giờ thực tế đến giờ tính phí
 
@@ -52,7 +54,7 @@ Nhóm phải tự huấn luyện hoặc tinh chỉnh từng mô hình và chạy
 
 ## Thiết kế và lộ trình ERP.Core
 
-Mã nguồn ERP.Core dùng PHP 8.3 và Laravel 13. Phân hệ nằm tại `Modules/Timesheets/`, với đường dẫn `/modules/timesheets`. Các thông tin này áp dụng cho [dự án ERP.Core gốc](https://github.com/ChienNguyensrdn/project-php-hk1-2026/tree/0f5260ad1b490e4b714ba91bb6507fe199545b28/Modules/Timesheets).
+Mã nguồn ERP.Core dùng PHP 8.3 và Laravel 13. Phân hệ nằm tại `Modules/Timesheets/`, với đường dẫn `/modules/timesheets`. Nhóm đối chiếu với [ERP.Core tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/tree/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Timesheets).
 
 | Giai đoạn | Kết quả cần có |
 | --- | --- |
@@ -64,7 +66,7 @@ Mã nguồn ERP.Core dùng PHP 8.3 và Laravel 13. Phân hệ nằm tại `Modul
 
 Các điểm tích hợp gồm **Employees** để xác định nhân viên, **Project** để kiểm tra phân công, **Planning** để so sánh giờ dự kiến với thực tế và **Invoicing** để bàn giao giờ tính phí.
 
-Tham khảo [đặc tả Timesheets](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/0f5260ad1b490e4b714ba91bb6507fe199545b28/Modules/Timesheets/REQUIREMENTS.md) và [tiêu chuẩn nghiệm thu AI](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/0f5260ad1b490e4b714ba91bb6507fe199545b28/AI_REQUIREMENTS_STANDARD.md) để xem yêu cầu chi tiết.
+Tham khảo [đặc tả Timesheets](Modules/Timesheets/REQUIREMENTS.md), [đề cương G0–G1](Modules/Timesheets/experiment_protocol.md) và [tiêu chuẩn nghiệm thu AI](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md) để xem yêu cầu chi tiết.
 
 ## Chạy bản demo Web Design
 
@@ -86,6 +88,22 @@ Truy cập [Nhật ký học tập trên máy](http://127.0.0.1:8000/Examples/in
 
 ```text
 Design-Web/
+├── Modules/
+│   └── Timesheets/          (module chạy trên ERP.Core)
+│       ├── AI/              (AI-01 và AI-02)
+│       ├── Config/
+│       ├── Database/Migrations/
+│       ├── Examples/
+│       ├── Http/Controllers/
+│       ├── Providers/
+│       ├── Resources/views/
+│       ├── Routes/
+│       ├── Services/
+│       ├── Tests/
+│       ├── CUSTOMIZATION.md
+│       ├── experiment_protocol.md
+│       ├── REQUIREMENTS.md
+│       └── README.md
 ├── Config/
 │   └── config.js
 ├── Examples/

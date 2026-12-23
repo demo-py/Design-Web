@@ -9,6 +9,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 | Cấu trúc dự án | Chuyển cách tổ chức Timesheets thành các thư mục HTML, CSS và JavaScript cho môn Web Design. | Đối chiếu đường dẫn trong bản xuất Git. |
 | Bản demo ghi giờ | Hỗ trợ viết giao diện, logic kiểm tra trùng giờ và tính tổng thời lượng. | Chạy 11 ca kiểm thử logic và thử thao tác trên Edge ở các chiều rộng 320–1280 px. |
 | Tài liệu | Hỗ trợ viết README, mô tả luồng Timesheets và cây thư mục. | Đối chiếu với đặc tả tham khảo và các tệp trong repo. |
+| TSH-MF-01 tuần 1 | Hỗ trợ thiết kế bảng, giao diện Blade, kiểm tra quyền, ghi nháp theo giao dịch và viết ca thử. | Kiểm tra bằng Laravel với SQLite, Chrome ở 320, 390 và 1280 px qua bộ thử cục bộ. Chờ kiểm tra đồng thời, dữ liệu phân công thật và ba hệ quản trị đích. |
+| TSH Tuần 1 · Hợp nhất và G0–G1 | AI hỗ trợ đối chiếu nguồn, chuẩn hóa controller, soạn 12 quy tắc, protocol và hồ sơ nhãn cho hai tác vụ. | Đối chiếu 6 tệp mẫu bằng SHA-256, chạy 27 kiểm tra SQLite và kiểm tra 10 route. Chưa có dữ liệu huấn luyện hoặc phê duyệt G0–G1. |
 
 ## Ghi nhận lần sử dụng tiếp theo
 
