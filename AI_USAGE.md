@@ -14,6 +14,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 | TSH Tuần 1 · T002–T025 | AI hỗ trợ đặc tả, ERD, 6 migration, kiểm soát giờ và quyền, fixture, bộ thử và công cụ kiểm kê. | 43 + 19 kiểm tra Laravel trên SQLite, 8 kiểm thử Python. SQL Server LocalDB chạy DDL hai chiều. MySQL và PostgreSQL mới sinh SQL. Không điền số liệu AI giả, cần chủ dữ liệu và nhóm rà soát. |
 | TSH Tuần 1 · T001 | AI hỗ trợ dựng môi trường Compose biệt lập, kiểm tra kết nối PDO, đăng nhập HTTP và cập nhật báo cáo. | [Bằng chứng](Modules/Timesheets/docs/docker-smoke.md) gồm 43 + 19 kiểm tra trên mỗi hệ MySQL và PostgreSQL, hoàn tác 10 bảng và dọn tài nguyên thử. Chưa thử tải đồng thời. |
 
+| TSH · Cấu trúc thư mục | AI hỗ trợ cập nhật cây thư mục và chú thích trong README. | Đối chiếu 83 tệp được Git theo dõi và kiểm tra diff. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.
