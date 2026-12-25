@@ -16,6 +16,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · Cấu trúc thư mục | AI hỗ trợ cập nhật cây thư mục và chú thích trong README. | Đối chiếu 83 tệp được Git theo dõi và kiểm tra diff. |
 
+| TSH · Cây thư mục | AI hỗ trợ bỏ chú thích trong cây thư mục README. | Kiểm tra diff, giữ nguyên tên thư mục và tệp. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

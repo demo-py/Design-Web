@@ -90,123 +90,123 @@ Cây dưới đây mô tả các tệp được Git theo dõi trên nhánh Times
 
 ```text
 Design-Web/
-├── Modules/  # Các phân hệ Laravel để tích hợp vào ERP.Core
-│   └── Timesheets/  # Phân hệ bảng giờ công chạy trong ERP.Core
-│       ├── AI/  # Chuẩn bị dữ liệu và phát triển hai tác vụ AI
-│       │   ├── AI-01/  # Dữ liệu cho mô hình gợi ý công việc
-│       │   │   ├── dataset_manifest.json  # Thông tin nguồn và tình trạng dữ liệu gợi ý việc
-│       │   │   ├── labeling_guide.md  # Hướng dẫn gán nhãn công việc phù hợp
-│       │   │   └── prepare_dataset.py  # Chạy công cụ chuẩn bị dữ liệu AI-01
-│       │   ├── AI-02/  # Dữ liệu cho mô hình soạn mô tả khách hàng
-│       │   │   ├── dataset_manifest.json  # Thông tin nguồn và tình trạng dữ liệu mô tả
-│       │   │   ├── labeling_guide.md  # Hướng dẫn gán nhãn mô tả có nguồn
-│       │   │   └── prepare_dataset.py  # Chạy công cụ chuẩn bị dữ liệu AI-02
-│       │   ├── prepare.py  # Logic dùng chung để kiểm tra và chia dữ liệu
-│       │   └── README.md  # Hướng dẫn kiểm kê và chuẩn bị dữ liệu AI
-│       ├── Config/  # Thông tin cấu hình module
-│       │   └── config.php  # Tên, biểu tượng và cấu hình module
-│       ├── Database/  # Lược đồ dữ liệu nghiệp vụ
-│       │   └── Migrations/  # Tạo và hoàn tác các bảng Timesheets
-│       │       ├── 2026_12_23_000001_create_timesheet_drafts.php  # Tạo phân công, kỳ, dòng giờ và sự kiện
-│       │       ├── 2026_12_23_000002_create_tsh_timer_runs.php  # Tạo bảng phiên chạy timer
-│       │       ├── 2026_12_23_000003_create_tsh_submissions.php  # Tạo bảng nộp giờ theo kỳ
-│       │       ├── 2026_12_23_000004_create_tsh_submission_lines.php  # Tạo chi tiết từng dòng nộp
-│       │       ├── 2026_12_23_000005_create_tsh_corrections.php  # Tạo bảng phiếu điều chỉnh
-│       │       ├── 2026_12_23_000006_create_tsh_billing_batches.php  # Tạo bảng đợt bàn giao tính phí
-│       │       └── 2026_12_23_000007_create_tsh_billing_lines.php  # Tạo chi tiết giờ bàn giao
-│       ├── docs/  # Thiết kế và hướng dẫn đối chiếu nghiệp vụ
-│       │   ├── corrections.md  # Thiết kế quy trình điều chỉnh giờ
-│       │   ├── docker-smoke.md  # Hướng dẫn và kết quả kiểm thử Docker
-│       │   ├── erd.md  # Sơ đồ dữ liệu và ràng buộc
-│       │   ├── integrations.md  # Hợp đồng tích hợp với các module liên quan
-│       │   └── report-sample.md  # Mẫu báo cáo và cách đối chiếu tổng giờ
-│       ├── Examples/  # Bài mẫu Laravel do ERP.Core cung cấp
-│       │   ├── ai_contract.json  # Hợp đồng thiết kế hai tác vụ AI
-│       │   ├── fixtures.json  # Dữ liệu giả cho bài mẫu
-│       │   ├── README.md  # Hướng dẫn bài mẫu của ERP.Core
-│       │   └── Workflow.php  # Bộ kiểm tra mẫu của ERP.Core
-│       ├── Http/  # Xử lý yêu cầu HTTP
-│       │   └── Controllers/  # Điều phối yêu cầu ghi giờ và duyệt
-│       │       ├── ApproveLineController.php  # Kiểm tra quyền và duyệt một dòng giờ
-│       │       └── EntryController.php  # Hiển thị ngày và tiếp nhận giờ nháp
-│       ├── Providers/  # Đăng ký migration và view với Laravel
-│       │   └── ModuleServiceProvider.php  # Nạp migration và view
-│       ├── Resources/  # Tài nguyên giao diện module
-│       │   └── views/  # Các giao diện Blade
-│       │       ├── day.blade.php  # Giao diện ghi và xem giờ theo ngày
-│       │       └── style.blade.php  # Kiểu hiển thị giao diện Blade
-│       ├── Routes/  # Khai báo đường dẫn Laravel
-│       │   └── web.php  # Đăng ký route Timesheets và bài mẫu
-│       ├── Services/  # Logic ghi giờ và chính sách thời gian
-│       │   ├── DraftEntries.php  # Lưu nháp, kiểm tra trùng giờ và chống gửi lặp
-│       │   └── TimePolicy.php  # Quy tắc kỳ tuần và làm tròn timer
-│       ├── Tests/  # Kiểm thử module và dữ liệu thử riêng
-│       │   ├── docker/  # Môi trường Docker kiểm thử biệt lập
-│       │   │   ├── .gitattributes  # Quy tắc xuống dòng cho tệp Docker
-│       │   │   ├── compose.yaml  # Khai báo các dịch vụ kiểm thử
-│       │   │   ├── Dockerfile  # Tạo image kiểm thử
-│       │   │   ├── http.sh  # Kiểm tra đăng nhập và ghi giờ qua HTTP
-│       │   │   └── smoke.sh  # Chạy kiểm thử Docker trên các hệ quản trị
-│       │   ├── fixtures/  # Dữ liệu giả phục vụ kiểm thử
-│       │   │   └── week.php  # Tạo dữ liệu tuần giả cho kiểm thử
-│       │   ├── approval-access.php  # Kiểm thử quyền duyệt và xung đột
-│       │   ├── bootstrap.php  # Khởi tạo môi trường kiểm thử PHP biệt lập
-│       │   ├── schema-sql.php  # Sinh SQL kiểm tra migration theo hệ quản trị
-│       │   ├── seed-local.php  # Tạo dữ liệu giả cho môi trường chạy thử
-│       │   ├── test-matrix.md  # Ma trận tình huống và kết quả mong đợi
-│       │   ├── test_prepare.py  # Kiểm thử công cụ chuẩn bị dữ liệu
-│       │   └── verify.php  # Kiểm thử ghi giờ và ràng buộc dữ liệu
-│       ├── CUSTOMIZATION.md  # Khai báo phạm vi, quy tắc và thay đổi của nhóm
-│       ├── experiment_protocol.md  # Kế hoạch dữ liệu, huấn luyện và đánh giá hai AI
-│       ├── README.md  # Hướng dẫn cài đặt, chạy và kiểm tra module
-│       └── REQUIREMENTS.md  # Đặc tả gốc của ERP.Core
-├── assets/  # Tài nguyên dùng chung cho web tĩnh
-│   ├── css/  # Kiểu hiển thị dùng chung
-│   │   ├── site.css  # Kiểu giao diện chung của trang web
-│   │   └── styles.css  # Kiểu dùng cho các bài thực hành
-│   ├── images/  # Ảnh và biểu tượng giao diện
-│   │   ├── .gitkeep  # Giữ thư mục ảnh trong Git
-│   │   ├── css.svg  # Biểu tượng CSS
-│   │   ├── forms.svg  # Biểu tượng biểu mẫu
-│   │   ├── html.svg  # Biểu tượng HTML
-│   │   ├── logo.svg  # Logo trang web
-│   │   └── studio.svg  # Hình minh họa trang Web Design
-│   └── js/  # JavaScript dùng chung cho trang chủ
-│       ├── catalog.js  # Xử lý danh mục và tìm kiếm bài
-│       └── main.js  # Khởi tạo tương tác trang chủ
-├── Config/  # Cấu hình danh mục bài Web Design
-│   └── config.js  # Danh mục bài thực hành cho web tĩnh
-├── docs/  # Tài liệu của nhóm
-│   ├── timesheets/  # Theo dõi công việc Timesheets
-│   │   └── tuan-1.md  # Bảng tiến độ T001–T025 và việc còn chờ xác nhận
-│   └── .gitkeep  # Giữ thư mục tài liệu trong Git
-├── Examples/  # Nhật ký học tập chạy trên trình duyệt
-│   ├── fixtures.json  # Dữ liệu mẫu cho kiểm thử web tĩnh
-│   ├── index.html  # Biểu mẫu và danh sách buổi học
-│   ├── journal.css  # Kiểu hiển thị nhật ký học tập
-│   ├── journal.js  # Kết nối biểu mẫu, DOM và localStorage
-│   ├── README.md  # Hướng dẫn thử nhật ký học tập
-│   └── workflow.js  # Kiểm tra khoảng giờ và tính tổng phút
-├── exercises/  # Các bài thực hành Web Design độc lập
-│   ├── css-basics/  # Bài thực hành CSS cơ bản
-│   │   └── index.html  # Nội dung bài CSS cơ bản
-│   ├── forms/  # Bài thực hành biểu mẫu
-│   │   ├── form.js  # Xử lý biểu mẫu ở trình duyệt
-│   │   └── index.html  # Giao diện bài biểu mẫu
-│   └── html-basics/  # Bài thực hành HTML cơ bản
-│       └── index.html  # Nội dung bài HTML cơ bản
-├── Routes/  # Điều hướng của trang Web Design
-│   └── web.js  # Tạo liên kết điều hướng web tĩnh
-├── tests/  # Kiểm thử JavaScript của web tĩnh
-│   └── workflow.test.cjs  # Kiểm thử logic tính và kiểm tra giờ web tĩnh
-├── .gitignore  # Danh sách tệp và thư mục Git bỏ qua
-├── AGENTS.md  # Quy tắc làm việc trong repository
-├── AI_USAGE.md  # Nhật ký sử dụng công cụ AI
-├── index.html  # Trang chủ danh mục bài Web Design
-├── markdown.md  # Theo dõi tiến độ thành viên
-├── README.md  # Giới thiệu dự án và hướng dẫn chạy
-├── REQUIREMENTS.md  # Yêu cầu của bài Web Design
-└── Rule.md  # Tóm tắt quy tắc làm bài và dùng Git
+├── Modules/
+│   └── Timesheets/
+│       ├── AI/
+│       │   ├── AI-01/
+│       │   │   ├── dataset_manifest.json
+│       │   │   ├── labeling_guide.md
+│       │   │   └── prepare_dataset.py
+│       │   ├── AI-02/
+│       │   │   ├── dataset_manifest.json
+│       │   │   ├── labeling_guide.md
+│       │   │   └── prepare_dataset.py
+│       │   ├── prepare.py
+│       │   └── README.md
+│       ├── Config/
+│       │   └── config.php
+│       ├── Database/
+│       │   └── Migrations/
+│       │       ├── 2026_12_23_000001_create_timesheet_drafts.php
+│       │       ├── 2026_12_23_000002_create_tsh_timer_runs.php
+│       │       ├── 2026_12_23_000003_create_tsh_submissions.php
+│       │       ├── 2026_12_23_000004_create_tsh_submission_lines.php
+│       │       ├── 2026_12_23_000005_create_tsh_corrections.php
+│       │       ├── 2026_12_23_000006_create_tsh_billing_batches.php
+│       │       └── 2026_12_23_000007_create_tsh_billing_lines.php
+│       ├── docs/
+│       │   ├── corrections.md
+│       │   ├── docker-smoke.md
+│       │   ├── erd.md
+│       │   ├── integrations.md
+│       │   └── report-sample.md
+│       ├── Examples/
+│       │   ├── ai_contract.json
+│       │   ├── fixtures.json
+│       │   ├── README.md
+│       │   └── Workflow.php
+│       ├── Http/
+│       │   └── Controllers/
+│       │       ├── ApproveLineController.php
+│       │       └── EntryController.php
+│       ├── Providers/
+│       │   └── ModuleServiceProvider.php
+│       ├── Resources/
+│       │   └── views/
+│       │       ├── day.blade.php
+│       │       └── style.blade.php
+│       ├── Routes/
+│       │   └── web.php
+│       ├── Services/
+│       │   ├── DraftEntries.php
+│       │   └── TimePolicy.php
+│       ├── Tests/
+│       │   ├── docker/
+│       │   │   ├── .gitattributes
+│       │   │   ├── compose.yaml
+│       │   │   ├── Dockerfile
+│       │   │   ├── http.sh
+│       │   │   └── smoke.sh
+│       │   ├── fixtures/
+│       │   │   └── week.php
+│       │   ├── approval-access.php
+│       │   ├── bootstrap.php
+│       │   ├── schema-sql.php
+│       │   ├── seed-local.php
+│       │   ├── test-matrix.md
+│       │   ├── test_prepare.py
+│       │   └── verify.php
+│       ├── CUSTOMIZATION.md
+│       ├── experiment_protocol.md
+│       ├── README.md
+│       └── REQUIREMENTS.md
+├── assets/
+│   ├── css/
+│   │   ├── site.css
+│   │   └── styles.css
+│   ├── images/
+│   │   ├── .gitkeep
+│   │   ├── css.svg
+│   │   ├── forms.svg
+│   │   ├── html.svg
+│   │   ├── logo.svg
+│   │   └── studio.svg
+│   └── js/
+│       ├── catalog.js
+│       └── main.js
+├── Config/
+│   └── config.js
+├── docs/
+│   ├── timesheets/
+│   │   └── tuan-1.md
+│   └── .gitkeep
+├── Examples/
+│   ├── fixtures.json
+│   ├── index.html
+│   ├── journal.css
+│   ├── journal.js
+│   ├── README.md
+│   └── workflow.js
+├── exercises/
+│   ├── css-basics/
+│   │   └── index.html
+│   ├── forms/
+│   │   ├── form.js
+│   │   └── index.html
+│   └── html-basics/
+│       └── index.html
+├── Routes/
+│   └── web.js
+├── tests/
+│   └── workflow.test.cjs
+├── .gitignore
+├── AGENTS.md
+├── AI_USAGE.md
+├── index.html
+├── markdown.md
+├── README.md
+├── REQUIREMENTS.md
+└── Rule.md
 ```
 
 ### Mã nguồn và kiểm thử
