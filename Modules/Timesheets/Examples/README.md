@@ -1,6 +1,6 @@
 # Timesheets — Tính năng mẫu có chú thích
 
-Mẫu kỹ thuật, không phải phân hệ đã hoàn thành. **Bắt buộc đọc** [yêu cầu Timesheets](../REQUIREMENTS.md), [hướng dẫn custom](../../../CUSTOMIZATION_GUIDE.md), [chuẩn AI](../../../AI_REQUIREMENTS_STANDARD.md) và [hướng dẫn chạy mẫu](../../../STUDENT_EXAMPLES.md).
+Mẫu kỹ thuật, không phải phân hệ đã hoàn thành. **Bắt buộc đọc** [yêu cầu Timesheets](../REQUIREMENTS.md), [hướng dẫn custom](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/CUSTOMIZATION_GUIDE.md), [chuẩn AI](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md) và [hướng dẫn chạy mẫu](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/STUDENT_EXAMPLES.md).
 
 ## Tính năng đang chạy
 
@@ -16,10 +16,10 @@ Mở `/modules/timesheets/examples` sau khi đăng nhập bằng tài khoản c�
 | --- | --- | --- |
 | 1 | [Routes](../Routes/web.php): route group auth/can; scanner lõi bọc module.active/web. | Không để endpoint ghi dữ liệu nằm ngoài auth/can, không dùng body chọn module. |
 | 2 | [Workflow.php](Workflow.php): `rules()` định nghĩa whitelist, `sample()` cho dữ liệu giả, `evaluate()` chứa logic của TSH-MF-01 / TSH-MF-02. | Không coi client gửi đúng schema là có quyền hoặc policy hợp lệ. |
-| 3 | [Controller chung](../../../app/Training/Controller.php): HTTP validation, scope theo route, redirect và status response. | Không mass assign `$request->all()`, không serialize model/token nội bộ ra JSON. |
-| 4 | [Drafts service](../../../app/Training/Drafts.php): row ACL, transaction, unique key, revision, audit và dispatch sau commit. | Check-before-insert không thay unique index; ghi lại bản cũ không được đè revision mới. |
-| 5 | [CheckDraft job](../../../app/Training/CheckDraft.php): kiểm tra lại quyền/nguồn trước và sau tính, token/lease, lỗi và retry. | Queue là at-least-once; không tạo hiệu ứng thanh toán/kho/ghi sổ trong evaluator mẫu. |
-| 6 | [Fixtures](fixtures.json): dữ kiện hợp lệ và ca cần kiểm tra; [bộ kiểm tra](../../../tests/Training/verify.php) thử luồng và các ranh giới. | Fixture nhỏ chỉ kiểm tra code, không được tính là dataset đủ train hoặc báo cáo accuracy. |
+| 3 | [Controller chung](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/app/Training/Controller.php): HTTP validation, scope theo route, redirect và status response. | Không mass assign `$request->all()`, không serialize model/token nội bộ ra JSON. |
+| 4 | [Drafts service](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/app/Training/Drafts.php): row ACL, transaction, unique key, revision, audit và dispatch sau commit. | Check-before-insert không thay unique index; ghi lại bản cũ không được đè revision mới. |
+| 5 | [CheckDraft job](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/app/Training/CheckDraft.php): kiểm tra lại quyền/nguồn trước và sau tính, token/lease, lỗi và retry. | Queue là at-least-once; không tạo hiệu ứng thanh toán/kho/ghi sổ trong evaluator mẫu. |
+| 6 | [Fixtures](fixtures.json): dữ kiện hợp lệ và ca cần kiểm tra; [bộ kiểm tra](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/tests/Training/verify.php) thử luồng và các ranh giới. | Fixture nhỏ chỉ kiểm tra code, không được tính là dataset đủ train hoặc báo cáo accuracy. |
 
 ## Quy tắc riêng và giới hạn
 

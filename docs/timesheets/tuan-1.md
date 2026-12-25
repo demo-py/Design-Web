@@ -46,7 +46,8 @@
 
 ## Mốc ban đầu
 
-**Mốc đối chiếu ngày 23/12/2026.** Nhánh nhóm [Design-Web tại 0525c81](https://github.com/demo-py/Design-Web/tree/0525c81cf6931a4cc89a72a765a6d6363e19db2b) có bài [Nhật ký học tập](../../Examples/README.md). [WD-01 đến WD-06](../../REQUIREMENTS.md) áp dụng cho bản web tĩnh. Đề [Timesheets của ERP.Core tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Timesheets/REQUIREMENTS.md) dùng Laravel và có tiêu chí riêng. Không dùng kết quả kiểm thử WD để đánh dấu đạt TSH.
+**Mốc đối chiếu ngày 23/12/2026.** Đặc tả [Timesheets của ERP.Core tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Timesheets/REQUIREMENTS.md) dùng Laravel và có tiêu chí nghiệm thu riêng.
+
 
 ## Phần nhóm có thể dùng lại
 

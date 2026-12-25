@@ -66,4 +66,4 @@ Mở [/modules/timesheets](http://127.0.0.1:8196/modules/timesheets). Đăng nh�
 
 Chạy `php Modules/Timesheets/Tests/verify.php` từ ERP.Core với extension pdo_sqlite. Bộ thử dùng SQLite trong bộ nhớ và tài khoản giả, không cần chạy seed trước. Các kiểm tra HTTP qua Laravel bao gồm quyền, phạm vi, phiên bản phân công, khoảng trùng, kỳ khóa, khóa gửi lặp, tổng giờ và hoàn tác migration. Bộ thử dùng môi trường testing, chưa xác minh CSRF qua máy chủ thực hoặc khóa đồng thời trên ba hệ quản trị yêu cầu.
 
-Chạy `node --test tests/workflow.test.cjs` tại repo Design-Web để kiểm tra riêng bài web tĩnh. Xem [khai báo thay đổi](CUSTOMIZATION.md) về các chính sách chưa chốt và phần tích hợp còn thiếu.
+Xem [khai báo thay đổi](CUSTOMIZATION.md) về các chính sách chưa chốt và phần tích hợp còn thiếu.
