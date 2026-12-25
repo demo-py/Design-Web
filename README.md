@@ -1,37 +1,44 @@
 # Timesheets – Bảng chấm công theo dự án
 
-Phân hệ Timesheets dành cho ERP.Core, phục vụ ghi nhận thời gian làm việc theo dự án và công việc. Kho này lưu mã module Laravel, tài liệu thiết kế, kiểm thử và hồ sơ chuẩn bị hai chức năng AI của nhóm.
+Timesheets là phân hệ của ERP.Core, dùng để ghi nhận, duyệt và tổng hợp thời gian làm việc theo dự án và công việc. Giờ đã được duyệt có thể được bàn giao cho phân hệ Invoicing theo quyền và quy tắc tính phí.
 
-## Phạm vi đồ án
+## Chức năng chính
 
-- Ghi giờ theo công việc, kiểm tra quyền phân công và thời gian trùng lặp.
-- Đặc tả các luồng nộp, duyệt, điều chỉnh và bàn giao giờ tính phí.
-- Chuẩn bị dữ liệu, tiêu chí đánh giá và tích hợp cho hai chức năng AI theo mục 13 của đặc tả.
+| Luồng | Nội dung |
+| --- | --- |
+| TSH-MF-01 · Ghi giờ thủ công | Nhân viên chọn ngày, dự án, công việc và nhập thời gian. Hệ thống kiểm tra phân công, kỳ và khoảng giờ trùng. |
+| TSH-MF-02 · Bộ đếm | Bắt đầu, dừng bộ đếm và xác nhận dòng giờ theo quy tắc làm tròn. |
+| TSH-MF-03 · Nộp và duyệt | Nhân viên nộp bảng giờ theo kỳ. Quản lý duyệt hoặc từ chối trong phạm vi dự án được cấp quyền. |
+| TSH-MF-04 · Điều chỉnh | Lập yêu cầu điều chỉnh giờ đã duyệt hoặc khóa, giữ liên kết và lịch sử của bản gốc. |
+| TSH-MF-05 · Bàn giao tính phí | Tổng hợp giờ đủ điều kiện, bàn giao cho Invoicing và theo dõi trạng thái đối soát. |
+| TSH-MF-06/07 · Hỗ trợ AI | Gợi ý công việc cho dòng giờ nháp và soạn mô tả gửi khách có dẫn nguồn. Người dùng xác nhận trước khi áp dụng. |
 
-| Chức năng | Nhiệm vụ | Tài liệu |
-| --- | --- | --- |
-| AI-01 · TV4 | Gợi ý dự án và công việc cho dòng giờ nháp từ ngữ cảnh được phép sử dụng. | [Hướng dẫn gán nhãn](Modules/Timesheets/AI/AI-01/labeling_guide.md) |
-| AI-02 · TV5 | Đề xuất mô tả gửi khách dựa trên ghi chú có nguồn, kiểm soát tiết lộ thông tin. | [Hướng dẫn gán nhãn](Modules/Timesheets/AI/AI-02/labeling_guide.md) |
+Các luồng trên là phạm vi đặc tả. Xem [đặc tả Timesheets](Modules/Timesheets/REQUIREMENTS.md) và [ma trận kiểm thử](Modules/Timesheets/Tests/test-matrix.md) để biết tiêu chí và mức độ đã kiểm chứng.
 
-Hai chức năng có bộ dữ liệu và tiêu chí đánh giá riêng. Các manifest hiện là khung kiểm kê, chưa xác nhận đủ dữ liệu hoặc đạt nghiệm thu AI.
+## Người dùng và phân quyền
 
-## Tài liệu và chạy kiểm tra
+- **Nhân viên** ghi giờ và gửi bảng giờ của mình.
+- **Quản lý dự án** duyệt giờ thuộc dự án được phân công.
+- **Người tổng hợp** xem và xuất giờ trong phạm vi được cấp quyền.
 
-- [Đặc tả Timesheets](Modules/Timesheets/REQUIREMENTS.md) · yêu cầu nghiệp vụ và AI.
-- [Hướng dẫn module](Modules/Timesheets/README.md) · ghép vào ERP.Core và chạy kiểm thử Laravel.
-- [Hướng dẫn dữ liệu AI](Modules/Timesheets/AI/README.md) · kiểm kê và chia dữ liệu.
-- [Đề cương thực nghiệm](Modules/Timesheets/experiment_protocol.md) · điều kiện đánh giá và phê duyệt.
-- [Chuẩn AI của giảng viên](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md) · tiêu chí huấn luyện và nghiệm thu.
-- [Tiến độ tuần 1](docs/timesheets/tuan-1.md) · [Báo cáo thành viên](markdown.md).
-- [Quy tắc làm việc](AGENTS.md) · [Nhật ký sử dụng AI](AI_USAGE.md).
+## Công nghệ và chạy thử
 
-Chạy kiểm thử công cụ dữ liệu từ thư mục gốc bằng Python 3.10 trở lên.
+Module sử dụng PHP, Laravel, Blade và cơ sở dữ liệu của ERP.Core. Repo lưu module và tài liệu nhóm. Để chạy giao diện, cần ghép module vào môi trường ERP.Core riêng theo [hướng dẫn cài đặt và kiểm thử](Modules/Timesheets/README.md).
+
+Từ gốc repo, có thể kiểm tra công cụ dữ liệu bằng Python 3.10 trở lên.
 
 ```powershell
 python -B -m unittest discover -s Modules/Timesheets/Tests -p test_prepare.py
 ```
 
-Module cần môi trường ERP.Core để chạy Laravel. Xem hướng dẫn module để thiết lập môi trường thử riêng. Chỉ dùng dữ liệu được cấp quyền và đã xử lý theo quy định của nhóm.
+## Tài liệu dự án
+
+- [Khai báo tùy chỉnh](Modules/Timesheets/CUSTOMIZATION.md) · quy tắc nghiệp vụ và phạm vi thay đổi.
+- [Sơ đồ dữ liệu](Modules/Timesheets/docs/erd.md) · các bảng và quan hệ.
+- [Tích hợp](Modules/Timesheets/docs/integrations.md) · hợp đồng với các phân hệ liên quan.
+- [Tiến độ tuần 1](docs/timesheets/tuan-1.md) · [Báo cáo thành viên](markdown.md).
+- [Hướng dẫn dữ liệu AI](Modules/Timesheets/AI/README.md) · [Đề cương thực nghiệm](Modules/Timesheets/experiment_protocol.md) · [Chuẩn AI của giảng viên](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md).
+- [Quy tắc làm việc](AGENTS.md) · [Nhật ký sử dụng AI](AI_USAGE.md).
 
 ### Cấu trúc thư mục TimeSheets
 
