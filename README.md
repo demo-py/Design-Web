@@ -2,6 +2,8 @@
 
 Timesheets là phân hệ của ERP.Core, dùng để ghi nhận, duyệt và tổng hợp thời gian làm việc theo dự án và công việc. Giờ đã được duyệt có thể được bàn giao cho phân hệ Invoicing theo quyền và quy tắc tính phí.
 
+Phạm vi được đối chiếu với [đặc tả Timesheets của giảng viên](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Timesheets/REQUIREMENTS.md). Đây là repo lưu module và tài liệu nhóm trong `Modules/Timesheets/`.
+
 ## Chức năng chính
 
 | Luồng | Nội dung |
@@ -14,6 +16,10 @@ Timesheets là phân hệ của ERP.Core, dùng để ghi nhận, duyệt và t�
 | TSH-MF-06/07 · Hỗ trợ AI | Gợi ý công việc cho dòng giờ nháp và soạn mô tả gửi khách có dẫn nguồn. Người dùng xác nhận trước khi áp dụng. |
 
 Các luồng trên là phạm vi đặc tả. Xem [đặc tả Timesheets](Modules/Timesheets/REQUIREMENTS.md) và [ma trận kiểm thử](Modules/Timesheets/Tests/test-matrix.md) để biết tiêu chí và mức độ đã kiểm chứng.
+
+## Trạng thái tuần 1
+
+Theo [báo cáo tuần 1](docs/timesheets/tuan-1.md), 11/25 đầu việc có đủ sản phẩm để bàn giao. Bản thử đã có luồng ghi giờ và kiểm tra quyền duyệt. Các xác nhận liên phân hệ, quyết định G0 và dữ liệu AI có quyền sử dụng tại G1 còn chờ hoàn tất. Xem báo cáo để biết người phụ trách và bằng chứng từng việc.
 
 ## Người dùng và phân quyền
 

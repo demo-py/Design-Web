@@ -82,3 +82,11 @@ Mỗi dòng dùng tiền tố TSH cho cả ba mã. Đây là kịch bản cần 
 | TV5 | Nguồn cặp ghi chú và mô tả, người chấm, quy tắc ẩn dữ liệu nhạy cảm | Ít nhất 500 cặp đã duyệt, 100 đầu vào kiểm thử, 20% trường hợp kiểm thử thiếu hoặc mâu thuẫn nguồn |
 
 Ghi người duyệt, ngày và liên kết quyết định khi có xác nhận. Không mặc định đã qua G0 hoặc G1. Mỗi chức năng AI cần đánh giá độc lập theo [chuẩn nghiệm thu](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md). Dữ liệu giả cho kiểm thử không thay thế dữ liệu huấn luyện.
+
+## Rà soát README và trạng thái nhánh
+
+- Đối chiếu đặc tả Timesheets với [ERP.Core của giảng viên tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Timesheets/REQUIREMENTS.md). Nội dung đặc tả giữ nguyên, các liên kết ra ngoài module trỏ về bản nguồn.
+- Ba lượt kiểm tra README đối chiếu bảy luồng, cây tệp được Git theo dõi, liên kết Markdown nội bộ và 8 kiểm thử Python. Các lượt này kiểm tra tài liệu và công cụ dữ liệu.
+- Tiến độ bàn giao vẫn là **11/25** theo bảng trên. T005, T007, T011, T012, T015–T022, T024 và T025 còn cần xác nhận hoặc bằng chứng. T023 có hướng dẫn nhãn, chưa chứng minh dữ liệu đã được duyệt.
+- Kết quả Laravel và Docker ghi ở mục kiểm chứng kỹ thuật là bằng chứng từ lần chạy trước. Lần rà soát này chưa chạy lại Laravel hoặc Docker. Chưa có phê duyệt G0–G1 và chưa nghiệm thu đầy đủ tuần 1.
+- Nhánh `feat/timesheets-week1` đã có trên GitHub và các commit của nhánh đó nằm trong lịch sử `main` tại mốc `6fa27cd`. Nhánh rà soát tài liệu được giữ riêng để nhóm xem xét trước khi tích hợp.

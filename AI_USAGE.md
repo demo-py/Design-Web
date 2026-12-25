@@ -20,6 +20,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · Dọn cấu trúc | AI hỗ trợ bỏ phần Web Design ở gốc, cập nhật quy tắc và chú thích cây Timesheets trong README. | Đối chiếu 57 tệp trong cây, kiểm tra liên kết Markdown nội bộ và chạy 8 kiểm thử Python. Chưa chạy lại Laravel. |
 
+| TSH · Rà soát README | AI hỗ trợ đối chiếu đặc tả giảng viên, cập nhật README và ghi trạng thái tuần 1. | Kiểm tra nguồn, cây tệp, liên kết và 8 kiểm thử Python trong ba lượt. Chưa chạy lại Laravel hoặc Docker. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.
