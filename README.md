@@ -4,30 +4,30 @@ Repo lưu module Timesheets cho ERP.Core, tài liệu nhóm và bộ kiểm th�
 
 ### Cấu trúc thư mục TimeSheets
 
-Chú thích sau dấu `#` mô tả vai trò từng thư mục và tệp. Các đường dẫn trong cây là đường dẫn được Git theo dõi.
+Chú thích sau dấu `#` mô tả vai trò từng tệp. Các đường dẫn trong cây là đường dẫn được Git theo dõi.
 
 ~~~text
 Design-Web/
-├── docs/                                                                             # Tài liệu dự án
-│   └── timesheets/                                                                   # Tài liệu tiến độ nhóm
+├── docs/
+│   └── timesheets/
 │       └── tuan-1.md                                                                 # Theo dõi đầu việc và bằng chứng tuần 1
-├── Modules/                                                                          # Mã các module
-│   └── Timesheets/                                                                   # Module bảng chấm công
-│       ├── AI/                                                                       # Công cụ và tài liệu dữ liệu AI
-│       │   ├── AI-01/                                                                # Gợi ý dự án và công việc
+├── Modules/
+│   └── Timesheets/
+│       ├── AI/
+│       │   ├── AI-01/
 │       │   │   ├── dataset_manifest.json                                             # Khung khai báo nguồn và trạng thái dữ liệu
 │       │   │   ├── labeling_guide.md                                                 # Hướng dẫn gán nhãn và rà soát
 │       │   │   └── prepare_dataset.py                                                # Kiểm tra và chia dữ liệu của từng AI
-│       │   ├── AI-02/                                                                # Soạn mô tả gửi khách
+│       │   ├── AI-02/
 │       │   │   ├── dataset_manifest.json                                             # Khung khai báo nguồn và trạng thái dữ liệu
 │       │   │   ├── labeling_guide.md                                                 # Hướng dẫn gán nhãn và rà soát
 │       │   │   └── prepare_dataset.py                                                # Kiểm tra và chia dữ liệu của từng AI
 │       │   ├── prepare.py                                                            # Điều phối công cụ chuẩn bị dữ liệu AI
 │       │   └── README.md                                                             # Hướng dẫn chuẩn bị dữ liệu AI
-│       ├── Config/                                                                   # Cấu hình module
+│       ├── Config/
 │       │   └── config.php                                                            # Cấu hình module Laravel
-│       ├── Database/                                                                 # Thiết kế cơ sở dữ liệu
-│       │   └── Migrations/                                                           # Các bước tạo bảng
+│       ├── Database/
+│       │   └── Migrations/
 │       │       ├── 2026_12_23_000001_create_timesheet_drafts.php                     # Tạo bảng dòng giờ nháp
 │       │       ├── 2026_12_23_000002_create_tsh_timer_runs.php                       # Tạo bảng lần chạy bộ đếm
 │       │       ├── 2026_12_23_000003_create_tsh_submissions.php                      # Tạo bảng hồ sơ nộp giờ
@@ -35,40 +35,40 @@ Design-Web/
 │       │       ├── 2026_12_23_000005_create_tsh_corrections.php                      # Tạo bảng phiếu điều chỉnh
 │       │       ├── 2026_12_23_000006_create_tsh_billing_batches.php                  # Tạo bảng đợt bàn giao tính phí
 │       │       └── 2026_12_23_000007_create_tsh_billing_lines.php                    # Tạo bảng dòng bàn giao tính phí
-│       ├── docs/                                                                     # Tài liệu dự án
+│       ├── docs/
 │       │   ├── corrections.md                                                        # Thiết kế điều chỉnh giờ đã duyệt
 │       │   ├── docker-smoke.md                                                       # Kết quả kiểm thử Docker
 │       │   ├── erd.md                                                                # Sơ đồ và quan hệ các bảng dữ liệu
 │       │   ├── integrations.md                                                       # Hợp đồng tích hợp với phân hệ khác
 │       │   └── report-sample.md                                                      # Mẫu báo cáo giờ và tính phí
-│       ├── Examples/                                                                 # Ví dụ thực hành của ERP.Core
+│       ├── Examples/
 │       │   ├── ai_contract.json                                                      # Hợp đồng hai chức năng AI
 │       │   ├── fixtures.json                                                         # Dữ liệu mẫu cho luồng thực hành
 │       │   ├── README.md                                                             # Hướng dẫn chạy ví dụ ERP.Core
 │       │   └── Workflow.php                                                          # Luồng xử lý mẫu từ ERP.Core
-│       ├── Http/                                                                     # Xử lý HTTP
-│       │   └── Controllers/                                                          # Các bộ xử lý yêu cầu
+│       ├── Http/
+│       │   └── Controllers/
 │       │       ├── ApproveLineController.php                                         # Tiếp nhận thao tác duyệt dòng giờ
 │       │       └── EntryController.php                                               # Xử lý yêu cầu bảng giờ cá nhân
-│       ├── Providers/                                                                # Đăng ký thành phần Laravel
+│       ├── Providers/
 │       │   └── ModuleServiceProvider.php                                             # Nạp thành phần của module
-│       ├── Resources/                                                                # Tài nguyên giao diện
-│       │   └── views/                                                                # Mẫu giao diện Blade
+│       ├── Resources/
+│       │   └── views/
 │       │       ├── day.blade.php                                                     # Giao diện bảng giờ theo ngày
 │       │       └── style.blade.php                                                   # Kiểu hiển thị cho bảng giờ
-│       ├── Routes/                                                                   # Đường dẫn chức năng
+│       ├── Routes/
 │       │   └── web.php                                                               # Khai báo route Laravel
-│       ├── Services/                                                                 # Logic nghiệp vụ
+│       ├── Services/
 │       │   ├── DraftEntries.php                                                      # Kiểm tra và lưu dòng giờ nháp
 │       │   └── TimePolicy.php                                                        # Quy tắc tính và kiểm tra thời gian
-│       ├── Tests/                                                                    # Kiểm thử module
-│       │   ├── docker/                                                               # Môi trường kiểm thử Docker
+│       ├── Tests/
+│       │   ├── docker/
 │       │   │   ├── .gitattributes                                                    # Quy định định dạng dòng cho bộ thử Docker
 │       │   │   ├── compose.yaml                                                      # Cấu hình dịch vụ kiểm thử Docker
 │       │   │   ├── Dockerfile                                                        # Định nghĩa môi trường kiểm thử Docker
 │       │   │   ├── http.sh                                                           # Kiểm tra truy cập HTTP trong môi trường thử
 │       │   │   └── smoke.sh                                                          # Chạy kiểm tra nhanh bằng Docker
-│       │   ├── fixtures/                                                             # Dữ liệu thử
+│       │   ├── fixtures/
 │       │   │   └── week.php                                                          # Dữ liệu thử cho một tuần
 │       │   ├── approval-access.php                                                   # Kiểm thử phạm vi quyền duyệt
 │       │   ├── bootstrap.php                                                         # Khởi tạo môi trường kiểm thử PHP
@@ -87,7 +87,6 @@ Design-Web/
 ├── markdown.md                                                                       # Báo cáo tiến độ thành viên
 ├── README.md                                                                         # Tổng quan và hướng dẫn dự án
 └── Rule.md                                                                           # Tóm tắt quy tắc làm việc
-
 ~~~
 
 ## Bắt đầu
