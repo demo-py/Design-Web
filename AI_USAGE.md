@@ -26,6 +26,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · Tách tài nguyên giao diện | AI hỗ trợ tách HTML Blade, CSS, JavaScript và thêm xem trước thời lượng. | Laravel SQLite đạt 51/51 và 19/19, gồm kiểm tra quyền truy cập tài nguyên. |
 
+| TSH · Tách Blade | AI hỗ trợ chia trang chính thành các phần điều hướng, lịch tuần, tổng giờ, biểu mẫu và nhật ký. | Đối chiếu cây tệp và kiểm tra lại Laravel, trình duyệt trên Docker. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

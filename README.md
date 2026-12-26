@@ -104,7 +104,12 @@ Design-Web/
 │       │   │   └── js/
 │       │   │       └── timesheets.js                                                 # Xem trước thời lượng khi nhập giờ
 │       │   └── views/
-│       │       └── day.blade.php                                                     # HTML Blade của bảng giờ và lịch tuần
+│       │       ├── day.blade.php                                                     # Trang chính ghép các phần giao diện
+│       │       ├── form.blade.php                                                    # Biểu mẫu ghi giờ thủ công
+│       │       ├── header.blade.php                                                  # Thanh điều hướng Timesheets
+│       │       ├── journal.blade.php                                                 # Nhật ký giờ công trong ngày
+│       │       ├── summary.blade.php                                                 # Tổng giờ và phân loại giờ
+│       │       └── week.blade.php                                                    # Lịch và tổng giờ theo tuần
 │       ├── Routes/
 │       │   └── web.php                                                               # Khai báo route Laravel
 │       ├── Services/

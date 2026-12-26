@@ -6,7 +6,12 @@ Nhóm giữ nguyên `Config/config.php`, `REQUIREMENTS.md` và bốn tệp `Exam
 
 ## Cấu trúc giao diện
 
-- [day.blade.php](Resources/views/day.blade.php) chứa HTML Blade, biểu mẫu và dữ liệu hiển thị.
+- [day.blade.php](Resources/views/day.blade.php) là trang chính, ghép các phần Blade và nạp CSS, JavaScript.
+- [header.blade.php](Resources/views/header.blade.php) chứa thanh điều hướng.
+- [week.blade.php](Resources/views/week.blade.php) hiển thị lịch tuần.
+- [summary.blade.php](Resources/views/summary.blade.php) hiển thị tổng giờ trong ngày.
+- [form.blade.php](Resources/views/form.blade.php) chứa biểu mẫu ghi giờ.
+- [journal.blade.php](Resources/views/journal.blade.php) hiển thị nhật ký giờ công.
 - [timesheets.css](Resources/assets/css/timesheets.css) chứa màu sắc, bố cục và quy tắc responsive.
 - [timesheets.js](Resources/assets/js/timesheets.js) xem trước thời lượng khi nhập giờ. Máy chủ vẫn kiểm tra dữ liệu khi lưu.
 - [AssetController.php](Http/Controllers/AssetController.php) phục vụ hai tệp tài nguyên qua route có kiểm tra quyền.
