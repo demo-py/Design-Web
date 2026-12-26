@@ -68,6 +68,22 @@ check($weekly->minutesByDay($other->id, '2026-12-21', '2026-12-27')->isEmpty(), 
 check($weekly->minutesByDay($owner->id, '2026-12-28', '2027-01-03')->isEmpty(), 'weekly totals respect date range');
 check(str_contains($page->getContent(), 'aria-current="date"')
     && str_contains($page->getContent(), '<b>1 giờ 45 phút</b>'), 'weekly navigation and total');
+function assetResponse(?User $user, string $file): \Symfony\Component\HttpFoundation\Response
+{
+    global $kernel;
+    Auth::forgetGuards();
+    if ($user) {
+        Auth::guard('web')->setUser($user);
+    }
+    return $kernel->handle(Request::create('http://localhost/modules/timesheets/assets/'.$file, 'GET',
+        [], [], [], ['HTTP_ACCEPT' => 'application/json']));
+}
+$css = assetResponse($owner, 'timesheets.css');
+$js = assetResponse($owner, 'timesheets.js');
+check($css->getStatusCode() === 200 && str_starts_with($css->headers->get('Content-Type'), 'text/css'), 'CSS asset');
+check($js->getStatusCode() === 200 && str_starts_with($js->headers->get('Content-Type'), 'text/javascript'), 'JavaScript asset');
+check(assetResponse($owner, 'other.txt')->getStatusCode() === 404, 'unknown asset denied');
+check(assetResponse(null, 'timesheets.css')->getStatusCode() === 401, 'guest asset denied');
 check(visit($owner, $change(['day' => '2026-12-16']))->getStatusCode() === 422, 'previous week locked');
 foreach ([
     ['2026-12-23', '10:45', '21:00', 302], // 105 + 615 = 720

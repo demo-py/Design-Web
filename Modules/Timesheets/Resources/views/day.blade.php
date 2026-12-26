@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Giờ công của tôi · Timesheets</title>
-    <style>@include('timesheets::style')</style>
+    <link rel="stylesheet" href="{{ route('modules.timesheets.assets.show', ['file' => 'timesheets.css']) }}">
+    <script src="{{ route('modules.timesheets.assets.show', ['file' => 'timesheets.js']) }}" defer></script>
 </head>
 <body>
 @php
@@ -106,10 +107,11 @@
                         </select>
                     </label>
                     <div class="hours">
-                        <label>Bắt đầu<input type="time" name="start" required value="{{ old('start') }}"></label>
-                        <label>Kết thúc<input type="time" name="end" required value="{{ old('end') }}"></label>
+                        <label>Bắt đầu<input id="start-time" type="time" name="start" required value="{{ old('start') }}"></label>
+                        <label>Kết thúc<input id="end-time" type="time" name="end" required value="{{ old('end') }}"></label>
                     </div>
                     <p class="field-hint">Giờ kết thúc sớm hơn được tính sang hôm sau. Tối đa 12 giờ theo ngày bắt đầu.</p>
+                    <output class="duration-preview" for="start-time end-time" aria-live="polite" hidden></output>
                     <label>Mô tả công việc<textarea name="description" rows="3" required maxlength="500" placeholder="Bạn đã làm gì trong khoảng giờ này?">{{ old('description') }}</textarea></label>
                     <label>Loại giờ
                         <select name="billable" required>

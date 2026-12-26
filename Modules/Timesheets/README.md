@@ -4,6 +4,13 @@ Tuần 1 có bản thử **TSH-MF-01**, kiểm tra quyền duyệt MF-03, [ERD 1
 
 Nhóm giữ nguyên `Config/config.php`, `REQUIREMENTS.md` và bốn tệp `Examples/` từ [ERP.Core tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/tree/1cc701cd7e665cac809556e568fd24106a5cdff3). Các liên kết đi ra ngoài module trong tài liệu gốc được hiểu theo cây ERP.Core tại commit đó. Route chính mở bảng giờ cá nhân, bộ ví dụ vẫn nằm tại `/modules/timesheets/examples`. Nhóm chỉ lưu module và tài liệu của nhóm vào Git, không lưu bản sao môi trường Laravel.
 
+## Cấu trúc giao diện
+
+- [day.blade.php](Resources/views/day.blade.php) chứa HTML Blade, biểu mẫu và dữ liệu hiển thị.
+- [timesheets.css](Resources/assets/css/timesheets.css) chứa màu sắc, bố cục và quy tắc responsive.
+- [timesheets.js](Resources/assets/js/timesheets.js) xem trước thời lượng khi nhập giờ. Máy chủ vẫn kiểm tra dữ liệu khi lưu.
+- [AssetController.php](Http/Controllers/AssetController.php) phục vụ hai tệp tài nguyên qua route có kiểm tra quyền.
+
 ## Ghép vào bản phát triển riêng
 
 Từ gốc repo nhóm, chạy trong PowerShell với PHP 8.3+, pdo_sqlite và Composer. Đặt bản nguồn ERP.Core chỉ đọc cạnh repo nhóm. Các lệnh sau tạo môi trường riêng trong thư mục nhóm đã được Git bỏ qua, không sao chép Git, tệp môi trường hay tài khoản. Nếu đã có môi trường, chuyển thẳng tới bước kiểm tra.
@@ -42,7 +49,7 @@ try {
 } finally { Pop-Location }
 ```
 
-Kết quả mong đợi là `47 checks passed.`, `19 checks passed.` và 11 route. Không cần seed hoặc migrate để chạy verify.
+Kết quả mong đợi là `51 checks passed.`, `19 checks passed.` và 12 route. Không cần seed hoặc migrate để chạy verify.
 
 ## Chạy thử giao diện
 

@@ -65,6 +65,6 @@ Ghi nháp, tra cứu và cộng giờ theo ngày bắt đầu của người đ�
 
 ## Triển khai và kiểm tra
 
-[verify.php](Tests/verify.php) đạt **47/47** sau khi bổ sung lịch tuần, [approval-access.php](Tests/approval-access.php) đạt **19/19** trên SQLite trong bộ nhớ. Bản tuần 1 có 43 kiểm tra trước khi bổ sung lịch tuần. Laravel nhận 3 route nghiệp vụ và 8 route thực hành. [Ma trận kiểm thử](Tests/test-matrix.md) ghi phạm vi thử. Chưa nghiệm thu xuyên suốt MF-01 đến MF-07.
+[verify.php](Tests/verify.php) đạt **51/51** sau khi tách tài nguyên giao diện, [approval-access.php](Tests/approval-access.php) đạt **19/19** trên SQLite trong bộ nhớ. Bản tuần 1 có 43 kiểm tra. Laravel nhận 3 route nghiệp vụ, 8 route thực hành và 1 route tài nguyên. [Ma trận kiểm thử](Tests/test-matrix.md) ghi phạm vi thử. Chưa nghiệm thu xuyên suốt MF-01 đến MF-07.
 
 Đặt phần bổ sung vào cây ERP.Core, giữ thư mục Examples của giảng viên, chạy migration, kiểm tra đăng nhập và ca 09:00–10:00, 09:59–10:45, 10:00–10:45. Thử thêm thời lượng âm, bản cũ, quyền bị thu hồi, kỳ khóa, tải lại và gửi lặp. Chạy lại với hai kết nối đồng thời trên MySQL, PostgreSQL và SQL Server trước khi nghiệm thu. Sao lưu trước khi triển khai. Trên môi trường trống có thể chạy down riêng cho migration mới để gỡ bảng theo thứ tự phụ thuộc. Khi đã có dữ liệu phải sao lưu, kiểm tra phục hồi và phối hợp Leader trước khi gỡ.

@@ -11,6 +11,7 @@ Từ thư mục ERP.Core thử đã nạp module và Composer, chạy `php Modul
 | verify · riêng tư | Mô tả có HTML, xem NV02 hoặc ngày khác | Escape HTML, chỉ hiện cho NV01 đúng ngày |
 | verify · lịch tuần | Tổng theo ngày của NV01, NV02 và tuần kế tiếp | Hiện đúng 105 phút ngày 23, không lộ giờ người khác, không tính ngoài tuần |
 | verify · điều hướng | Mở ngày 23/12 | Có ngày được chọn và tổng tuần 1 giờ 45 phút |
+| verify · tài nguyên | Truy cập CSS, JavaScript, tên tệp khác và truy cập khi chưa đăng nhập | Trả đúng kiểu nội dung cho hai tệp, 404 cho tên khác, 401 cho khách |
 | verify · giới hạn | Thêm 615 phút, sau đó thêm 1 phút | Tổng 720 hợp lệ, 721 trả 422 |
 | verify · ca đêm | 24/12 23:00–01:00, 25/12 00:59 hoặc 01:00, ca đêm giao dòng đã có ngày 27 | Lưu 1380–1500 ngày 24. Chặn giao ở cả hai hướng, cho liền kề |
 | verify · timer | 1, 900, 901 giây. Chạy hai phiên cùng người, khác người, dừng rồi chạy lại | 15, 15, 30 phút. Chặn trùng slot, cho phép khác người và tái sử dụng sau dừng |

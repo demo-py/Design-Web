@@ -93,13 +93,18 @@ Design-Web/
 │       ├── Http/
 │       │   └── Controllers/
 │       │       ├── ApproveLineController.php                                         # Tiếp nhận thao tác duyệt dòng giờ
+│       │       ├── AssetController.php                                               # Phục vụ CSS và JavaScript của module
 │       │       └── EntryController.php                                               # Xử lý yêu cầu bảng giờ cá nhân
 │       ├── Providers/
 │       │   └── ModuleServiceProvider.php                                             # Nạp thành phần của module
 │       ├── Resources/
+│       │   ├── assets/
+│       │   │   ├── css/
+│       │   │   │   └── timesheets.css                                                 # Định dạng giao diện Timesheets
+│       │   │   └── js/
+│       │   │       └── timesheets.js                                                 # Xem trước thời lượng khi nhập giờ
 │       │   └── views/
-│       │       ├── day.blade.php                                                     # Giao diện bảng giờ theo ngày
-│       │       └── style.blade.php                                                   # Kiểu hiển thị cho bảng giờ
+│       │       └── day.blade.php                                                     # HTML Blade của bảng giờ và lịch tuần
 │       ├── Routes/
 │       │   └── web.php                                                               # Khai báo route Laravel
 │       ├── Services/

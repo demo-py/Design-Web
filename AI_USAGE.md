@@ -24,6 +24,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · Giao diện cá nhân | AI hỗ trợ thiết kế lịch tuần, thẻ tổng giờ và bố cục nhập giờ tham khảo Odoo Timesheets. | Laravel SQLite đạt 47/47 và 19/19. Kiểm tra Chrome ở 1440 và 390 px, điều hướng tuần và tràn ngang. |
 
+| TSH · Tách tài nguyên giao diện | AI hỗ trợ tách HTML Blade, CSS, JavaScript và thêm xem trước thời lượng. | Laravel SQLite đạt 51/51 và 19/19, gồm kiểm tra quyền truy cập tài nguyên. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.
