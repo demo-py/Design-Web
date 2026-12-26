@@ -36,6 +36,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · T005 | AI hỗ trợ tổng hợp quyết định đề xuất và ma trận nghiệm thu từ hồ sơ T007. | Rà soát tài liệu và liên kết. Biên bản họp, phê duyệt G0/G1 và xác nhận của chủ nguồn còn chờ người phụ trách. |
 
+| TSH · Kiểm chứng T005/T007 | AI hỗ trợ thêm kiểm tra hồ sơ quyết định và hợp đồng tham chiếu ngoại tuyến. | 29/29 kiểm thử Python, 51/51 và 19/19 trên Docker cách ly. Cổng phê duyệt trả 2 vì còn chờ xác nhận chủ nguồn và G0/G1. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

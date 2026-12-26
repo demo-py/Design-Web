@@ -29,8 +29,8 @@
 
 | Thành viên | Mã | Việc cần xác nhận hoặc bổ sung |
 |---|---|---|
-| TV1 | T005 | Đã chuẩn bị [hồ sơ quyết định](T005-decisions.md) theo T007 và ma trận bảy luồng. Còn chờ họp, ghi người duyệt, ngày và bằng chứng. Hai AI chưa đủ hồ sơ G0/G1. |
-| TV2 | T007 | Đã đối chiếu đặc tả và mã nền, bổ sung ánh xạ, ca kiểm tra và phiếu bàn giao trong [hợp đồng tích hợp](../../Modules/Timesheets/docs/integrations.md). Chạy lại Timesheets trên Docker đạt 51/51 và 19/19 với dữ liệu giả. Còn chờ Employees, Project, Planning xác nhận mã, phiên bản, thu hồi quyền và ngoại lệ. |
+| TV1 | T005 | Đã chuẩn bị [hồ sơ quyết định](T005-decisions.md), ma trận bảy luồng và công cụ kiểm tra hồ sơ. Còn chờ họp, ghi người duyệt, ngày và bằng chứng. Hai AI chưa đủ hồ sơ G0/G1. |
+| TV2 | T007 | Đã đối chiếu đặc tả và mã nền, bổ sung ánh xạ, phiếu bàn giao và kiểm thử hợp đồng tham chiếu trong [hợp đồng tích hợp](../../Modules/Timesheets/docs/integrations.md). Còn chờ Employees, Project, Planning xác nhận và kiểm tra API thật. |
 | TV3 | T011, T012, T015 | Chốt [quy trình sửa sau duyệt và sau hóa đơn](../../Modules/Timesheets/docs/corrections.md), xác nhận Invoicing, lấy ý kiến TV1 và TV5 về [báo cáo mẫu](../../Modules/Timesheets/docs/report-sample.md) |
 | TV4 | T016–T020 | Kiểm kê nguồn thật, quyền và máy chạy. Áp dụng [nhãn AI-01](../../Modules/Timesheets/AI/AI-01/labeling_guide.md), xác minh ≥500 ngữ cảnh, ≥2.000 ứng viên, ≥5.000 cặp, ≥30% âm khó trong mẫu âm và ≥100 ngữ cảnh test. TV5 rà soát và ký |
 | TV5 | T021, T022, T024, T025 | Kiểm kê ≥500 cặp đã duyệt, chốt quyền, tài nguyên, người chấm, ≥100 đầu vào test và ≥20% thiếu hoặc mâu thuẫn nguồn trong test. TV4 rà soát và ký |

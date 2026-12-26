@@ -130,3 +130,13 @@ TV1 xem ánh xạ và quyết định cần chốt cùng người phụ trách n
 | Employees | Chưa có | Chưa có | Chưa có | Chờ xác nhận |
 | Project | Chưa có | Chưa có | Chưa có | Chờ xác nhận |
 | Planning | Chưa có | Chưa có | Chưa có | Chờ xác nhận |
+
+### Kiểm tra hợp đồng đề xuất trên máy
+
+Từ gốc repo, chạy lệnh sau với Python 3.10 trở lên.
+
+~~~powershell
+python -B -m unittest discover -s Modules/Timesheets/Tests -p test_t007_contract.py
+~~~
+
+[Mô hình tham chiếu](../Tests/t007_contract.py) chỉ chạy trong bộ thử. Các ca kiểm tra ánh xạ, cách ly doanh nghiệp, thu hồi, phiên bản, gửi lặp, quyền theo dự án và ca qua ngày bằng dữ liệu giả. Mô hình không kết nối API, không ghi bảng thật và không cấp quyền Spatie. Khi có nguồn thật cần kiểm tra lại xác thực, ánh xạ, múi giờ và hiệu lực trên hệ thống tích hợp.

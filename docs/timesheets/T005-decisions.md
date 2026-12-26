@@ -95,3 +95,15 @@ Nếu các phân hệ chưa có API, TV1 đề nghị thầy xác nhận phạm 
 | TV5 | Chốt quyền xuất, ẩn danh, người chấm và manifest AI-02 với TV4 rà soát. | G0 và G1 trước huấn luyện |
 
 Các mốc trên là đề xuất. TV1 ghi ngày cam kết và người nhận việc sau khi nhóm xác nhận.
+
+## 6. Kiểm tra hồ sơ
+
+Từ gốc repo, chạy:
+
+~~~powershell
+python -B Modules/Timesheets/Tests/audit_t005.py
+python -B -m unittest discover -s Modules/Timesheets/Tests -p test_t005_record.py
+python -B Modules/Timesheets/Tests/audit_t005.py --require-approved
+~~~
+
+Lệnh cuối trả mã 2 nếu D01–D08 hoặc G0 còn chờ. G1 theo dõi riêng. Công cụ kiểm tra tính đầy đủ của trường và ngày, không xác thực chữ ký hoặc quyền của người duyệt. TV1 cần kiểm tra bằng chứng gốc.

@@ -126,10 +126,14 @@ Design-Web/
 │       │   ├── fixtures/
 │       │   │   └── week.php                                                          # Dữ liệu thử cho một tuần
 │       │   ├── approval-access.php                                                   # Kiểm thử phạm vi quyền duyệt
+│       │   ├── audit_t005.py                                                         # Kiểm tra hồ sơ quyết định và trạng thái phê duyệt
 │       │   ├── bootstrap.php                                                         # Khởi tạo môi trường kiểm thử PHP
 │       │   ├── schema-sql.php                                                        # Kiểm tra SQL sinh từ migration
 │       │   ├── seed-local.php                                                        # Tạo dữ liệu thử trong môi trường riêng
+│       │   ├── t007_contract.py                                                      # Mô hình hợp đồng T007 dùng riêng cho kiểm thử
 │       │   ├── test-matrix.md                                                        # Ma trận ca kiểm thử và bằng chứng
+│       │   ├── test_t005_record.py                                                   # Kiểm thử tính đầy đủ của hồ sơ T005
+│       │   ├── test_t007_contract.py                                                 # Kiểm thử hợp đồng T007 bằng dữ liệu giả
 │       │   ├── test_prepare.py                                                       # Kiểm thử công cụ chuẩn bị dữ liệu AI
 │       │   └── verify.php                                                            # Chạy bộ kiểm tra module Timesheets
 │       ├── CUSTOMIZATION.md                                                          # Phạm vi thay đổi và quy tắc nghiệp vụ
