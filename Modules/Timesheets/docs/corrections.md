@@ -11,3 +11,13 @@ TV3 đề xuất quy trình MF-04, TV1 kiểm tra. Trạng thái chờ xác nh�
 ## Ca nghiệm thu
 
 Hóa đơn INV8 có 480 phút. Đề nghị giảm còn 360 phút do trùng thời gian, tạo phiếu −120 phút. Duyệt khi INV8 đã phát hành thì số gốc vẫn là 480. Sau xác nhận chứng từ bù, số hiệu lực là 360. Gửi lại cùng yêu cầu vẫn là 360. Dùng phiên bản cũ bị chặn. Chưa xác nhận chính sách phát hành chứng từ bù nên chỉ mô phỏng trong kiểm thử.
+
+## Quyết định chốt G0 & Quy tắc đối soát Invoicing (T011)
+
+- **Ngày chốt:** 26/12/2026 | **Người đề xuất:** TV3 | **Người rà soát:** TV1
+- **Nguồn đơn giá & Phiên bản áp dụng:** Đơn giá lấy từ cấu hình hợp đồng theo dự án tại thời điểm lập đợt bàn giao (`allocation_id`) và lưu cố định cùng mã phiên bản giá (`rate_version`). Thiếu đơn giá thì chặn bàn giao và giữ ở hàng chờ.
+- **Vòng đời xử lý điều chỉnh sau hóa đơn (`INV8`):**
+  1. Nhân viên tạo phiếu điều chỉnh (`pending`) trên phiên bản mới nhất của dòng giờ gốc (`480 phút`, `delta_minutes = -120`).
+  2. Quản lý có thẩm quyền (khác người gửi, đúng doanh nghiệp và dự án) phê duyệt. Nếu dòng gốc chưa lập hóa đơn, phiếu chuyển ngay sang `applied`.
+  3. Nếu dòng gốc đã gắn `invoice_ref = INV8`, phiếu chuyển sang `reconciling` và đẩy yêu cầu phát hành chứng từ bù trừ sang `Invoicing` với `request_id` duy nhất.
+  4. Khi nhận xác nhận chứng từ bù trừ từ `Invoicing`, phiếu chuyển sang `applied`. Báo cáo hiển thị tách bạch: **Giờ gốc (`480`)**, **Chênh lệch đã áp dụng (`-120`)**, **Tổng hiệu lực (`360`)**, kèm liên kết tới `INV8` và mã chứng từ bù trừ.
