@@ -1,0 +1,97 @@
+# T005 · Hồ sơ chốt nghiệp vụ Timesheets
+
+**Trạng thái** dự thảo để TV1 chủ trì xác nhận. Chưa có biên bản họp hoặc chữ ký của chủ nghiệp vụ. T005 còn mở.
+
+## Căn cứ
+
+- [Đặc tả Timesheets](../../Modules/Timesheets/REQUIREMENTS.md), mục 5–8 và 12–13.
+- [Quy tắc thiết kế tuần 1](../../Modules/Timesheets/CUSTOMIZATION.md) và [ERD](../../Modules/Timesheets/docs/erd.md).
+- [T007 và T012 · Hợp đồng tích hợp](../../Modules/Timesheets/docs/integrations.md). T007 đã đối chiếu mã nền, ba chủ nguồn còn chờ xác nhận.
+- [Quy trình điều chỉnh](../../Modules/Timesheets/docs/corrections.md), [báo cáo mẫu](../../Modules/Timesheets/docs/report-sample.md) và [đề cương AI](../../Modules/Timesheets/experiment_protocol.md).
+- Kiểm thử Timesheets trong Docker cách ly đạt 51/51 và 19/19 với SQLite và dữ liệu giả. Kết quả này chưa xác nhận API liên phân hệ.
+
+## 1. Các quyết định cần chốt tại G0
+
+Các lựa chọn dưới đây là đề xuất triển khai. Người có thẩm quyền cần xác nhận hoặc ghi phương án thay thế trước khi áp dụng nghiệp vụ thật.
+
+| Mã | Lựa chọn đề xuất và căn cứ | Người chuẩn bị | Cần xác nhận |
+| --- | --- | --- | --- |
+| D01 · BR-01/02 | Máy chủ chỉ cho ghi phân công còn hiệu lực đúng người và doanh nghiệp. | TV2 | Employees và Project xác nhận ánh xạ tài khoản, thời điểm thu hồi và quyền đọc lịch sử. |
+| D02 · BR-03/04 | Kỳ thứ Hai–Chủ nhật theo múi giờ doanh nghiệp. Tối đa 720 phút theo ngày bắt đầu, ca qua ngày thuộc ngày và kỳ bắt đầu. | TV1, TV2 | Chủ nghiệp vụ xác nhận múi giờ, quyền khóa/mở lại và cách giải trình ngoài lịch. |
+| D03 · BR-05/06/07 | Cho khoảng giờ liền kề, chặn giao nhau kể cả qua ngày. Timer theo giờ máy chủ, tối đa một lần chạy, làm tròn lên 15 phút và cần người dùng xác nhận. | TV2 | TV1 rà soát, Planning xác nhận lịch công bố và cách xử lý lịch đổi. |
+| D04 · BR-08 | Đề xuất một cấp duyệt theo dự án. Cấm tự duyệt, kiểm tra quyền và phiên bản khi quyết định. Trả lại phải có lý do. | TV1 | Chủ nghiệp vụ chốt số cấp, quyền duyệt thay và quyền sửa sau nộp. |
+| D05 · BR-09 | Giữ dòng gốc đã duyệt, khóa hoặc xuất hóa đơn. Tạo phiếu điều chỉnh có lý do, liên kết phiên bản và chứng từ gốc. | TV3 | TV1 và Invoicing xác nhận cách phát hành chứng từ bù sau hóa đơn. |
+| D06 · BR-10 | Chỉ bàn giao giờ tính phí đã duyệt, có hợp đồng và phiên bản đơn giá. Gửi lại cùng mã, thiếu phản hồi giữ chờ đối soát. | TV3 | Invoicing xác nhận nguồn đơn giá, mã đối soát và xử lý lỗi một phần. |
+| D07 · BR-11 | AI-01 chỉ gợi ý tối đa ba công việc còn quyền, có nguồn và có thể từ chối. Người dùng tự nhập thời lượng. | TV4 | TV2 xác nhận đầu vào giao diện, chủ dữ liệu xác nhận quyền và nhãn. |
+| D08 · BR-12 | AI-02 sinh đề nghị mô tả có nguồn từng ý, chặn dữ liệu nhạy cảm và chờ người có quyền duyệt. Không thay đổi giờ hoặc trạng thái. | TV5 | TV3 xác nhận điểm nhận mô tả, chủ dữ liệu xác nhận quyền xuất cho khách. |
+
+### Nội dung cần khóa trước huấn luyện
+
+| Hạng mục | AI-01 · TV4 | AI-02 · TV5 |
+| --- | --- | --- |
+| Nguồn và nhãn | Ghi chú, phân công còn quyền và lịch sử trước thời điểm dự đoán. Nhãn là công việc được chọn khi nộp và kiểm chứng. | Cặp ghi chú–mô tả đã duyệt, nguồn từng ý và nhãn thiếu hoặc mâu thuẫn. |
+| Đối chứng | BM25 và công việc dùng gần nhất còn quyền. | Mẫu theo trường và mô hình nền chưa tinh chỉnh. |
+| Chia tập | Theo thời gian và nhóm nguồn, giữ giai đoạn cuối cho test. | Theo nhóm hồ sơ và tài liệu gốc, giữ biến thể cùng tập. |
+| Chỉ số đề xuất | NDCG@5 ≥ 0,65, Recall@5 ≥ 0,80. | Đủ ý trên ≥80% đầu vào có thể trả lời, ≥95% mệnh đề được nguồn hỗ trợ, ≥90% ca thiếu nguồn được cảnh báo hoặc từ chối đúng. |
+| Quyết định còn thiếu | Chủ nguồn, quyền sử dụng, model và giấy phép, phần cứng, ngân sách, người chấm và ngưỡng từ chối. | Chủ nguồn, quyền sử dụng và ẩn danh, model và giấy phép, phần cứng, ngân sách, rubric và người duyệt. |
+
+TV4 và TV5 đối chiếu [đề cương](../../Modules/Timesheets/experiment_protocol.md), ghi cấu hình, ngân sách, giới hạn tài nguyên và người duyệt tại G0. G1 cần số liệu, quyền, hash, tập ID và kiểm tra rò rỉ thực tế theo từng manifest. Chưa có các bằng chứng này.
+
+## 2. Ma trận nghiệm thu để TV1 điều phối
+
+| Luồng | Phụ trách | Ca kiểm tra và kết quả mong đợi | Bằng chứng hiện có |
+| --- | --- | --- | --- |
+| MF-01 | TV2 | Lưu 09:00–10:00; chặn 09:59–10:45; nhận 10:00–10:45. Tổng 105 phút. | [Bộ thử](../../Modules/Timesheets/Tests/test-matrix.md) có ca dữ liệu giả. Cần xác nhận nguồn phân công thật. |
+| MF-02 | TV2 | Hai tab dừng cùng timer chỉ tạo một dòng sau xác nhận. | Có quy tắc và ràng buộc lưu. Luồng timer xuyên suốt còn thiếu. |
+| MF-03 | TV1 | Nộp 2 giờ và 1 giờ, duyệt 2 giờ, trả 1 giờ có lý do. Chặn tự duyệt và bản cũ. | Có kiểm thử quyền duyệt với hồ sơ tạo sẵn. Luồng nộp và trả lại còn thiếu. |
+| MF-04 | TV3 | Điều chỉnh 8 giờ đã xuất hóa đơn xuống 6 giờ, truy lại bản gốc và chứng từ bù. | Có thiết kế và bảng lưu. Chờ xác nhận Invoicing và luồng xử lý. |
+| MF-05 | TV3 | Chuyển 2 giờ tính phí, giữ 1 giờ nội bộ. Gửi lại không tăng giờ, thiếu phản hồi giữ chờ. | Có thiết kế hợp đồng. Chưa xác minh bàn giao thật. |
+| MF-06 | TV4 | Hai việc trùng tên, một việc hết quyền. Chỉ gợi ý việc còn quyền hoặc từ chối khi thiếu căn cứ. | Có hướng dẫn nhãn và công cụ dữ liệu. Chưa có mô hình đạt đánh giá. |
+| MF-07 | TV5 | Nguồn có thông tin mật và việc đang làm. Mô tả có dẫn nguồn, không lộ bí mật, không khẳng định đã xong. | Có hướng dẫn nhãn và công cụ dữ liệu. Chưa có mô hình đạt đánh giá. |
+
+## 3. G0 và G1 cho hai chức năng AI
+
+TV4 và TV5 chuẩn bị riêng từng bộ dữ liệu. TV1 tổng hợp tính khả thi và quyền sử dụng trước huấn luyện.
+
+| Mốc | AI-01 | AI-02 |
+| --- | --- | --- |
+| G0 | Chốt nguồn ghi chú, phân công, thời điểm quan sát, nhãn, đối chứng BM25 và việc gần nhất. | Chốt nguồn cặp ghi chú–mô tả đã duyệt, người chấm, ẩn danh, đối chứng mẫu văn bản và mô hình nền. |
+| G0 | Chốt model nền, giấy phép, máy, ngân sách, split, metric và ngưỡng theo đề cương. | Chốt model nền, giấy phép, máy, ngân sách, split, metric và ngưỡng theo đề cương. |
+| G1 | Tối thiểu 500 ngữ cảnh, 2.000 ứng viên, 5.000 cặp có nhãn, 100 ngữ cảnh test, 30% mẫu âm khó trong mẫu âm. | Tối thiểu 500 cặp đã duyệt, 100 đầu vào test độc lập, 20% test thiếu hoặc mâu thuẫn nguồn. |
+| G1 | Xác nhận quyền, manifest, hash, ID từng tập, kiểm tra rò rỉ và chấm đôi theo đề cương. | Xác nhận quyền, manifest, hash, ID từng tập, kiểm tra rò rỉ và chấm đôi theo đề cương. |
+| Hiện trạng | Chờ G0/G1, manifest còn draft. | Chờ G0/G1, manifest còn draft. |
+
+Ngưỡng và phương pháp đánh giá chi tiết theo [đề cương](../../Modules/Timesheets/experiment_protocol.md) và [chuẩn AI của thầy](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md). Chưa mở huấn luyện khi nguồn, quyền hoặc giao thức chưa được duyệt. Dữ liệu giả chỉ phục vụ kiểm thử phần mềm.
+
+## 4. Biên bản xác nhận
+
+TV1 điều phối cuộc họp với TV2–TV5 và người có thẩm quyền của các nguồn. Ghi quyết định thực tế vào bảng dưới, đính kèm bằng chứng và cập nhật tài liệu liên quan. Thời hạn đề xuất cho các mục G0 là trước khi huấn luyện và trước khi triển khai chính sách thật.
+
+| Quyết định | Kết luận thực tế | Người duyệt | Ngày | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| D01 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| D02 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| D03 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| D04 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| D05 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| D06 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| D07 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| D08 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| G0 AI-01 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| G0 AI-02 | Chờ xác nhận | Chưa có | Chưa có | Chưa có |
+| G1 AI-01 | Chờ hồ sơ dữ liệu thật | Chưa có | Chưa có | Chưa có |
+| G1 AI-02 | Chờ hồ sơ dữ liệu thật | Chưa có | Chưa có | Chưa có |
+
+Nếu các phân hệ chưa có API, TV1 đề nghị thầy xác nhận phạm vi dùng hợp đồng đề xuất và dữ liệu thử, người phụ trách cùng thời điểm kiểm tra lại. Ghi riêng mục được chấp thuận và mục còn chờ. Chỉ chuyển T005 sang đạt khi có quyết định và bằng chứng xác nhận thực tế.
+
+## 5. Công việc sau buổi rà soát
+
+| Người phụ trách | Việc cần làm | Mốc đề xuất |
+| --- | --- | --- |
+| TV1 | Chủ trì chốt D01–D08, lưu biên bản, tổng hợp G0 và giao người xử lý từng mục chưa chốt. | Trước khi triển khai chính sách liên quan |
+| TV2 | Lấy xác nhận Employees, Project, Planning theo phiếu T007. Bàn giao kết quả thử cho TV1. | Trước khi nối dữ liệu thật |
+| TV3 | Xác nhận điều chỉnh, đơn giá và đối soát với Invoicing; đối chiếu mẫu báo cáo. | Trước khi bàn giao tính phí |
+| TV4 | Chốt quyền nguồn, nhãn, tài nguyên, đối chứng và manifest AI-01 với TV5 rà soát. | G0 và G1 trước huấn luyện |
+| TV5 | Chốt quyền xuất, ẩn danh, người chấm và manifest AI-02 với TV4 rà soát. | G0 và G1 trước huấn luyện |
+
+Các mốc trên là đề xuất. TV1 ghi ngày cam kết và người nhận việc sau khi nhóm xác nhận.

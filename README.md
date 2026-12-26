@@ -42,7 +42,7 @@ python -B -m unittest discover -s Modules/Timesheets/Tests -p test_prepare.py
 - [Khai báo tùy chỉnh](Modules/Timesheets/CUSTOMIZATION.md) · quy tắc nghiệp vụ và phạm vi thay đổi.
 - [Sơ đồ dữ liệu](Modules/Timesheets/docs/erd.md) · các bảng và quan hệ.
 - [Tích hợp](Modules/Timesheets/docs/integrations.md) · hợp đồng với các phân hệ liên quan.
-- [Tiến độ tuần 1](docs/timesheets/tuan-1.md) · [Báo cáo thành viên](markdown.md).
+- [Tiến độ tuần 1](docs/timesheets/tuan-1.md) · [Hồ sơ chốt nghiệp vụ T005](docs/timesheets/T005-decisions.md) · [Báo cáo thành viên](markdown.md).
 - [Hướng dẫn dữ liệu AI](Modules/Timesheets/AI/README.md) · [Đề cương thực nghiệm](Modules/Timesheets/experiment_protocol.md) · [Chuẩn AI của giảng viên](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md).
 - [Quy tắc làm việc](AGENTS.md) · [Nhật ký sử dụng AI](AI_USAGE.md).
 
@@ -54,6 +54,7 @@ Cây dưới đây liệt kê các tệp được theo dõi trong repo nhóm. Ch
 Design-Web/
 ├── docs/
 │   └── timesheets/
+│       ├── T005-decisions.md                                                        # Hồ sơ đề xuất và xác nhận quyết định nghiệp vụ
 │       └── tuan-1.md                                                                 # Theo dõi đầu việc và bằng chứng tuần 1
 ├── Modules/
 │   └── Timesheets/
