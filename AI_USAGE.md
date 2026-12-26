@@ -28,6 +28,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · Tách Blade | AI hỗ trợ chia trang chính thành các phần điều hướng, lịch tuần, tổng giờ, biểu mẫu và nhật ký. | Đối chiếu cây tệp và kiểm tra lại Laravel, trình duyệt trên Docker. |
 
+| TSH · Hướng dẫn README | AI hỗ trợ làm rõ cây tệp ở gốc và viết hướng dẫn cài đặt, sử dụng module. | Đối chiếu 64 tệp, liên kết nội bộ và 8 kiểm thử Python. Chưa chạy lại PHP hoặc Docker trong lần này. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

@@ -48,7 +48,7 @@ python -B -m unittest discover -s Modules/Timesheets/Tests -p test_prepare.py
 
 ### Cấu trúc thư mục TimeSheets
 
-Chú thích sau dấu `#` giải thích vai trò từng tệp trong kho. Các thư mục được giữ trong cây để dễ tìm đường dẫn.
+Cây dưới đây liệt kê các tệp được theo dõi trong repo nhóm. Chú thích sau dấu `#` giải thích vai trò từng tệp. Đọc [README của module](Modules/Timesheets/README.md) để cài đặt, chạy thử và kiểm tra Timesheets.
 
 ~~~text
 Design-Web/
@@ -133,7 +133,7 @@ Design-Web/
 │       │   └── verify.php                                                            # Chạy bộ kiểm tra module Timesheets
 │       ├── CUSTOMIZATION.md                                                          # Phạm vi thay đổi và quy tắc nghiệp vụ
 │       ├── experiment_protocol.md                                                    # Kế hoạch và điều kiện thử nghiệm AI
-│       ├── README.md                                                                 # Hướng dẫn ghép và chạy module Laravel
+│       ├── README.md                                                                 # Giới thiệu module, cài đặt, sử dụng và tài liệu
 │       └── REQUIREMENTS.md                                                           # Đặc tả Timesheets của giảng viên
 ├── .gitignore                                                                        # Loại trừ môi trường và dữ liệu cục bộ khỏi Git
 ├── AGENTS.md                                                                         # Quy tắc làm việc với đồ án Timesheets
