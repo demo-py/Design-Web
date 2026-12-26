@@ -108,3 +108,25 @@ Các ca trên là tiêu chí bàn giao cho tích hợp thật. Bộ thử Timesh
 | Planning | Lịch công bố, múi giờ, nghỉ và ngoại lệ ngoài lịch | Chờ xác nhận |
 
 TV2 gửi bảng này cho chủ nguồn, thu thập phiên bản hợp đồng, người xác nhận, ngày và liên kết bằng chứng cho từng ca. TV1 dùng kết quả để chốt T005/G0. T007 chỉ chuyển sang đạt khi có xác nhận thực tế của cả ba nguồn. T012 về Invoicing do TV3 phụ trách và vẫn theo dõi riêng.
+
+### Bằng chứng chạy thử Timesheets
+
+Đã chạy lại mã module trên PHP trong container Docker cách ly, không kết nối mạng hay cơ sở dữ liệu thật. Bộ thử dùng SQLite trong bộ nhớ và dữ liệu giả.
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| `php Modules/Timesheets/Tests/verify.php` | 51/51 đạt, gồm phân công sai hoặc cũ, kỳ khóa, trùng giờ và gửi lặp |
+| `php Modules/Timesheets/Tests/approval-access.php` | 19/19 đạt, gồm quyền dự án, tự duyệt và phiên bản |
+| `php artisan route:list --path=modules/timesheets` | 12 route |
+
+Các lệnh chạy từ thư mục ERP.Core đã nạp module. Kết quả xác minh kiểm soát của Timesheets với dữ liệu thử. Chưa chạy luồng đồng bộ Employees, Project hoặc Planning vì mã nguồn tương ứng chưa có API nghiệp vụ để gọi.
+
+### Phiếu bàn giao T007 cho TV1
+
+TV1 xem ánh xạ và quyết định cần chốt cùng người phụ trách nguồn. Nếu các phân hệ chưa triển khai, đề nghị thầy xác nhận phạm vi dùng hợp đồng dự thảo và dữ liệu thử, cùng thời điểm kiểm tra tích hợp lại. Ghi quyết định G0 và bằng chứng thực tế tại T005.
+
+| Nguồn | Người xác nhận | Ngày | Phiên bản và bằng chứng | Kết quả |
+| --- | --- | --- | --- | --- |
+| Employees | Chưa có | Chưa có | Chưa có | Chờ xác nhận |
+| Project | Chưa có | Chưa có | Chưa có | Chờ xác nhận |
+| Planning | Chưa có | Chưa có | Chưa có | Chờ xác nhận |

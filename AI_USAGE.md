@@ -32,6 +32,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · T007 | AI hỗ trợ đối chiếu Employees, Project, Planning và bổ sung hợp đồng dữ liệu đề xuất. | Kiểm tra đặc tả, route và cấu trúc lưu Timesheets. Còn chờ chủ nguồn xác nhận và kiểm thử tích hợp thật. |
 
+| TSH · T007 chạy lại | AI hỗ trợ chạy Timesheets trong Docker cách ly và lập phiếu bàn giao TV1. | SQLite thử đạt 51/51 và 19/19, có 12 route. Chưa có API nguồn và xác nhận của chủ nguồn. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.
