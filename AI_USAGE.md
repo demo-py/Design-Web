@@ -30,6 +30,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · Hướng dẫn README | AI hỗ trợ làm rõ cây tệp ở gốc và viết hướng dẫn cài đặt, sử dụng module. | Đối chiếu 64 tệp, liên kết nội bộ và 8 kiểm thử Python. Chưa chạy lại PHP hoặc Docker trong lần này. |
 
+| TSH · T007 | AI hỗ trợ đối chiếu Employees, Project, Planning và bổ sung hợp đồng dữ liệu đề xuất. | Kiểm tra đặc tả, route và cấu trúc lưu Timesheets. Còn chờ chủ nguồn xác nhận và kiểm thử tích hợp thật. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

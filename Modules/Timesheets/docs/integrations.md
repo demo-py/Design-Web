@@ -30,3 +30,81 @@ Xác nhận trả cùng request_id và allocation_id, status confirmed, invoice_
 ## Xác nhận liên nhóm
 
 Mỗi chủ nguồn cần cung cấp mã phiên bản hợp đồng, người duyệt, ngày, liên kết ca thành công, từ chối, gửi lại và thu hồi quyền. Chưa có bằng chứng ký nhận của Employees, Project, Planning và Invoicing. Mục tiêu này còn mở ở T007 và T012.
+
+## T007 · Đối chiếu nguồn Employees, Project và Planning
+
+**Trạng thái** đã rà soát đặc tả và mã nền, còn chờ chủ nguồn xác nhận. Các tên trường và sự kiện bên dưới là đề xuất trao đổi của Timesheets. Chưa có API đồng bộ hoặc xác nhận quyền sử dụng dữ liệu thực trong mã nền đã đối chiếu.
+
+### Căn cứ tại ERP.Core 1cc701c
+
+| Nguồn | Điều đã xác minh | Giới hạn |
+| --- | --- | --- |
+| [Employees, mục 3, 4, 7](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Employees/REQUIREMENTS.md) | Có mã nhân viên, đơn vị, ngày hiệu lực, trạng thái và yêu cầu thu hồi quyền khi nghỉ. | [User.php](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/app/Models/User.php) có tài khoản và quyền, chưa có ánh xạ nhân viên–doanh nghiệp được xác nhận. |
+| [Project, mục 3, 4, 7](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Project/REQUIREMENTS.md) | Quản lý dự án phân công; công việc có người nhận và trạng thái. Project nhận giờ thực tế đã duyệt từ Timesheets. | Chưa xác nhận định danh phân công ổn định, cơ chế thu hồi quyền quản lý và sự kiện thực tế. |
+| [Planning, mục 4, 7](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Planning/REQUIREMENTS.md) | Lịch công bố có nguồn lực, công việc, thời gian và múi giờ. Planning cung cấp kế hoạch để so với giờ thực tế. | Chính sách giải trình ngoài lịch và nguồn lịch công bố còn chờ xác nhận. |
+
+Các [route Employees](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Employees/Routes/web.php), [Project](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Project/Routes/web.php) và [Planning](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Planning/Routes/web.php) hiện trỏ tới bài thực hành. Các fixture của bài mẫu không đại diện dữ liệu nhân sự, phân công hoặc lịch thật.
+
+### Ánh xạ đề xuất
+
+| Dữ liệu | Đích hoặc cách sử dụng | Điểm cần chủ nguồn chốt |
+| --- | --- | --- |
+| `employee_ref`, `user_id`, `company_ref`, `active`, khoảng hiệu lực | Ánh xạ nhân viên có hiệu lực sang `users.id` và `tsh_assignments.user_id`; lấy doanh nghiệp từ nguồn đã xác minh. | Khóa duy nhất theo doanh nghiệp, ngày hiệu lực nghỉ việc, nơi quản lý ánh xạ và xử lý nhiều tài khoản. |
+| `assignment_ref`, `project_ref`, `task_ref`, tên, khoảng hiệu lực, `active`, `version` | `tsh_assignments` lưu người, doanh nghiệp, dự án, việc, thời hạn và phiên bản. | Bảng hiện chưa lưu `assignment_ref` nguồn. Cần chốt khóa ánh xạ ổn định và cơ chế cập nhật/thu hồi trước khi đồng bộ. |
+| Quản lý theo doanh nghiệp và dự án, thời hạn, trạng thái | Quyền `approve Timesheets C1/P1` và `access Timesheets` được kiểm tra riêng ở máy chủ. | Cần chốt người cấp/thu hồi và cách kiểm tra hiệu lực theo thời gian. Quyền Spatie hiện không tự hết hạn theo hợp đồng đề xuất. |
+| Lịch đã công bố, múi giờ, khoảng thời gian, phiên bản và nghỉ phép | So sánh với giờ thực tế khi nộp; giữ nguyên giờ thực tế. | Chốt nguồn lịch công bố, quy tắc ngoài lịch, cách ghi lý do và xử lý lịch đổi hoặc mất nguồn. Chưa có kết nối Planning. |
+
+Ngày hiệu lực được đề xuất tính cả ngày đầu và cuối theo ngày địa phương của doanh nghiệp. Thời điểm sự kiện có múi giờ. Phiên bản nguồn và phiên bản bản ghi Timesheets cần được ánh xạ riêng, không giả định luôn bằng nhau. Chỉ nhận dữ liệu qua kênh máy chủ đã xác thực. Không sao chép hồ sơ nhân sự nhạy cảm.
+
+Ví dụ sự kiện phân công đề xuất, chỉ dùng để trao đổi hợp đồng. Các mã là dữ liệu giả.
+
+~~~json
+{
+  "schema_version": 1,
+  "event_id": "30000000-0000-4000-8000-000000000011",
+  "company_ref": "C1",
+  "source_ref": "ASG-1",
+  "source_version": 3,
+  "occurred_at": "2026-12-28T09:00:00+07:00",
+  "correlation_id": "ASG-1-3",
+  "type": "assignment.changed",
+  "payload": {
+    "assignment_ref": "ASG-1",
+    "employee_ref": "EMP-1",
+    "project_ref": "P1",
+    "task_ref": "T1",
+    "project_name": "Dự án mẫu",
+    "task_name": "Công việc mẫu",
+    "valid_from": "2026-12-28",
+    "valid_until": "2027-01-03",
+    "active": true
+  }
+}
+~~~
+
+Trong ví dụ, `employee_ref` phải được giải qua ánh xạ nhân sự đã xác nhận. `source_version` chỉ mô tả phiên bản phía Project. Không dùng trực tiếp làm khóa chính hoặc phiên bản nội bộ của `tsh_assignments`.
+
+### Ca kiểm tra khi xác nhận tích hợp
+
+| Ca | Kết quả mong đợi |
+| --- | --- |
+| Nhân viên đang làm có đúng phân công trong ngày | Cho ghi nháp đúng người, dự án và công việc. |
+| Nhân viên nghỉ việc hoặc phân công đã thu hồi | Từ chối ghi mới và kiểm tra lại quyền khi áp dụng thay đổi. |
+| Phân công đổi phiên bản sau khi mở form | Báo xung đột, yêu cầu tải lại. |
+| Gửi lại cùng mã sự kiện và cùng nội dung | Không tạo tác động lần hai. Cùng mã khác nội dung cần báo xung đột. |
+| Sự kiện đến sai thứ tự hoặc thiếu phiên bản | Giữ chờ, đối soát nguồn trước khi áp dụng. |
+| Người duyệt thuộc dự án khác hoặc quyền hết hiệu lực | Từ chối duyệt. |
+| Ca qua ngày, khác múi giờ hoặc lịch thay đổi | So sánh theo múi giờ đã chốt và phiên bản lịch công bố. Ghi lý do ngoài lịch theo quyết định G0. |
+| Nguồn bị tắt hoặc không phản hồi | Hiển thị trạng thái chờ đối soát, không tự cấp quyền hoặc xác nhận lịch. |
+
+Các ca trên là tiêu chí bàn giao cho tích hợp thật. Bộ thử Timesheets hiện dùng fixture và không chứng minh các sự kiện liên phân hệ đã chạy.
+
+### Xác nhận và bàn giao cho TV1
+
+| Chủ nguồn | Nội dung cần xác nhận | Trạng thái |
+| --- | --- | --- |
+| Employees | Ánh xạ nhân viên–tài khoản–doanh nghiệp, hiệu lực và thu hồi | Chờ xác nhận |
+| Project | Khóa phân công, phiên bản, quyền quản lý và thu hồi | Chờ xác nhận |
+| Planning | Lịch công bố, múi giờ, nghỉ và ngoại lệ ngoài lịch | Chờ xác nhận |
+
+TV2 gửi bảng này cho chủ nguồn, thu thập phiên bản hợp đồng, người xác nhận, ngày và liên kết bằng chứng cho từng ca. TV1 dùng kết quả để chốt T005/G0. T007 chỉ chuyển sang đạt khi có xác nhận thực tế của cả ba nguồn. T012 về Invoicing do TV3 phụ trách và vẫn theo dõi riêng.
