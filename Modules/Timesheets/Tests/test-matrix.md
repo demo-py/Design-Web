@@ -9,6 +9,8 @@ Từ thư mục ERP.Core thử đã nạp module và Composer, chạy `php Modul
 | verify · giao giờ | B 09:59–10:45 hoặc A 08:00–11:00, rồi 10:00–10:45 nội bộ | Hai lần 422, lần cuối 302. Tổng 105 phút gồm 60 tính phí, 45 nội bộ |
 | verify · kỳ và quyền | Khóa kỳ hiện tại, tuần trước, ngày 31 chưa có kỳ, phân công cũ hoặc bị thu hồi | 422 cho ba ca kỳ, 409 cho phiên bản cũ và 403 khi mất quyền |
 | verify · riêng tư | Mô tả có HTML, xem NV02 hoặc ngày khác | Escape HTML, chỉ hiện cho NV01 đúng ngày |
+| verify · lịch tuần | Tổng theo ngày của NV01, NV02 và tuần kế tiếp | Hiện đúng 105 phút ngày 23, không lộ giờ người khác, không tính ngoài tuần |
+| verify · điều hướng | Mở ngày 23/12 | Có ngày được chọn và tổng tuần 1 giờ 45 phút |
 | verify · giới hạn | Thêm 615 phút, sau đó thêm 1 phút | Tổng 720 hợp lệ, 721 trả 422 |
 | verify · ca đêm | 24/12 23:00–01:00, 25/12 00:59 hoặc 01:00, ca đêm giao dòng đã có ngày 27 | Lưu 1380–1500 ngày 24. Chặn giao ở cả hai hướng, cho liền kề |
 | verify · timer | 1, 900, 901 giây. Chạy hai phiên cùng người, khác người, dừng rồi chạy lại | 15, 15, 30 phút. Chặn trùng slot, cho phép khác người và tái sử dụng sau dừng |

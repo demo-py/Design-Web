@@ -42,7 +42,7 @@ try {
 } finally { Pop-Location }
 ```
 
-Kết quả mong đợi là `43 checks passed.`, `19 checks passed.` và 11 route. Không cần seed hoặc migrate để chạy verify.
+Kết quả mong đợi là `47 checks passed.`, `19 checks passed.` và 11 route. Không cần seed hoặc migrate để chạy verify.
 
 ## Chạy thử giao diện
 

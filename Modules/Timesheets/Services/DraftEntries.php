@@ -5,6 +5,7 @@ namespace Modules\Timesheets\Services;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
 final class DraftEntries
@@ -18,6 +19,14 @@ final class DraftEntries
     public function forDay(int $user, string $day): Builder
     {
         return DB::table('tsh_entries')->where('user_id', $user)->where('work_date', $day);
+    }
+
+    public function minutesByDay(int $user, string $from, string $until): Collection
+    {
+        return DB::table('tsh_entries')->where('user_id', $user)
+            ->whereBetween('work_date', [$from, $until])
+            ->selectRaw('work_date, SUM(end_minute - start_minute) AS minutes')
+            ->groupBy('work_date')->get()->pluck('minutes', 'work_date');
     }
 
     public function create(int $user, array $data): void
