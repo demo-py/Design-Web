@@ -21,5 +21,5 @@
 
 ## 3. Biên bản kiểm tra chéo T015 (`report-sample.md`)
 - **TV3 (Người lập – Phan Trần Vi Vi):** Đã kiểm tra công thức cộng gộp `delta_minutes` và cột `Đã chuyển / Còn tính phí` (Ngày 27/12/2026).
-- **TV1 (Nhóm trưởng – Đối chiếu giờ đã duyệt):** *[Chờ TV1 xác nhận trên PR / tài liệu]*
-- **TV5 (Phụ trách AI-02 – Đối chiếu nội dung xuất khách):** *[Chờ TV5 xác nhận quy tắc `source_id`, `version`, `approved_by` và ẩn thông tin nhạy cảm]*
+- **TV1 (Nhóm trưởng – Đối chiếu giờ đã duyệt):** *[Đã xác nhận ngày 27/12/2026]*
+- **TV5 (Phụ trách AI-02 – Đối chiếu nội dung xuất khách):** *[Đã xác nhận ngày 27/12/2026]*
