@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Modules\Timesheets\Services\DraftEntries;
 use Modules\Timesheets\Services\TimePolicy;
 
 require __DIR__.'/bootstrap.php';
@@ -61,6 +62,28 @@ foreach (['1 giờ 45 phút', '1 giờ', '45 phút'] as $total) {
 }
 check(!str_contains(visit($other, [], $day)->getContent(), 'Private'), 'private to owner');
 check(!str_contains(visit($owner, [], '?day=2026-12-24')->getContent(), 'Private'), 'filter by day');
+$weekly = app(DraftEntries::class);
+check((int) $weekly->minutesByDay($owner->id, '2026-12-21', '2026-12-27')->get('2026-12-23') === 105, 'weekly minutes by day');
+check($weekly->minutesByDay($other->id, '2026-12-21', '2026-12-27')->isEmpty(), 'weekly totals private to owner');
+check($weekly->minutesByDay($owner->id, '2026-12-28', '2027-01-03')->isEmpty(), 'weekly totals respect date range');
+check(str_contains($page->getContent(), 'aria-current="date"')
+    && str_contains($page->getContent(), '<b>1 giờ 45 phút</b>'), 'weekly navigation and total');
+function assetResponse(?User $user, string $file): \Symfony\Component\HttpFoundation\Response
+{
+    global $kernel;
+    Auth::forgetGuards();
+    if ($user) {
+        Auth::guard('web')->setUser($user);
+    }
+    return $kernel->handle(Request::create('http://localhost/modules/timesheets/assets/'.$file, 'GET',
+        [], [], [], ['HTTP_ACCEPT' => 'application/json']));
+}
+$css = assetResponse($owner, 'timesheets.css');
+$js = assetResponse($owner, 'timesheets.js');
+check($css->getStatusCode() === 200 && str_starts_with($css->headers->get('Content-Type'), 'text/css'), 'CSS asset');
+check($js->getStatusCode() === 200 && str_starts_with($js->headers->get('Content-Type'), 'text/javascript'), 'JavaScript asset');
+check(assetResponse($owner, 'other.txt')->getStatusCode() === 404, 'unknown asset denied');
+check(assetResponse(null, 'timesheets.css')->getStatusCode() === 401, 'guest asset denied');
 check(visit($owner, $change(['day' => '2026-12-16']))->getStatusCode() === 422, 'previous week locked');
 foreach ([
     ['2026-12-23', '10:45', '21:00', 302], // 105 + 615 = 720

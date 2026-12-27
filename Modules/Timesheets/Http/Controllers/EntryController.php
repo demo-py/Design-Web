@@ -2,6 +2,7 @@
 
 namespace Modules\Timesheets\Http\Controllers;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -28,9 +29,23 @@ final class EntryController
             }
         }
 
+        $weekStart = CarbonImmutable::parse($day, config('app.timezone'))->startOfWeek(CarbonImmutable::MONDAY);
+        $weekEnd = $weekStart->addDays(6);
+        $minutesByDay = $drafts->minutesByDay($user, $weekStart->toDateString(), $weekEnd->toDateString());
+        $weekDays = [];
+        foreach (['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'] as $offset => $label) {
+            $date = $weekStart->addDays($offset);
+            $weekDays[] = [
+                'date' => $date->toDateString(), 'label' => $label,
+                'display' => $date->format('d/m'), 'minutes' => (int) $minutesByDay->get($date->toDateString(), 0),
+            ];
+        }
+
         return view('timesheets::day', [
             'day' => $day, 'assignments' => $assignments->keyBy('id'), 'entries' => $entries,
             'total' => $total, 'billable' => $billable, 'requestId' => (string) Str::uuid(),
+            'weekDays' => $weekDays, 'weekStart' => $weekStart, 'weekEnd' => $weekEnd,
+            'weekMinutes' => (int) $minutesByDay->sum(), 'today' => today()->toDateString(),
         ]);
     }
 

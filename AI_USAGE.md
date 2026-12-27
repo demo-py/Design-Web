@@ -14,6 +14,22 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 | TSH Tuần 1 · T002–T025 | AI hỗ trợ đặc tả, ERD, 6 migration, kiểm soát giờ và quyền, fixture, bộ thử và công cụ kiểm kê. | 43 + 19 kiểm tra Laravel trên SQLite, 8 kiểm thử Python. SQL Server LocalDB chạy DDL hai chiều. MySQL và PostgreSQL mới sinh SQL. Không điền số liệu AI giả, cần chủ dữ liệu và nhóm rà soát. |
 | TSH Tuần 1 · T001 | AI hỗ trợ dựng môi trường Compose biệt lập, kiểm tra kết nối PDO, đăng nhập HTTP và cập nhật báo cáo. | [Bằng chứng](Modules/Timesheets/docs/docker-smoke.md) gồm 43 + 19 kiểm tra trên mỗi hệ MySQL và PostgreSQL, hoàn tác 10 bảng và dọn tài nguyên thử. Chưa thử tải đồng thời. |
 
+| TSH · Cấu trúc thư mục | AI hỗ trợ cập nhật cây thư mục và chú thích trong README. | Đối chiếu 83 tệp được Git theo dõi và kiểm tra diff. |
+
+| TSH · Cây thư mục | AI hỗ trợ bỏ chú thích trong cây thư mục README. | Kiểm tra diff, giữ nguyên tên thư mục và tệp. |
+
+| TSH · Dọn cấu trúc | AI hỗ trợ bỏ phần Web Design ở gốc, cập nhật quy tắc và chú thích cây Timesheets trong README. | Đối chiếu 57 tệp trong cây, kiểm tra liên kết Markdown nội bộ và chạy 8 kiểm thử Python. Chưa chạy lại Laravel. |
+
+| TSH · Rà soát README | AI hỗ trợ đối chiếu đặc tả giảng viên, cập nhật README và ghi trạng thái tuần 1. | Kiểm tra nguồn, cây tệp, liên kết và 8 kiểm thử Python trong ba lượt. Chưa chạy lại Laravel hoặc Docker. |
+
+| TSH · Giao diện cá nhân | AI hỗ trợ thiết kế lịch tuần, thẻ tổng giờ và bố cục nhập giờ tham khảo Odoo Timesheets. | Laravel SQLite đạt 47/47 và 19/19. Kiểm tra Chrome ở 1440 và 390 px, điều hướng tuần và tràn ngang. |
+
+| TSH · Tách tài nguyên giao diện | AI hỗ trợ tách HTML Blade, CSS, JavaScript và thêm xem trước thời lượng. | Laravel SQLite đạt 51/51 và 19/19, gồm kiểm tra quyền truy cập tài nguyên. |
+
+| TSH · Tách Blade | AI hỗ trợ chia trang chính thành các phần điều hướng, lịch tuần, tổng giờ, biểu mẫu và nhật ký. | Đối chiếu cây tệp và kiểm tra lại Laravel, trình duyệt trên Docker. |
+
+| TSH · Hướng dẫn README | AI hỗ trợ làm rõ cây tệp ở gốc và viết hướng dẫn cài đặt, sử dụng module. | Đối chiếu 64 tệp, liên kết nội bộ và 8 kiểm thử Python. Chưa chạy lại PHP hoặc Docker trong lần này. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

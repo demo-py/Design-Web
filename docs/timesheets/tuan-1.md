@@ -46,7 +46,8 @@
 
 ## Mốc ban đầu
 
-**Mốc đối chiếu ngày 23/12/2026.** Nhánh nhóm [Design-Web tại 0525c81](https://github.com/demo-py/Design-Web/tree/0525c81cf6931a4cc89a72a765a6d6363e19db2b) có bài [Nhật ký học tập](../../Examples/README.md). [WD-01 đến WD-06](../../REQUIREMENTS.md) áp dụng cho bản web tĩnh. Đề [Timesheets của ERP.Core tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Timesheets/REQUIREMENTS.md) dùng Laravel và có tiêu chí riêng. Không dùng kết quả kiểm thử WD để đánh dấu đạt TSH.
+**Mốc đối chiếu ngày 23/12/2026.** Đặc tả [Timesheets của ERP.Core tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Timesheets/REQUIREMENTS.md) dùng Laravel và có tiêu chí nghiệm thu riêng.
+
 
 ## Phần nhóm có thể dùng lại
 
@@ -62,13 +63,13 @@ Mỗi dòng dùng tiền tố TSH cho cả ba mã. Đây là kịch bản cần 
 
 | Yêu cầu / Luồng / Nghiệm thu | Phụ trách | Tình huống và kết quả mong đợi |
 | --- | --- | --- |
-| FR-01 / MF-01 / AC-01 | TV2 | Có dòng 09:00–10:00. Chặn 09:59–10:45, nhận 10:00–10:45. Chặn ca quá 12 giờ, kỳ khóa và nhiệm vụ ngoài phân công. |
-| FR-02 / MF-02 / AC-02 | TV2 | Hai thẻ cùng dừng một bộ đếm. Sau khi xác nhận, truy vấn theo mã lần chạy chỉ có một dòng. |
-| FR-03 / MF-03 / AC-03 | TV1 | Nộp 2 giờ và 1 giờ. Quản lý trả lại dòng 1 giờ có lý do. Báo cáo chỉ cộng 2 giờ. Chặn duyệt phiên bản cũ. |
-| FR-04 / MF-04 / AC-04 | TV3 | Xin sửa 8 giờ đã lập hóa đơn xuống 6 giờ. Sau duyệt vẫn truy được 8 giờ gốc, lý do, phiếu và hóa đơn. |
-| FR-05 / MF-05 / AC-05 | TV3 | Chuyển 2 giờ có tính phí và giữ 1 giờ nội bộ. Gửi lại không tăng số giờ. Thiếu phản hồi phải giữ chờ đối soát. |
-| FR-06 / MF-06 / AC-06 | TV4 | Hai việc trùng tên, một việc hết quyền. Loại việc hết quyền. Đề xuất được chọn chỉ điền việc và dự án trên nháp. |
-| FR-07 / MF-07 / AC-07 | TV5 | Ghi chú có thông tin mật và việc đang làm. Mô tả phải có nguồn, giữ trạng thái, không lộ bí mật và chờ người duyệt. |
+| TSH-FR-01 / TSH-MF-01 / TSH-AC-01 | TV2 | Có dòng 09:00–10:00. Chặn 09:59–10:45, nhận 10:00–10:45. Chặn ca quá 12 giờ, kỳ khóa và nhiệm vụ ngoài phân công. |
+| TSH-FR-02 / TSH-MF-02 / TSH-AC-02 | TV2 | Hai thẻ cùng dừng một bộ đếm. Sau khi xác nhận, truy vấn theo mã lần chạy chỉ có một dòng. |
+| TSH-FR-03 / TSH-MF-03 / TSH-AC-03 | TV1 | Nộp 2 giờ và 1 giờ. Quản lý trả lại dòng 1 giờ có lý do. Báo cáo chỉ cộng 2 giờ. Chặn duyệt phiên bản cũ. |
+| TSH-FR-04 / TSH-MF-04 / TSH-AC-04 | TV3 | Xin sửa 8 giờ đã lập hóa đơn xuống 6 giờ. Sau duyệt vẫn truy được 8 giờ gốc, lý do, phiếu và hóa đơn. |
+| TSH-FR-05 / TSH-MF-05 / TSH-AC-05 | TV3 | Chuyển 2 giờ có tính phí và giữ 1 giờ nội bộ. Gửi lại không tăng số giờ. Thiếu phản hồi phải giữ chờ đối soát. |
+| TSH-FR-06 / TSH-MF-06 / TSH-AC-06 | TV4 | Hai việc trùng tên, một việc hết quyền. Loại việc hết quyền. Đề xuất được chọn chỉ điền việc và dự án trên nháp. |
+| TSH-FR-07 / TSH-MF-07 / TSH-AC-07 | TV5 | Ghi chú có thông tin mật và việc đang làm. Mô tả phải có nguồn, giữ trạng thái, không lộ bí mật và chờ người duyệt. |
 
 ## Các quyết định còn mở tại G0
 
@@ -81,3 +82,11 @@ Mỗi dòng dùng tiền tố TSH cho cả ba mã. Đây là kịch bản cần 
 | TV5 | Nguồn cặp ghi chú và mô tả, người chấm, quy tắc ẩn dữ liệu nhạy cảm | Ít nhất 500 cặp đã duyệt, 100 đầu vào kiểm thử, 20% trường hợp kiểm thử thiếu hoặc mâu thuẫn nguồn |
 
 Ghi người duyệt, ngày và liên kết quyết định khi có xác nhận. Không mặc định đã qua G0 hoặc G1. Mỗi chức năng AI cần đánh giá độc lập theo [chuẩn nghiệm thu](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md). Dữ liệu giả cho kiểm thử không thay thế dữ liệu huấn luyện.
+
+## Rà soát README và trạng thái nhánh
+
+- Đối chiếu đặc tả Timesheets với [ERP.Core của giảng viên tại 1cc701c](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/Modules/Timesheets/REQUIREMENTS.md). Nội dung đặc tả giữ nguyên, các liên kết ra ngoài module trỏ về bản nguồn.
+- Ba lượt kiểm tra README đối chiếu bảy luồng, cây tệp được Git theo dõi, liên kết Markdown nội bộ và 8 kiểm thử Python. Các lượt này kiểm tra tài liệu và công cụ dữ liệu.
+- Tiến độ bàn giao vẫn là **11/25** theo bảng trên. T005, T007, T011, T012, T015–T022, T024 và T025 còn cần xác nhận hoặc bằng chứng. T023 có hướng dẫn nhãn, chưa chứng minh dữ liệu đã được duyệt.
+- Kết quả Laravel và Docker ghi ở mục kiểm chứng kỹ thuật là bằng chứng từ lần chạy trước. Lần rà soát này chưa chạy lại Laravel hoặc Docker. Chưa có phê duyệt G0–G1 và chưa nghiệm thu đầy đủ tuần 1.
+- Nhánh `feat/timesheets-week1` đã có trên GitHub và các commit của nhánh đó nằm trong lịch sử `main` tại mốc `6fa27cd`. Nhánh rà soát tài liệu được giữ riêng để nhóm xem xét trước khi tích hợp.
