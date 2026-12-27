@@ -111,3 +111,15 @@ containers=0 volumes=0 networks=0
 ```
 
 Giới hạn của lần chạy gồm kiểm tra HTTP qua curl, chưa đo tải đồng thời hay thử trình duyệt trên từng thiết bị. Kết quả chỉ xác nhận T001 và các ca trong [ma trận](../Tests/test-matrix.md). Phê duyệt G0–G1 và dữ liệu thật vẫn cần xác nhận riêng.
+## Kiểm thử bổ sung TV3
+
+Bộ kiểm thử BillingAndCorrectionTest.php đạt 11/11 trên SQLite, MySQL 8.4.13 và PostgreSQL 16.16 trong Docker. Mỗi hệ dùng cơ sở dữ liệu thử riêng và hoàn tác 10 bảng Timesheets sau kiểm tra.
+
+Từ gốc repo, khi đã có image PHP timesheets-local-php:dev và bản ERP.Core có vendor, chạy PowerShell với đường dẫn ERP.Core của bạn.
+
+```powershell
+docker build -t timesheets-tv3-dbtest:local -f Modules/Timesheets/Tests/docker/Dockerfile.tv3 Modules/Timesheets/Tests/docker
+./Modules/Timesheets/Tests/docker/test-tv3.ps1 -Framework "C:\duong-dan\ERP.Core"
+```
+
+Script tạo container MySQL và PostgreSQL trên mạng riêng, chạy kiểm thử rồi dọn container và mạng do script tạo. Kết quả xác minh truy vấn và các ca thử cục bộ. Chưa kiểm tra API Invoicing thật, chứng từ bù hoặc tải đồng thời.

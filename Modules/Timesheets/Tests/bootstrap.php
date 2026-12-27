@@ -30,6 +30,7 @@ if ($driver !== false) {
     $suite = match (basename($_SERVER['SCRIPT_FILENAME'])) {
         'verify.php' => 'verify',
         'approval-access.php' => 'access',
+        'BillingAndCorrectionTest.php' => 'billing',
     };
     $connection = [
         'driver' => $driver, 'host' => $driver, 'port' => $port, 'database' => 'tsh_smoke_'.$suite,
