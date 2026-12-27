@@ -31,7 +31,7 @@ Xác nhận trả cùng request_id và allocation_id, status confirmed, invoice_
 
 Mỗi chủ nguồn cần cung cấp mã phiên bản hợp đồng, người duyệt, ngày, liên kết ca thành công, từ chối, gửi lại và thu hồi quyền. Chưa có bằng chứng ký nhận của Employees, Project, Planning và Invoicing. Mục tiêu này còn mở ở T007 và T012.
 
-## T007 · Đối chiếu nguồnEmployees, Project và Planning
+## T007 · Đối chiếu nguồn Employees, Project và Planning
 
 Xem [kết quả xác nhận kỹ thuật nội bộ](../../../docs/timesheets/t007-technical-review.md). Các ca thử dùng dữ liệu giả; xác nhận của chủ nguồn vẫn được theo dõi riêng.
 

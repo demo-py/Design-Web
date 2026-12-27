@@ -60,4 +60,4 @@ AI hỗ trợ đối chiếu API và báo cáo mẫu, ghi nhận người dùng 
 
 ## TSH · T007 rà soát kỹ thuật
 
-AI hỗ trợ đối chiếu đặc tả Employees, Project, Planning và kiểm tra hợp đồng tham chiếu. Python đạt 29/29, Docker SQLite đạt 51/51 và 19/19. Xác nhận của chủ nguồn và kết nối thật vẫn cần thực hiện.
+AI hỗ trợ đối chiếu đặc tả Employees, Project, Planning và kiểm tra hợp đồng tham chiếu. Python đạt 29/29, Docker SQLite đạt 51/51 và 19/19. Bộ mô phỏng Laravel T007 đạt 26/26 trên SQLite, MySQL và PostgreSQL. Xác nhận của chủ nguồn và kết nối thật vẫn cần thực hiện.
