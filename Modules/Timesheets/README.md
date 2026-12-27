@@ -129,6 +129,8 @@ Từ mã nghiệp vụ, lấy `Modules\Timesheets\Services\InvoicingClient` qua 
 
 Chạy `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php` từ ERP.Core để kiểm thử hợp đồng bằng HTTP giả lập. Xem [hợp đồng Invoicing](docs/invoicing-contract.md) cho định dạng yêu cầu và phản hồi. Kiểm thử thật cần Invoicing đang chạy.
 
+Với T007, chạy `php Modules/Timesheets/Tests/SourceIntegrationSimulationTest.php` từ ERP.Core để kiểm tra ánh xạ và thu hồi bằng dữ liệu giả trong SQLite biệt lập. [Hồ sơ T007](../../docs/timesheets/t007-technical-review.md) ghi kết quả Docker và các giới hạn còn mở. Bộ mô phỏng chưa kết nối Employees, Project hoặc Planning thật.
+
 - [Routes](Routes/web.php), [controllers](Http/Controllers/EntryController.php), [services](Services/) xử lý yêu cầu và nghiệp vụ.
 - [Giao diện Blade](Resources/views/) gồm trang ngày và các phần giao diện. [CSS](Resources/assets/css/timesheets.css) và [JavaScript](Resources/assets/js/timesheets.js) quản lý trình bày và xem trước thời lượng.
 - [Migrations](Database/Migrations/) tạo bảng dữ liệu. [ERD](docs/erd.md) mô tả quan hệ.

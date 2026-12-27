@@ -23,3 +23,11 @@
 ## Kết luận
 
 Đã xác nhận đối chiếu kỹ thuật nội bộ của hợp đồng đề xuất. TV2 có thể dùng hồ sơ để bàn giao và trao đổi với các chủ nguồn. Cần xác nhận từ Employees, Project và Planning về khóa, phiên bản, quyền thu hồi và lịch công bố trước khi bật đồng bộ thật. T007 giữ trạng thái chờ xác nhận liên phân hệ theo tiêu chí bàn giao hiện tại.
+
+## Kiểm thử mô phỏng nguồn bằng Laravel
+
+[Bộ mô phỏng](../../Modules/Timesheets/Tests/Support/SimulatedSourceGateway.php) chỉ hoạt động trong môi trường kiểm thử biệt lập. [Ca thử](../../Modules/Timesheets/Tests/SourceIntegrationSimulationTest.php) ánh xạ nhân viên và phân công vào bảng Timesheets, sau đó gọi luồng lưu nháp. Kiểm tra sai nguồn, sai doanh nghiệp, gửi lặp, đổi nội dung, thiếu phiên bản, đổi ánh xạ định danh, thu hồi và ca qua đêm. Quyền quản lý và lịch Planning được đánh giá trong bộ mô phỏng.
+
+Docker đã chạy 26/26 kiểm tra trên MySQL 8.4.13 và 26/26 trên PostgreSQL 16.16. Để chạy lại hai hệ, dùng [kịch bản T007](../../Modules/Timesheets/Tests/docker/test-t007.ps1) với tham số `-Framework` trỏ đến ERP.Core đã cài Composer và image `timesheets-tv3-dbtest:local`.
+
+Trạng thái vẫn là rà soát kỹ thuật nội bộ. Bộ mô phỏng lưu phiên bản sự kiện trong bộ nhớ, chưa có kênh xác thực, lưu sự kiện bền vững hay đồng bộ quyền Spatie thật. Lịch chỉ trả kết quả đối chiếu và chưa được nối vào luồng nộp. Cần hợp đồng được chủ nguồn xác nhận và kiểm thử liên phân hệ thật để chốt T007 đầy đủ.

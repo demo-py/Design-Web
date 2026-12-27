@@ -31,6 +31,7 @@ if ($driver !== false) {
         'verify.php' => 'verify',
         'approval-access.php' => 'access',
         'BillingAndCorrectionTest.php' => 'billing',
+        'SourceIntegrationSimulationTest.php' => 'source',
     };
     $connection = [
         'driver' => $driver, 'host' => $driver, 'port' => $port, 'database' => 'tsh_smoke_'.$suite,

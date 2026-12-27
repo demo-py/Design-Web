@@ -137,11 +137,15 @@ Design-Web/
 │       │   │   ├── Dockerfile.tv3                                                    # Môi trường PHP kiểm thử TV3
 │       │   │   ├── http.sh                                                           # Kiểm tra truy cập HTTP trong môi trường thử
 │       │   │   ├── test-tv3.ps1                                                      # Chạy kiểm thử TV3 trên MySQL và PostgreSQL
+│       │   │   ├── test-t007.ps1                                                     # Chạy mô phỏng nguồn T007 trên MySQL và PostgreSQL
 │       │   │   └── smoke.sh                                                          # Chạy kiểm tra nhanh bằng Docker
 │       │   ├── fixtures/
 │       │   │   └── week.php                                                          # Dữ liệu thử cho một tuần
+│       │   ├── Support/
+│       │   │   └── SimulatedSourceGateway.php                                         # Mô phỏng nguồn Employees, Project và Planning
 │       │   ├── audit_t005.py                                                         # Kiểm tra hồ sơ quyết định T005
 │       │   ├── BillingAndCorrectionTest.php                                          # Kiểm thử điều chỉnh và bàn giao TV3
+│       │   ├── SourceIntegrationSimulationTest.php                                     # Kiểm thử mô phỏng tích hợp T007
 │       │   ├── approval-access.php                                                   # Kiểm thử phạm vi quyền duyệt
 │       │   ├── bootstrap.php                                                         # Khởi tạo môi trường kiểm thử PHP
 │       │   ├── schema-sql.php                                                        # Kiểm tra SQL sinh từ migration
