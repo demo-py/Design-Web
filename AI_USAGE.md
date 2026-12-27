@@ -42,6 +42,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 ## Ghi nhận lần sử dụng tiếp theo
 
+| TSH · Rà soát T005 | AI hỗ trợ đối chiếu 8 lựa chọn với mã nguồn main fb2a7e3 và ghi phần còn chờ xác nhận. | Docker SQLite đạt 51/51, 19/19, 11/11. Nhánh hồ sơ đạt 29/29 kiểm thử Python. Chưa xác minh nguồn và G1. |
+
 | TSH · Phản hồi TV5 | AI hỗ trợ ghi nhận phản hồi TV5 về mục 8 T005 theo thông tin người dùng báo. | Chưa có liên kết phản hồi trực tiếp; G1 AI-02 vẫn chờ bằng chứng dữ liệu. |
 
 | TSH · Ghi nhận T005 | AI hỗ trợ ghi lại 8 lựa chọn thiết kế người dùng đồng ý ngày 27/12/2026. | 29 kiểm thử Python đạt. Xác nhận nguồn và G0/G1 vẫn chờ theo hồ sơ T005. |

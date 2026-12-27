@@ -53,6 +53,23 @@ Ngày 27/12/2026, người dùng báo TV5 (Võ Hoàng Hải Yến) đã đồng 
 
 TV4 và TV5 đối chiếu [đề cương](../../Modules/Timesheets/experiment_protocol.md), ghi cấu hình, ngân sách, giới hạn tài nguyên và người duyệt tại G0. G1 cần số liệu, quyền, hash, tập ID và kiểm tra rò rỉ thực tế theo từng manifest. Chưa có các bằng chứng này.
 
+### Rà soát nội bộ với main ngày 27/12/2026
+
+Đối chiếu bản main fb2a7e3 với 8 lựa chọn ở trên. Kết quả kiểm tra kỹ thuật không thay thế xác nhận của chủ nguồn.
+
+| Mục | Kết quả rà soát |
+| --- | --- |
+| 1 | DraftEntries kiểm tra phân công, kỳ và giờ trùng trên dữ liệu thử. Còn thiếu ánh xạ và thu hồi quyền từ Employees/Project thật. |
+| 2 | TimePolicy có kỳ thứ Hai–Chủ nhật và trần 720 phút. Múi giờ theo doanh nghiệp và quyền mở kỳ cần xác nhận với chủ nguồn. |
+| 3 | Có phép làm tròn trong TimePolicy và kiểm tra giờ trùng khi ghi. Luồng timer chạy/dừng và đồng bộ nhiều tab chưa được nghiệm thu xuyên suốt. |
+| 4 | Có tuyến duyệt từng dòng kiểm tra quyền và phiên bản. Luồng nộp, trả lại và duyệt thay còn cần kiểm chứng theo chính sách đã chọn. |
+| 5 | Dịch vụ TV3 giữ bản gốc và tạo phiếu điều chỉnh. Phiếu sau hóa đơn còn chờ đối soát chứng từ bù thật. |
+| 6 | Dịch vụ TV3 kiểm tra giờ tính phí và gửi lặp trên cơ sở dữ liệu thử. Hợp đồng và phản hồi Invoicing thật còn chờ xác nhận. |
+| 7 | TV4 có hướng dẫn và công cụ kiểm kê. Chưa có mô hình hoặc dữ liệu được duyệt để xác nhận gợi ý trên dữ liệu thật. |
+| 8 | TV5 được báo đã đồng ý lựa chọn thiết kế. Chưa có bằng chứng mô hình hoặc dữ liệu AI-02 đạt G1 và kiểm tra quyền xuất thực tế. |
+
+Chạy lại Docker SQLite đạt 51/51 kiểm tra Timesheets, 19/19 kiểm tra quyền và 11/11 kiểm tra TV3. Nhánh hồ sơ có 29/29 kiểm thử Python đạt. TV1 có thể ghi nhận 8 lựa chọn nội bộ đã đồng ý; cần TV2 theo dõi T007, TV3 theo dõi Invoicing và TV4–TV5 bổ sung hồ sơ G0/G1. Chưa đánh dấu G0/G1 hoặc T005 đạt toàn bộ khi các xác nhận ở mục 4 còn thiếu.
+
 ## 2. Ma trận nghiệm thu để TV1 điều phối
 
 | Luồng | Phụ trách | Ca kiểm tra và kết quả mong đợi | Bằng chứng hiện có |
