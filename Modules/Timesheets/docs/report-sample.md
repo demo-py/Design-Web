@@ -12,6 +12,8 @@ Kỳ 21–27/12/2026, doanh nghiệp C1, đơn vị phút. Các dòng là ví d�
 
 Chỉ dùng phiên bản được duyệt còn hiệu lực từ tsh_submission_lines. Ghép theo entry_id và phiên bản, cộng delta_minutes đã applied đúng một lần theo loại giờ. Không cộng nhiều lần khi có nhiều đợt. Nhóm tsh_billing_lines theo allocation_id đã confirmed trước khi ghép. Đợt đang chờ phản hồi không tính là đã chuyển và vẫn giữ chỗ, không cho gửi mới.
 
+Nếu có giờ giữ chỗ, báo cáo hiển thị riêng số phút reserved và số phút còn có thể bàn giao. Số phút còn có thể bàn giao được tính theo từng dòng sau khi trừ confirmed và reserved. Dòng vượt giờ hiệu lực được báo chênh lệch đối soát, không bù trừ với dòng khác.
+
 Kiểm tra 180 = 60 + 120, 120 − 90 = 30. Không cộng thêm cột đã chuyển vào tổng duyệt. Nếu tổng đã chuyển vượt giờ hiệu lực, hiển thị chênh lệch để đối soát. Mô tả phải có mã nguồn, phiên bản, người duyệt và quyền xuất. Chưa có bản duyệt thì để trống, không dùng ghi chú riêng thay thế.
 
 Chờ TV1 và TV5 xác nhận mẫu, phương án lưu mã mô tả và quy tắc đối soát cùng Invoicing.

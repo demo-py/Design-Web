@@ -1,6 +1,6 @@
 # Hợp đồng tích hợp Timesheets → Invoicing (T012)
 
-Trạng thái đề xuất. Chưa xác nhận hợp đồng hoặc API với chủ phân hệ Invoicing.
+Đã ghi nhận người dùng đồng ý với đề xuất T012 ở phía nhóm và báo rằng chủ phân hệ Invoicing đã xác nhận. Chưa đính kèm biên bản hoặc liên kết xác nhận từ chủ phân hệ. Kết nối API thực tế chưa được kiểm thử.
 
 ## Dữ liệu nguồn
 
@@ -12,7 +12,7 @@ Trạng thái đề xuất. Chưa xác nhận hợp đồng hoặc API với ch�
 ## Bàn giao và xác nhận
 
 1. Kiểm tra quyền xuất đúng doanh nghiệp/dự án, hợp đồng và phiên bản đơn giá. Tạo đợt và giữ chỗ trong giao dịch.
-2. Gửi lại cùng mã và cùng nội dung trả lại đợt cũ. Nội dung khác bị từ chối. Thiếu phản hồi giữ pending_confirmation.
+2. Lưu SHA-256 của phạm vi, người gửi, kỳ, danh sách dòng và hợp đồng gồm phiên bản giá. Gửi lại cùng mã và cùng nội dung trả lại đợt cũ. Nội dung khác bị từ chối. Đợt cũ chưa có fingerprint dùng đối chiếu các dòng đã lưu. Thiếu phản hồi giữ pending_confirmation.
 3. Khi Invoicing xác nhận, lưu invoice_ref, thời điểm và chuyển đợt, dòng sang confirmed. Không tự xác nhận khi chỉ mới tạo đợt.
 4. Điều chỉnh giờ đã xuất hóa đơn chuyển reconciling. Chủ nguồn cần thống nhất cách phát hành và lưu chứng từ bù trước khi xác nhận thật.
 

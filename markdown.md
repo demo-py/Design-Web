@@ -61,3 +61,7 @@ Tính trung bình cộng phần trăm các nhiệm vụ của mỗi thành viên
 - Gắn liên kết commit, pull request hoặc kết quả kiểm thử để người khác đối chiếu.
 - Ghi trở ngại và việc tiếp theo trong cột ghi chú. Cập nhật ngày báo cáo sau mỗi lần tổng hợp.
 - Khi có tuần mới, thêm mục theo tuần và cập nhật bảng tổng hợp tương ứng.
+
+## Cập nhật bàn giao TV3
+
+[Hồ sơ TV3](Modules/Timesheets/docs/tv3-week1-handover.md) ghi các thay đổi T011–T015 và kết quả kiểm thử 28/28 trên SQLite, MySQL và PostgreSQL. Người dùng báo đã xác nhận hợp đồng T012 với Invoicing. Bằng chứng xác nhận và kiểm thử kết nối thật còn chờ bổ sung. Bảng tiến độ trên giữ mốc bàn giao đã xác minh trước đó.

@@ -34,7 +34,7 @@ sh Modules/Timesheets/Tests/docker/smoke.sh
 [Script](../Tests/docker/smoke.sh) sinh tên dự án và mật khẩu tạm, chạy [Compose](../Tests/docker/compose.yaml), chờ DB sẵn sàng và nạp mã nhóm. Mỗi hệ có ba database riêng.
 
 - `tsh_smoke_verify` và `tsh_smoke_access` khởi đầu trống. [Bootstrap](../Tests/bootstrap.php) kiểm tra driver PDO và truy vấn tên DB thực, chạy migration lõi, tạo 10 bảng, chạy từng bộ test, gỡ 10 bảng theo thứ tự ngược và kiểm tra bảng users vẫn còn. Trên MySQL phải giới hạn danh sách bảng theo schema hiện tại để tránh đếm lẫn các DB khác. Không đặt TSH_SMOKE_DRIVER thì các lệnh PHP độc lập vẫn dùng SQLite trong bộ nhớ.
-- `tsh_smoke_app` dùng `php artisan migrate --force`, fixture hai nhân viên và hai dự án. [Kiểm tra HTTP](../Tests/docker/http.sh) xác minh khách bị chuyển hướng, đăng nhập có CSRF, hiển thị cả hai dự án, POST 09:00–10:00 và đọc lại mô tả cùng tổng một giờ. Sau đó chạy `php artisan migrate:rollback --step=7 --force`. Không in thông tin đăng nhập.
+- `tsh_smoke_app` dùng `php artisan migrate --force`, fixture hai nhân viên và hai dự án. [Kiểm tra HTTP](../Tests/docker/http.sh) xác minh khách bị chuyển hướng, đăng nhập có CSRF, hiển thị cả hai dự án, POST 09:00–10:00 và đọc lại mô tả cùng tổng một giờ. Với 8 migration của module, chạy `php artisan migrate:rollback --step=8 --force`. Không in thông tin đăng nhập.
 - Lệnh tự gọi `docker compose down --volumes --rmi local` trong phạm vi dự án thử. Không chạy lệnh dọn toàn máy.
 
 ## Trích log lần chạy sạch

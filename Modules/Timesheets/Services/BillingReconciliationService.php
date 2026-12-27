@@ -27,20 +27,51 @@ final class BillingReconciliationService
     {
         $line = DB::table('tsh_submission_lines')->where('company_ref', $company)
             ->where('entry_id', $entry)->whereIn('status', ['approved', 'locked'])
-            ->lockForUpdate()->first();
+            ->orderByDesc('entry_version')->lockForUpdate()->first();
         if (!$line) {
             throw new RuntimeException('Không tìm thấy dòng đã duyệt trong doanh nghiệp.');
         }
         return $line;
     }
 
+    private function invoiceForLine(int $lineId): ?string
+    {
+        $billing = DB::table('tsh_billing_lines as l')->join('tsh_billing_batches as b', 'b.id', '=', 'l.batch_id')
+            ->where('l.submission_line_id', $lineId)->select('b.status', 'b.invoice_ref')->get();
+        if ($billing->contains(fn ($b) => $b->status !== 'confirmed')) {
+            throw new RuntimeException('Đợt tính phí đang chờ đối soát (409).');
+        }
+        $invoices = $billing->pluck('invoice_ref')->unique()->values();
+        if ($invoices->count() > 1 || ($billing->isNotEmpty() && !$invoices->first())) {
+            throw new RuntimeException('Thiếu hoặc có nhiều hóa đơn, cần đối soát trước khi điều chỉnh (409).');
+        }
+        return $invoices->first();
+    }
+
+    private function validateDailyMinutes(string $company, object $entry, int $lineId, int $newMinutes): void
+    {
+        $others = DB::table('tsh_submission_lines as l')->join('tsh_entries as e', 'e.id', '=', 'l.entry_id')
+            ->where('e.user_id', $entry->user_id)->where('e.work_date', $entry->work_date)
+            ->where('l.company_ref', $company)->where('l.id', '<>', $lineId)
+            ->whereIn('l.status', ['approved', 'locked'])->get(['l.id', 'l.entry_id', 'l.minutes']);
+        $total = $newMinutes;
+        foreach ($others as $other) {
+            $total += $other->minutes + DB::table('tsh_corrections')->where('entry_id', $other->entry_id)
+                ->where('status', 'applied')->sum('delta_minutes');
+        }
+        if ($newMinutes < 0 || $total > 720) {
+            throw new RuntimeException('Thời lượng sau điều chỉnh ngoài giới hạn.');
+        }
+    }
+
     public function requestCorrection(string $company, int $entryId, int $entryVersion,
         int $requester, int $delta, string $reason, string $requestId): array
     {
-        if (!$delta || trim($reason) === '' || !Str::isUuid($requestId)) {
+        if (!$delta || trim($reason) === '' || mb_strlen($reason) > 500 || !Str::isUuid($requestId)) {
             throw new RuntimeException('Thiếu lý do, chênh lệch hoặc UUID hợp lệ.');
         }
         return DB::transaction(function () use ($company, $entryId, $entryVersion, $requester, $delta, $reason, $requestId) {
+            DB::table('users')->where('id', $requester)->lockForUpdate()->firstOrFail();
             $line = $this->line($company, $entryId);
             $entry = DB::table('tsh_entries')->find($entryId);
             if (!$entry || (int) $entry->user_id !== $requester || $entry->version != $entryVersion) {
@@ -61,22 +92,8 @@ final class BillingReconciliationService
             $effective = $line->minutes + DB::table('tsh_corrections')->where('entry_id', $entryId)
                 ->where('status', 'applied')->sum('delta_minutes');
             $new = $effective + $delta;
-            $other = DB::table('tsh_submission_lines as l')->join('tsh_entries as e', 'e.id', '=', 'l.entry_id')
-                ->where('e.user_id', $requester)->where('e.work_date', $entry->work_date)
-                ->where('l.company_ref', $company)->where('l.entry_id', '<>', $entryId)
-                ->whereIn('l.status', ['approved', 'locked'])->sum('l.minutes');
-            if ($new < 0 || $new + $other > 720) {
-                throw new RuntimeException('Thời lượng sau điều chỉnh ngoài giới hạn.');
-            }
-            $billing = DB::table('tsh_billing_lines as l')->join('tsh_billing_batches as b', 'b.id', '=', 'l.batch_id')
-                ->where('l.submission_line_id', $line->id)->select('b.status', 'b.invoice_ref')->get();
-            if ($billing->contains(fn ($b) => $b->status !== 'confirmed')) {
-                throw new RuntimeException('Đợt tính phí đang chờ đối soát (409).');
-            }
-            $invoice = $billing->first()?->invoice_ref;
-            if ($billing->isNotEmpty() && !$invoice) {
-                throw new RuntimeException('Thiếu mã hóa đơn đã xác nhận.');
-            }
+            $this->validateDailyMinutes($company, $entry, $line->id, $new);
+            $invoice = $this->invoiceForLine($line->id);
             $id = DB::table('tsh_corrections')->insertGetId([
                 'entry_id' => $entryId, 'entry_version' => $entryVersion, 'requested_by' => $requester,
                 'request_id' => $requestId, 'original_minutes' => $effective, 'delta_minutes' => $delta,
@@ -90,6 +107,11 @@ final class BillingReconciliationService
     public function approveCorrection(string $company, int $id, int $reviewer, int $version): array
     {
         return DB::transaction(function () use ($company, $id, $reviewer, $version) {
+            $owner = DB::table('tsh_corrections')->where('id', $id)->value('requested_by');
+            if (!$owner) {
+                throw new RuntimeException('Không tìm thấy phiếu (409).');
+            }
+            DB::table('users')->where('id', $owner)->lockForUpdate()->firstOrFail();
             $c = DB::table('tsh_corrections')->lockForUpdate()->find($id);
             if (!$c || $c->status !== 'pending' || $c->version != $version) {
                 throw new RuntimeException('Phiếu hoặc phiên bản không còn hợp lệ (409).');
@@ -103,8 +125,35 @@ final class BillingReconciliationService
             if (!$entry || $entry->version != $c->entry_version) {
                 throw new RuntimeException('Dòng gốc đã đổi phiên bản (409).');
             }
+            if ($this->invoiceForLine($line->id) !== $c->invoice_ref) {
+                throw new RuntimeException('Trạng thái hóa đơn đã thay đổi, cần đối soát (409).');
+            }
+            $this->validateDailyMinutes($company, $entry, $line->id, $c->original_minutes + $c->delta_minutes);
             DB::table('tsh_corrections')->where('id', $id)->update([
                 'status' => $c->invoice_ref ? 'reconciling' : 'applied', 'reviewer_id' => $reviewer,
+                'decided_at' => now(), 'version' => $version + 1, 'updated_at' => now(),
+            ]);
+            return (array) DB::table('tsh_corrections')->find($id);
+        }, 3);
+    }
+
+    public function rejectCorrection(string $company, int $id, int $reviewer, int $version, string $reason): array
+    {
+        if (trim($reason) === '' || mb_strlen($reason) > 500) {
+            throw new RuntimeException('Cần lý do từ chối tối đa 500 ký tự.');
+        }
+        return DB::transaction(function () use ($company, $id, $reviewer, $version, $reason) {
+            $c = DB::table('tsh_corrections')->lockForUpdate()->find($id);
+            if (!$c || $c->status !== 'pending' || $c->version != $version) {
+                throw new RuntimeException('Phiếu hoặc phiên bản không còn hợp lệ (409).');
+            }
+            $line = $this->line($company, $c->entry_id);
+            $this->permission($reviewer, 'approve', $company, $line->project_ref);
+            if ($c->requested_by == $reviewer) {
+                throw new RuntimeException('Không tự duyệt (403).');
+            }
+            DB::table('tsh_corrections')->where('id', $id)->update([
+                'status' => 'rejected', 'reviewer_id' => $reviewer, 'decision_reason' => $reason,
                 'decided_at' => now(), 'version' => $version + 1, 'updated_at' => now(),
             ]);
             return (array) DB::table('tsh_corrections')->find($id);
@@ -114,24 +163,49 @@ final class BillingReconciliationService
     public function handoffBillableHours(string $requestId, string $company, string $project,
         int $period, int $actor, array $entryIds, array $contract): array
     {
-        if (!Str::isUuid($requestId) || empty($contract['ref']) || empty($contract['version'])
-            || empty($contract['currency']) || !isset($contract['rate']) || !is_numeric($contract['rate'])
-            || $contract['rate'] < 0) {
+        if (!Str::isUuid($requestId) || !is_string($contract['ref'] ?? null) || trim($contract['ref']) === ''
+            || strlen($contract['ref']) > 64 || !is_string($contract['version'] ?? null) || trim($contract['version']) === ''
+            || strlen($contract['version']) > 64 || !is_string($contract['currency'] ?? null)
+            || !preg_match('/\A[A-Z]{3}\z/', $contract['currency'])
+            || !is_scalar($contract['rate'] ?? null)
+            || !preg_match('/\A\d{1,14}(?:\.\d{1,4})?\z/', (string) ($contract['rate'] ?? ''))) {
             throw new RuntimeException('Thiếu hợp đồng, phiên bản, đơn giá hoặc UUID.');
         }
         $this->permission($actor, 'export', $company, $project);
+        foreach ($entryIds as $id) {
+            if (!is_int($id) || $id < 1) {
+                throw new RuntimeException('Mã dòng giờ không hợp lệ.');
+            }
+        }
         $entryIds = array_values(array_unique(array_map('intval', $entryIds)));
         sort($entryIds);
-        return DB::transaction(function () use ($requestId, $company, $project, $period, $actor, $entryIds, $contract) {
+        $rate = (string) $contract['rate'];
+        [$whole, $fraction] = array_pad(explode('.', $rate, 2), 2, '');
+        $rate = (ltrim($whole, '0') ?: '0').'.'.str_pad($fraction, 4, '0');
+        $fingerprint = hash('sha256', json_encode([$company, $project, $period, $actor, $entryIds,
+            $contract['ref'], $contract['version'], $contract['currency'], $rate], JSON_THROW_ON_ERROR));
+        return DB::transaction(function () use ($requestId, $company, $project, $period, $actor, $entryIds, $contract, $fingerprint) {
             $periodRow = DB::table('tsh_periods')->where('company_ref', $company)->lockForUpdate()->find($period);
             if (!$periodRow) {
                 throw new RuntimeException('Kỳ không thuộc doanh nghiệp.');
             }
-            $entryIds = DB::table('tsh_submission_lines as l')->join('tsh_submissions as s', 's.id', '=', 'l.submission_id')
+            $batch = DB::table('tsh_billing_batches')->where('company_ref', $company)->where('request_id', $requestId)->first();
+            if ($batch && $batch->request_fingerprint !== null) {
+                if (!hash_equals($batch->request_fingerprint, $fingerprint)) {
+                    throw new RuntimeException('request_id đã dùng cho nội dung khác (409).');
+                }
+                return ['batch_id' => $batch->id, 'status' => $batch->status, 'idempotent_hit' => true];
+            }
+            $scoped = DB::table('tsh_submission_lines as l')->join('tsh_submissions as s', 's.id', '=', 'l.submission_id')
                 ->where('l.company_ref', $company)->where('l.project_ref', $project)->where('s.period_id', $period)
                 ->whereIn('l.entry_id', $entryIds)->whereIn('l.status', ['approved', 'locked'])
-                ->where('l.billable', true)->pluck('l.entry_id')->map(fn ($id) => (int) $id)->unique()->sort()->values()->all();
-            $batch = DB::table('tsh_billing_batches')->where('company_ref', $company)->where('request_id', $requestId)->first();
+                ->select('l.entry_id', 'l.billable')->get();
+            $scopedIds = $scoped->pluck('entry_id')->map(fn ($id) => (int) $id)->unique()->sort()->values()->all();
+            if (!$entryIds || $scopedIds !== $entryIds) {
+                throw new RuntimeException('Dòng giờ không thuộc kỳ, dự án hoặc chưa được duyệt (403).');
+            }
+            $entryIds = $scoped->filter(fn ($line) => (bool) $line->billable)
+                ->pluck('entry_id')->map(fn ($id) => (int) $id)->unique()->sort()->values()->all();
             if ($batch) {
                 $parts = DB::table('tsh_billing_lines as b')->join('tsh_submission_lines as l', 'l.id', '=', 'b.submission_line_id')
                     ->where('b.batch_id', $batch->id)->get(['l.entry_id', 'l.project_ref', 'b.rate_version', 'b.hourly_rate']);
@@ -150,6 +224,10 @@ final class BillingReconciliationService
                 ->where('l.billable', true)->select('l.*')->lockForUpdate()->get();
             $parts = [];
             foreach ($lines as $line) {
+                if (DB::table('tsh_corrections')->where('entry_id', $line->entry_id)
+                    ->whereIn('status', ['pending', 'reconciling'])->exists()) {
+                    throw new RuntimeException('Dòng giờ có phiếu điều chỉnh đang xử lý (409).');
+                }
                 $delta = DB::table('tsh_corrections')->where('entry_id', $line->entry_id)->where('status', 'applied')->sum('delta_minutes');
                 $minutes = $line->minutes + $delta;
                 $reserved = DB::table('tsh_billing_lines')->where('submission_line_id', $line->id)
@@ -167,6 +245,7 @@ final class BillingReconciliationService
             $batchId = DB::table('tsh_billing_batches')->insertGetId([
                 'company_ref' => $company, 'period_id' => $period, 'created_by' => $actor,
                 'request_id' => $requestId, 'contract_ref' => $contract['ref'], 'currency' => $contract['currency'],
+                'request_fingerprint' => $fingerprint,
                 'status' => 'pending_confirmation', 'created_at' => now(), 'updated_at' => now(),
             ]);
             $total = 0;
@@ -215,17 +294,28 @@ final class BillingReconciliationService
         $lines = DB::table('tsh_submission_lines as l')->join('tsh_submissions as s', 's.id', '=', 'l.submission_id')
             ->where('l.company_ref', $company)->where('l.project_ref', $project)->where('s.period_id', $period)
             ->whereIn('l.status', ['approved', 'locked'])->select('l.*')->get();
-        $internal = $billable = $confirmed = 0;
+        $internal = $billable = $confirmed = $reserved = $gap = $available = 0;
         foreach ($lines as $line) {
             $minutes = $line->minutes + DB::table('tsh_corrections')->where('entry_id', $line->entry_id)
                 ->where('status', 'applied')->sum('delta_minutes');
             $line->billable ? $billable += $minutes : $internal += $minutes;
-            $confirmed += DB::table('tsh_billing_lines')->where('submission_line_id', $line->id)
+            $transferred = (int) DB::table('tsh_billing_lines')->where('submission_line_id', $line->id)
                 ->where('status', 'confirmed')->sum('minutes');
+            $pending = (int) DB::table('tsh_billing_lines')->where('submission_line_id', $line->id)
+                ->where('status', 'reserved')->sum('minutes');
+            $confirmed += $transferred;
+            $reserved += $pending;
+            if ($line->billable) {
+                // Do not offset an overbilled line against another line with unused hours.
+                $gap += max(0, $transferred + $pending - $minutes);
+                $available += max(0, $minutes - $transferred - $pending);
+            }
         }
         return ['approved_minutes' => $internal + $billable, 'internal_approved_minutes' => $internal,
             'billable_approved_minutes' => $billable, 'transferred_minutes' => $confirmed,
             'remaining_billable_minutes' => max(0, $billable - $confirmed),
-            'reconciliation_gap_minutes' => max(0, $confirmed - $billable)];
+            'reserved_minutes' => $reserved,
+            'available_billable_minutes' => $available,
+            'reconciliation_gap_minutes' => $gap];
     }
 }

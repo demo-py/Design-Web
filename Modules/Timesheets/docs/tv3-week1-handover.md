@@ -1,0 +1,34 @@
+# Bàn giao TV3 – Tuần 1
+
+Phan Trần Vi Vi phụ trách T011–T015 theo phân công nhóm. Các mã T là mã nội bộ. Mã TSH là mã yêu cầu của giảng viên.
+
+| Mã nhóm | Mã yêu cầu | Sản phẩm và cách kiểm tra |
+| --- | --- | --- |
+| T011 | TSH-MF-04 / TSH-RQ-CORE-04 | [Quy trình điều chỉnh](corrections.md), API yêu cầu, duyệt và từ chối có lý do. Kiểm tra chủ sở hữu, phiên bản, giới hạn phút và trạng thái hóa đơn. |
+| T012 | TSH-MF-05 / TSH-RQ-CORE-05 | [Hợp đồng Invoicing](invoicing-contract.md), giữ mã yêu cầu, phiên bản giá, fingerprint và nguồn dòng. Người dùng báo chủ Invoicing đã xác nhận. Cần đính kèm bằng chứng và kiểm thử kết nối thật. |
+| T013 | TSH-RQ-CORE-04 / TSH-AC-04 | [Migration](../Database/Migrations) và [dịch vụ](../Services/BillingReconciliationService.php). Kiểm thử giữ nguyên bản gốc, chống lặp phiếu và chờ đối soát hóa đơn. |
+| T014 | TSH-RQ-CORE-05 / TSH-AC-05 | Migration đợt và dòng tính phí, dịch vụ giữ chỗ và kiểm tra quyền. Kiểm thử loại giờ nội bộ, gửi lại và từ chối nội dung thay đổi. |
+| T015 | TSH-MF-03 / TSH-MF-05 / TSH-AC-03 / TSH-AC-05 | [Báo cáo mẫu](report-sample.md), API tổng hợp theo dự án, tách giờ hiệu lực, đã chuyển, đang giữ chỗ và còn có thể bàn giao. API chỉ trả số liệu tổng hợp, không xuất ghi chú riêng. |
+
+## Kết quả kiểm tra
+
+`Tests/BillingAndCorrectionTest.php` kiểm tra dịch vụ và HTTP trên cơ sở dữ liệu cách ly. Chạy từ ERP.Core bằng `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php`. Lệnh `Tests/docker/test-tv3.ps1` chạy lại trên MySQL 8.4 và PostgreSQL 16 với tham số `-Framework` trỏ tới ERP.Core thử nghiệm. Không gọi hệ thống Invoicing thật.
+
+## API nội bộ
+
+Các đường dẫn dưới `/modules/timesheets` cần đăng nhập và quyền `access Timesheets`. Quyền duyệt và xem báo cáo còn được kiểm tra theo doanh nghiệp, dự án.
+
+| Phương thức | Đường dẫn | Dữ liệu |
+| --- | --- | --- |
+| POST | `/companies/{company}/entries/{entry}/corrections` | `entry_version`, `delta_minutes`, `reason`, `request_id` UUID |
+| POST | `/companies/{company}/corrections/{correction}/approve` | `version` |
+| POST | `/companies/{company}/corrections/{correction}/reject` | `version`, `reason` |
+| GET | `/companies/{company}/projects/{project}/periods/{period}/report` | Số liệu tổng hợp theo kỳ |
+
+Các POST dùng phiên đăng nhập và CSRF của Laravel. Điểm bàn giao và xác nhận hóa đơn hiện là hàm dịch vụ cho kiểm thử hợp đồng.
+
+## Việc cần xác nhận
+
+- TV1 rà soát các lựa chọn nghiệp vụ và bằng chứng. TV5 rà soát quyền xuất và nội dung mô tả gửi khách.
+- Người dùng báo chủ Invoicing đã xác nhận. Cần đính kèm phiên bản hợp đồng, người xác nhận và ngày, gồm nguồn đơn giá, chứng từ bù và phản hồi đối soát. Chưa có bằng chứng tích hợp API thật.
+- Các kiểm thử hợp đồng đạt chưa thay thế nghiệm thu tích hợp thực tế. TV3 cập nhật liên kết bằng chứng khi có xác nhận.

@@ -34,8 +34,10 @@ try {
     foreach ($driver in @('mysql', 'pgsql')) {
         Write-Output "=== $driver ==="
         $env:DB_PASSWORD = $env:TV3_PASS
-        docker run --rm --network $network --user 0 --workdir /srv/erp --mount "type=bind,source=$frameworkPath,target=/srv/erp,readonly" --mount "type=bind,source=$module,target=/srv/erp/Modules/Timesheets,readonly" --tmpfs /srv/erp/storage --tmpfs /srv/erp/bootstrap/cache -e "TSH_SMOKE_DRIVER=$driver" -e DB_PASSWORD timesheets-tv3-dbtest:local sh -c 'set -e; mkdir -p storage/framework/cache storage/framework/views storage/framework/sessions storage/logs; php Modules/Timesheets/Tests/BillingAndCorrectionTest.php'
-        if ($LASTEXITCODE) { throw "$driver tests failed" }
+        $output = docker run --rm --network $network --user 0 --workdir /srv/erp --mount "type=bind,source=$frameworkPath,target=/srv/erp,readonly" --mount "type=bind,source=$module,target=/srv/erp/Modules/Timesheets,readonly" --tmpfs /srv/erp/storage --tmpfs /srv/erp/bootstrap/cache -e "TSH_SMOKE_DRIVER=$driver" -e DB_PASSWORD timesheets-tv3-dbtest:local sh -c 'set -e; mkdir -p storage/framework/cache storage/framework/views storage/framework/sessions storage/logs; php Modules/Timesheets/Tests/BillingAndCorrectionTest.php'
+        $exitCode = $LASTEXITCODE
+        $output | Write-Output
+        if ($exitCode -or -not ($output -match '^\d+ checks passed\.$')) { throw "$driver tests did not complete" }
     }
 } finally {
     docker rm -f -v $mysql $pgsql | Out-Null

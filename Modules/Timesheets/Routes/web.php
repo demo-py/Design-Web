@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\Timesheets\Http\Controllers\EntryController;
 use Modules\Timesheets\Http\Controllers\ApproveLineController;
 use Modules\Timesheets\Http\Controllers\AssetController;
+use Modules\Timesheets\Http\Controllers\BillingCorrectionController;
 
 // ERP.Core wraps these routes in web and module.active:Timesheets.
 Route::prefix('modules/timesheets')->name('modules.timesheets.')
@@ -15,6 +16,14 @@ Route::prefix('modules/timesheets')->name('modules.timesheets.')
         Route::post('/entries', [EntryController::class, 'store'])->name('entries.store');
         Route::post('/submission-lines/{line}/approve', ApproveLineController::class)
             ->whereNumber('line')->name('approve');
+        Route::post('/companies/{company}/entries/{entry}/corrections', [BillingCorrectionController::class, 'requestCorrection'])
+            ->whereNumber('entry')->name('corrections.request');
+        Route::post('/companies/{company}/corrections/{correction}/approve', [BillingCorrectionController::class, 'approve'])
+            ->whereNumber('correction')->name('corrections.approve');
+        Route::post('/companies/{company}/corrections/{correction}/reject', [BillingCorrectionController::class, 'reject'])
+            ->whereNumber('correction')->name('corrections.reject');
+        Route::get('/companies/{company}/projects/{project}/periods/{period}/report', [BillingCorrectionController::class, 'report'])
+            ->whereNumber('period')->name('report');
     });
 
 // Keep the training workflow separate from the personal time entries above.
