@@ -21,3 +21,11 @@ Hóa đơn INV8 có 480 phút. Đề nghị giảm còn 360 phút do trùng th�
   2. Quản lý có thẩm quyền (khác người gửi, đúng doanh nghiệp và dự án) phê duyệt. Nếu dòng gốc chưa lập hóa đơn, phiếu chuyển ngay sang `applied`.
   3. Nếu dòng gốc đã gắn `invoice_ref = INV8`, phiếu chuyển sang `reconciling` và đẩy yêu cầu phát hành chứng từ bù trừ sang `Invoicing` với `request_id` duy nhất.
   4. Khi nhận xác nhận chứng từ bù trừ từ `Invoicing`, phiếu chuyển sang `applied`. Báo cáo hiển thị tách bạch: **Giờ gốc (`480`)**, **Chênh lệch đã áp dụng (`-120`)**, **Tổng hiệu lực (`360`)**, kèm liên kết tới `INV8` và mã chứng từ bù trừ.
+
+## Đối chiếu phương án điều chỉnh với T005 (Chốt T011)
+
+- **Ngày đối chiếu:** 27/12/2026 | **Người thực hiện:** TV3 (Phan Trần Vi Vi)
+- **Kết quả đối chiếu với quyết định chung (T005):**
+  1. **Thẩm quyền duyệt điều chỉnh:** Khớp với ma trận luồng T005 — chỉ quản lý trực tiếp hoặc người có quyền duyệt dự án (khác người tạo phiếu) mới được phê duyệt `tsh_corrections`. Hệ thống chặn tự duyệt (`403`) và chặn duyệt trên phiên bản cũ (`409`).
+  2. **Nguyên tắc không sửa bản ghi gốc:** Khớp quy định bất biến của T005 — dòng giờ đã `approved`/`locked` trên `tsh_submission_lines` giữ nguyên số phút gốc; chênh lệch lưu riêng tại `tsh_corrections.delta_minutes` và tăng `version` sau khi duyệt.
+  3. **Xử lý sau khi đã xuất hóa đơn (`INV8`):** Khi dòng giờ đã gắn `invoice_ref`, trạng thái chuyển sang `reconciling` để chờ chứng từ bù trừ từ `Invoicing` thay vì tự ý mở khóa kỳ hoặc trừ trực tiếp vào hóa đơn đã phát hành.
