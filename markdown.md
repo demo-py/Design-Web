@@ -10,6 +10,14 @@ T001–T025 là mã phân công nội bộ của nhóm. Cột mã yêu cầu đ�
 
 Chi tiết từng mã xem [phân công và bằng chứng tuần 1](docs/timesheets/tuan-1.md). Tiến độ tính theo đầu việc đã có sản phẩm bàn giao. Mỗi việc được tính 100% khi báo cáo tuần 1 ghi nhận có sản phẩm, 0% khi còn chờ rà soát hoặc xác nhận. Mức 0% ở đây không có nghĩa chưa làm gì.
 
+### Kế hoạch hỗ trợ hoàn thành tuần 1
+
+Giữ TV4 phụ trách AI-01 và TV5 phụ trách AI-02. TV1 điều phối T005 và G0/G1, TV2 hỗ trợ TV4 về dữ liệu AI-01, TV3 hỗ trợ TV5 về dữ liệu AI-02. Xem [kế hoạch theo từng mã và sản phẩm cần nộp](docs/timesheets/ke-hoach-ho-tro-tuan-1.md).
+
+Mục tiêu của cả nhóm là 25/25. Bảng bên dưới ghi tiến độ đã có bằng chứng. Chỉ nâng tiến độ khi sản phẩm tương ứng được kiểm tra và xác nhận.
+
+### Bảng tiến độ tuần 1
+
 Xem [kết quả rà soát nội bộ mới](docs/timesheets/tv1-review-week1.md) để phân biệt phần kỹ thuật đã kiểm tra và bằng chứng còn thiếu.
 
 | Thành viên | Nhiệm vụ nhóm | Mã yêu cầu đối chiếu | Hạn hoàn thành | Tiến độ | Trạng thái | Bằng chứng / ghi chú |

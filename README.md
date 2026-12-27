@@ -19,7 +19,7 @@ Các luồng trên là phạm vi đặc tả. Xem [đặc tả Timesheets](Modul
 
 ## Trạng thái tuần 1
 
-Theo [báo cáo tuần 1](docs/timesheets/tuan-1.md), 11/25 đầu việc có đủ sản phẩm để bàn giao. Bản thử đã có luồng ghi giờ và kiểm tra quyền duyệt. Các xác nhận liên phân hệ, quyết định G0 và dữ liệu AI có quyền sử dụng tại G1 còn chờ hoàn tất. Xem báo cáo để biết người phụ trách và bằng chứng từng việc.
+Theo [báo cáo thành viên](markdown.md), 16/25 đầu việc đã được ghi nhận hoàn thành ở phạm vi tuần 1. Bản thử đã có luồng ghi giờ và kiểm tra quyền duyệt. Xem [kế hoạch hỗ trợ](docs/timesheets/ke-hoach-ho-tro-tuan-1.md) để biết phần còn thiếu và cách phối hợp.
 
 ## Người dùng và phân quyền
 
@@ -56,7 +56,8 @@ Design-Web/
 ├── docs/
 │   └── timesheets/
 │       ├── tuan-1.md                                                                 # Theo dõi đầu việc và bằng chứng tuần 1
-│       ├── T005-decisions.md                                                         # Hồ sơ lựa chọn nghiệp vụ và xác nhận T005
+  │       ├── ke-hoach-ho-tro-tuan-1.md                                                 # Phân công hỗ trợ và điều kiện bàn giao
+  │       ├── T005-decisions.md                                                         # Hồ sơ lựa chọn nghiệp vụ và xác nhận T005
 │       ├── t007-technical-review.md                                                 # Xác nhận kỹ thuật nội bộ T007
 │       └── tv1-review-week1.md                                                       # Kết quả rà soát nội bộ tuần 1
 ├── Modules/
