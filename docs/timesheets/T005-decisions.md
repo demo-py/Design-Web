@@ -1,6 +1,6 @@
 # T005 · Hồ sơ chốt nghiệp vụ Timesheets
 
-**Trạng thái** dự thảo để TV1 chủ trì xác nhận. Chưa có biên bản họp hoặc chữ ký của chủ nghiệp vụ. T005 còn mở.
+**Trạng thái** người dùng đã đồng ý 8 phương án đề xuất ngày 27/12/2026 trong cuộc trao đổi với Codex. T005 còn mở cho các xác nhận nghiệp vụ và tích hợp được liệt kê bên dưới.
 
 ## Căn cứ
 
@@ -13,6 +13,21 @@
 ## 1. Các quyết định cần chốt tại G0
 
 Các mã dưới đây lấy từ [đặc tả của thầy](../../Modules/Timesheets/REQUIREMENTS.md). T005 là mã công việc của nhóm. Các lựa chọn cụ thể là đề xuất triển khai, cần người có thẩm quyền xác nhận trước khi áp dụng nghiệp vụ thật.
+
+### Ghi nhận lựa chọn của người dùng
+
+Ngày 27/12/2026, người dùng trả lời “Tui đồng ý” với cả 8 phương án đã trình bày. Đây là xác nhận lựa chọn thiết kế của nhóm trong cuộc trao đổi với Codex. Các xác nhận nguồn và tích hợp vẫn theo mục 4.
+
+| Mục | Mã yêu cầu | Phương án đã đồng ý |
+| --- | --- | --- |
+| 1 | TSH-RQ-CORE-01 | Chỉ ghi giờ cho việc được phân công, đúng doanh nghiệp và còn quyền. |
+| 2 | TSH-RQ-CORE-01 / TSH-RQ-CORE-03 | Kỳ thứ Hai đến Chủ nhật theo múi giờ doanh nghiệp, tối đa 12 giờ/ngày. Ca qua đêm tính vào ngày bắt đầu. |
+| 3 | TSH-RQ-CORE-02 | Chặn giờ trùng, cho phép giờ liền kề. Timer làm tròn lên bội 15 phút, mỗi người chỉ chạy một timer. |
+| 4 | TSH-RQ-CORE-03 | Duyệt một cấp theo dự án. Quản lý không tự duyệt. Trả lại phải ghi lý do. |
+| 5 | TSH-RQ-CORE-04 | Giờ đã duyệt hoặc xuất hóa đơn chỉ điều chỉnh bằng phiếu, giữ bản gốc. |
+| 6 | TSH-RQ-CORE-05 | Chỉ bàn giao giờ tính phí đã duyệt. Gửi lặp không tính hai lần. Thiếu phản hồi thì chờ đối soát. |
+| 7 | TSH-AI-01-RQ-04 / TSH-AI-01-RQ-08 | AI-01 gợi ý tối đa 3 công việc còn quyền, có nguồn. Người dùng tự nhập hoặc xác nhận thời lượng. |
+| 8 | TSH-AI-02-RQ-04 / TSH-AI-02-RQ-08 | AI-02 sinh mô tả có nguồn, chặn thông tin mật và cần người có quyền duyệt trước khi gửi khách. |
 
 | Mã | Lựa chọn đề xuất và căn cứ | Người chuẩn bị | Cần xác nhận |
 | --- | --- | --- | --- |
@@ -64,7 +79,7 @@ Ngưỡng và phương pháp đánh giá chi tiết theo [đề cương](../../M
 
 ## 4. Biên bản xác nhận
 
-TV1 điều phối cuộc họp với TV2–TV5 và người có thẩm quyền của các nguồn. Ghi quyết định thực tế vào bảng dưới, đính kèm bằng chứng và cập nhật tài liệu liên quan. Thời hạn đề xuất cho các mục G0 là trước khi huấn luyện và trước khi triển khai chính sách thật.
+TV1 điều phối việc xác nhận với TV2–TV5 và người có thẩm quyền của các nguồn. Bảng dưới theo dõi xác nhận nghiệp vụ và tích hợp còn cần bổ sung sau lựa chọn thiết kế ở mục 1. Ghi người duyệt, ngày và bằng chứng khi có. Các mục G0 cần được chốt trước khi huấn luyện và triển khai chính sách thật.
 
 | Quyết định | Kết luận thực tế | Người duyệt | Ngày | Bằng chứng |
 | --- | --- | --- | --- | --- |
