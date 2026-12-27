@@ -123,3 +123,7 @@ docker build -t timesheets-tv3-dbtest:local -f Modules/Timesheets/Tests/docker/D
 ```
 
 Script tạo container MySQL và PostgreSQL trên mạng riêng, chạy kiểm thử rồi dọn container và mạng do script tạo. Kết quả xác minh truy vấn và các ca thử cục bộ. Chưa kiểm tra API Invoicing thật, chứng từ bù hoặc tải đồng thời.
+
+### Rà soát trước khi tích hợp
+
+Ba lượt chạy liên tiếp đạt trên cùng bản mã. Mỗi lượt gồm kiểm tra cú pháp PHP, 51/51 kiểm tra Timesheets, 19/19 kiểm tra phân quyền và 11/11 kiểm tra TV3 trên SQLite. Bộ TV3 đạt thêm 11/11 trên MySQL 8.4.13 và 11/11 trên PostgreSQL 16.16 trong mỗi lượt. Kết quả không xác nhận tích hợp Invoicing thật.
