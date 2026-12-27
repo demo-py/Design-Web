@@ -6,6 +6,8 @@ Cập nhật 27/12/2026 theo thông tin nhóm. T025 đã được người dùng
 
 Người dùng đã đồng ý T011 và sửa mục 2 để thời lượng hiệu lực sau điều chỉnh phải lớn hơn 0. Xem [quy tắc điều chỉnh](../../Modules/Timesheets/docs/corrections.md) và [bảng tiến độ](../../markdown.md) để theo dõi mốc mới.
 
+T015 hoàn thành phần báo cáo tuần 1 theo việc người dùng đồng ý 6 quy tắc. Xem [báo cáo mẫu](../../Modules/Timesheets/docs/report-sample.md).
+
 ## Tiến độ G0–G1 trên feat/timesheets-week1
 
 **11/25 đầu việc có đủ sản phẩm để bàn giao (44%).** Mỗi mã tính một lần, không cộng điểm cho phần làm dở. T001 đã qua kiểm thử Docker trên hai hệ quản trị, nâng tiến độ từ 10/25 lên 11/25. T010 được tính khi bộ mẫu và hướng dẫn đã có trên nhánh dùng chung, chưa có biên bản TV1 chạy lại. T009 xét thiết kế lưu và ràng buộc, chưa xét màn hình timer. Cả 14 mã T002–T015 đã có phần kỹ thuật hoặc thiết kế. Năm mã trong đó còn chờ người liên quan xác nhận.

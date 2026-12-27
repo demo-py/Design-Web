@@ -18,7 +18,7 @@ Xem [kết quả rà soát kỹ thuật AI-02 của TV5](tv3-ai02-cross-review.m
 
 `Tests/BillingAndCorrectionTest.php` kiểm tra dịch vụ và HTTP trên cơ sở dữ liệu cách ly. Chạy từ ERP.Core bằng `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php`. Lệnh `Tests/docker/test-tv3.ps1` chạy lại trên MySQL 8.4 và PostgreSQL 16 với tham số `-Framework` trỏ tới ERP.Core thử nghiệm. Không gọi hệ thống Invoicing thật.
 
-Lượt kiểm tra bản làm việc đạt 51/51 trên SQLite, MySQL và PostgreSQL. Kiểm tra HTTP Invoicing dùng phản hồi giả lập. Người dùng đã đồng ý 8 quy tắc T011 và sửa mục 2 theo [quy trình](corrections.md).
+Lượt kiểm tra bản làm việc đạt 51/51 trên SQLite, MySQL và PostgreSQL. Kiểm tra HTTP Invoicing dùng phản hồi giả lập. Người dùng đã đồng ý 8 quy tắc T011 và sửa mục 2 theo [quy trình](corrections.md). Sáu quy tắc T015 được người dùng đồng ý, xem [báo cáo mẫu](report-sample.md).
 
 ## API nội bộ
 
@@ -36,6 +36,6 @@ Các POST dùng phiên đăng nhập và CSRF của Laravel. Tạo đợt và ch
 
 ## Việc cần xác nhận
 
-- TV1 rà soát các lựa chọn nghiệp vụ và bằng chứng. TV5 rà soát quyền xuất và nội dung mô tả gửi khách.
+- Người dùng đã đồng ý 6 quy tắc T015. API hiện chỉ trả số liệu. Luồng xuất mô tả khách hàng cần dùng bản đã duyệt và kiểm tra quyền khi được tích hợp.
 - Người dùng báo chủ Invoicing đã xác nhận hợp đồng. Cần lưu biên bản nếu có. Tích hợp API thật và chứng từ bù vẫn chờ endpoint, thông tin xác thực và hợp đồng phía Invoicing.
 - Các kiểm thử hợp đồng đạt chưa thay thế nghiệm thu tích hợp thực tế. TV3 cập nhật liên kết bằng chứng khi có xác nhận.

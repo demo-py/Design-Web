@@ -28,3 +28,14 @@ API trả phút gốc `original_minutes`, chênh lệch đã áp dụng `applied
 | Sau xác nhận chứng từ bù (kịch bản dự kiến) | 480 | -120 | 0 | 360 |
 
 Luồng nhận chứng từ bù thật chưa được triển khai.
+
+## Quy tắc T015 đã được người dùng đồng ý
+
+Ghi nhận 27/12/2026 theo cuộc trao đổi nhóm.
+
+1. Chỉ tổng hợp giờ đã duyệt hoặc khóa. Giờ nháp và trả lại không được tính.
+2. Tách giờ nội bộ và giờ tính phí.
+3. Hiển thị riêng giờ đã chuyển Invoicing, giờ đang giữ chỗ và giờ còn có thể bàn giao.
+4. Tách phút gốc, chênh lệch đã áp dụng, chênh lệch đang chờ và phút hiệu lực.
+5. Chỉ người có quyền đúng doanh nghiệp và dự án được xem báo cáo.
+6. Mô tả gửi khách phải có nguồn, được duyệt và được phép xuất. Không dùng ghi chú nội bộ thay thế. API tổng hợp hiện chỉ trả số liệu.

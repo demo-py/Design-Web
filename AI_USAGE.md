@@ -53,3 +53,7 @@ AI hỗ trợ thêm điểm gửi Invoicing có kiểm tra quyền, thử lỗi 
 ## TSH · T011 rà soát nghiệp vụ
 
 AI hỗ trợ ghi nhận người dùng đồng ý 8 quy tắc và sửa mục 2. Dịch vụ chặn thời lượng sau điều chỉnh bằng 0 hoặc âm khi gửi và duyệt. Báo cáo tách phút gốc, chênh lệch đã áp dụng, chờ và hiệu lực. Docker đạt 51/51 trên SQLite, MySQL và PostgreSQL.
+
+## TSH · T015 xác nhận báo cáo
+
+AI hỗ trợ đối chiếu API và báo cáo mẫu, ghi nhận người dùng đồng ý 6 quy tắc và cập nhật tiến độ tuần 1. API tổng hợp chỉ trả số liệu theo quyền.
