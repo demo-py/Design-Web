@@ -1,5 +1,7 @@
 # T001 · Kiểm thử Docker ngày 23/12/2026
 
+Phần log và các số liệu T001 bên dưới lưu kết quả lịch sử ngày 23/12, khi module có 7 migration và 10 bảng. Hiện module có 11 migration và 11 bảng. Xem mục rà soát cuối file cho kết quả hiện tại.
+
 **Đạt trên MySQL 8.4.13 và PostgreSQL 16.16.** Chạy từ nhánh `feat/timesheets-week1` của nhóm, dùng mã nền `5f35237` và bộ kiểm thử T001 trong cùng bản cập nhật với báo cáo này. Không dùng dữ liệu huấn luyện, không gắn thư mục cơ sở dữ liệu của người dùng vào container.
 
 | Hệ quản trị | verify.php | approval-access.php | Migration và rollback | Đăng nhập HTTP và ghi giờ |
@@ -127,3 +129,9 @@ Script tạo container MySQL và PostgreSQL trên mạng riêng, chạy kiểm t
 ### Rà soát trước khi tích hợp
 
 Ba lượt chạy liên tiếp đạt trên cùng bản mã. Mỗi lượt gồm kiểm tra cú pháp PHP, 51/51 kiểm tra Timesheets, 19/19 kiểm tra phân quyền và 11/11 kiểm tra TV3 trên SQLite. Bộ TV3 đạt thêm 11/11 trên MySQL 8.4.13 và 11/11 trên PostgreSQL 16.16 trong mỗi lượt. Kết quả không xác nhận tích hợp Invoicing thật.
+
+### Rà soát bản mã 9880a3a
+
+Ba lượt Docker SQLite đều đạt 51/51 Timesheets, 19/19 phân quyền, 24/24 cầu nối T007, 26/26 mô phỏng nguồn và 58/58 điều chỉnh, hóa đơn. Python đạt 29/29 mỗi lượt. Kiểm tra bổ sung TV3 đạt 58/58 trên MySQL 8.4.13 và PostgreSQL 16.16. Các bộ thử dùng dữ liệu cách ly, chưa xác minh kết nối với các phân hệ thật.
+
+Script smoke hiện dùng `migrate:rollback --path=Modules/Timesheets/Database/Migrations --force` trong cơ sở dữ liệu thử. Trước và sau khi hoàn tác, [bộ kiểm tra](../Tests/docker/assert-rollback.php) đối chiếu bảng và bản ghi migration lõi, đồng thời xác nhận không còn bảng `tsh_` hoặc migration Timesheets. Lần chạy Docker Compose trên MySQL 8.4.13 và PostgreSQL 16.16 đều hoàn tác 11 migration và giữ nguyên bảng, migration lõi. Artisan có thể báo `Migration not found` cho migration lõi vì đường dẫn rollback chỉ chứa Timesheets. Bộ kiểm tra xác minh các bản ghi lõi vẫn còn.

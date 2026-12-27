@@ -1,5 +1,7 @@
 # Rà soát tuần 1 của TV1
 
+Số liệu 11/11 TV3 trong báo cáo này thuộc mốc rà soát trước. Bản `9880a3a` đạt 58/58 trên SQLite, MySQL và PostgreSQL. Xem [kết quả kiểm thử mới](../../Modules/Timesheets/docs/docker-smoke.md). Phạm vi xác nhận nguồn và G0/G1 giữ nguyên trạng thái chờ.
+
 Đối chiếu bản main fb2a7e3 và hồ sơ T005/T007 ở nhánh feat/timesheets-t005-t007-verification ngày 27/12/2026. Đây là rà soát nội bộ trên mã và dữ liệu thử.
 
 T001–T025 là mã phân công của nhóm. Mã yêu cầu chính thức tương ứng được liệt kê trong [báo cáo thành viên](../../markdown.md). Một đầu việc có thể đối chiếu nhiều mã của thầy.

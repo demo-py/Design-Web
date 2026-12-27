@@ -14,7 +14,7 @@ Theo [báo cáo phân công](../../markdown.md), tuần 1 tập trung bàn giao,
 | TV4 · Nguyễn Tường Văn | T009, T010, T023 | Bàn giao chính sách thời gian, ma trận kiểm thử và hướng dẫn nhãn AI-02. |
 | TV5 · Võ Hoàng Hải Yến | T014, T015, T025 | Bàn giao cấu trúc tính phí, báo cáo và rà soát chéo tài liệu AI-02. |
 
-Các tài liệu chi tiết nằm ở [T006](../../Modules/Timesheets/docs/t006-ui-flow.md), [T007](../../Modules/Timesheets/docs/t007-source-contract.md) và [T010](../../Modules/Timesheets/docs/t010-test-handover.md). T007 có cầu nối Timesheets đạt 22/22 với dữ liệu thử. Kết nối nguồn thật còn chờ. T010 còn kịch bản timer chờ triển khai.
+Các tài liệu chi tiết nằm ở [T006](../../Modules/Timesheets/docs/t006-ui-flow.md), [T007](../../Modules/Timesheets/docs/t007-source-contract.md) và [T010](../../Modules/Timesheets/docs/t010-test-handover.md). T007 có cầu nối Timesheets đạt 24/24 với dữ liệu thử và bộ mô phỏng đạt 26/26. Kết nối nguồn thật còn chờ. T010 còn kịch bản timer chờ triển khai.
 
 ## Tuần 2 · 9 mã chuyển tiếp
 

@@ -58,7 +58,9 @@ for driver in mysql pgsql; do
     echo "=== $driver tsh_smoke_app ==="
     erp php artisan migrate --force
     erp sh Modules/Timesheets/Tests/docker/http.sh
-    erp php artisan migrate:rollback --step=8 --force
+    erp php Modules/Timesheets/Tests/docker/assert-rollback.php before
+    erp php artisan migrate:rollback --path=Modules/Timesheets/Database/Migrations --force
+    erp php Modules/Timesheets/Tests/docker/assert-rollback.php after
 done
 date -u
 echo "T001 smoke passed"

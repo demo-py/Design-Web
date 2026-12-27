@@ -65,3 +65,9 @@ AI hỗ trợ đối chiếu đặc tả Employees, Project, Planning và kiểm
 ## TSH · Kế hoạch hỗ trợ tuần 1
 
 AI hỗ trợ tổng hợp tiến độ và đề xuất phân công hỗ trợ T005, T016–T025. Kế hoạch giữ nguyên người phụ trách chính và ghi điều kiện bàn giao. Chưa có xác nhận hoàn thành mới cho các đầu việc còn mở.
+
+## TSH · Đồng bộ tài liệu kiểm thử
+
+AI hỗ trợ cập nhật số liệu theo kết quả rà soát bản `9880a3a`, phân biệt log lịch sử với kết quả hiện tại và ghi rõ giới hạn của script rollback. Thay đổi chỉ thuộc tài liệu, không thay đổi nghiệp vụ hoặc trạng thái G0/G1.
+
+AI hỗ trợ sửa script Docker để hoàn tác theo đường dẫn Timesheets và kiểm tra bảng, migration lõi trước và sau. Docker Compose smoke đạt trên MySQL 8.4.13 và PostgreSQL 16.16, dùng cơ sở dữ liệu thử cách ly.

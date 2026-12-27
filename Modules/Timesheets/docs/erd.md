@@ -1,6 +1,6 @@
 # Timesheets · Sơ đồ dữ liệu T003
 
-Bốn bảng nền và sáu bảng nghiệp vụ dùng khóa chính id tự tăng. Bảng trạng thái nguồn dùng company_ref làm khóa chính. users thuộc lõi. Các mã bên ngoài là tham chiếu nghiệp vụ, không tạo khóa ngoại chéo cơ sở dữ liệu. Mũi quan hệ thể hiện khóa ngoại thực ở từng bảng. ID người duyệt cho phép trống đến lúc ra quyết định.
+Bốn bảng nền và sáu bảng nghiệp vụ dùng khóa chính id tự tăng. Bảng trạng thái nguồn dùng company_ref làm khóa chính, nâng tổng số bảng Timesheets lên 11. users thuộc lõi và không tính vào 11 bảng. Các mã bên ngoài là tham chiếu nghiệp vụ, không tạo khóa ngoại chéo cơ sở dữ liệu. Mũi quan hệ thể hiện khóa ngoại thực ở từng bảng. ID người duyệt cho phép trống đến lúc ra quyết định.
 
 ```mermaid
 erDiagram

@@ -1,5 +1,7 @@
 # Timesheets – Đối chiếu yêu cầu tuần 1
 
+Các số liệu migration, bảng và kiểm thử trong mốc 23/12 bên dưới là lịch sử. Bản hiện tại có 11 migration và 11 bảng Timesheets. Xem [kết quả rà soát mới](../../Modules/Timesheets/docs/docker-smoke.md) và [bảng bàn giao](../../markdown.md).
+
 Phần bên dưới lưu mốc tiến độ ban đầu. Xem [báo cáo rà soát mới](tv1-review-week1.md) và [bảng thành viên](../../markdown.md) để đối chiếu mã chính thức của thầy, kết quả TV3 và các xác nhận còn thiếu.
 
 Nhóm đã chốt T007 hoàn thành phạm vi rà soát kỹ thuật tuần 1 theo xác nhận của TV2. Việc xác nhận với Employees, Project, Planning và tích hợp thật được theo dõi riêng trong [hồ sơ T007](t007-technical-review.md).
@@ -28,7 +30,7 @@ T015 hoàn thành phần báo cáo tuần 1 theo việc người dùng đồng �
 | Thành viên | Mã | Tệp và kết quả |
 |---|---|---|
 | TV1 | T001 | [Log Docker và kết quả](../../Modules/Timesheets/docs/docker-smoke.md) gồm đăng nhập, ghi giờ mẫu, 62/62 kiểm tra trên mỗi hệ MySQL và PostgreSQL. |
-| TV1 | T002, T003 | [12 quy tắc và cấu hình tuần](../../Modules/Timesheets/CUSTOMIZATION.md), [ERD 10 bảng, khóa và vòng đời](../../Modules/Timesheets/docs/erd.md) |
+| TV1 | T002, T003 | [12 quy tắc và cấu hình tuần](../../Modules/Timesheets/CUSTOMIZATION.md), [ERD, khóa và vòng đời](../../Modules/Timesheets/docs/erd.md) |
 | TV1 | T004 | [Migration](../../Modules/Timesheets/Database/Migrations), [kiểm tra trực tiếp quyền duyệt](../../Modules/Timesheets/Tests/approval-access.php) gồm tự duyệt, sai công ty, sai dự án, kỳ khóa và phiên bản cũ |
 | TV2 | T006, T008 | [Bảng giờ theo ngày](../../Modules/Timesheets/Resources/views/day.blade.php), [lưu nháp](../../Modules/Timesheets/Services/DraftEntries.php), ca đêm và tổng ngày |
 | TV2 | T009, T010 | [Chính sách thời gian](../../Modules/Timesheets/Services/TimePolicy.php), migration timer_runs, [fixture dùng chung](../../Modules/Timesheets/Tests/fixtures/week.php), [ma trận bàn giao](../../Modules/Timesheets/Tests/test-matrix.md) |

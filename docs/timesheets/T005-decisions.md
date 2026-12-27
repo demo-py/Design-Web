@@ -70,6 +70,8 @@ TV4 và TV5 đối chiếu [đề cương](../../Modules/Timesheets/experiment_p
 
 Chạy lại Docker SQLite đạt 51/51 kiểm tra Timesheets, 19/19 kiểm tra quyền và 11/11 kiểm tra TV3. Nhánh hồ sơ có 29/29 kiểm thử Python đạt. TV1 có thể ghi nhận 8 lựa chọn nội bộ đã đồng ý; cần TV2 theo dõi T007, TV3 theo dõi Invoicing và TV4–TV5 bổ sung hồ sơ G0/G1. Chưa đánh dấu G0/G1 hoặc T005 đạt toàn bộ khi các xác nhận ở mục 4 còn thiếu.
 
+Số 11/11 ở trên thuộc mốc rà soát trước. Bản `9880a3a` đạt 58/58 kiểm tra TV3 trên SQLite, MySQL và PostgreSQL. Lệnh yêu cầu phê duyệt T005 vẫn trả mã 2 do còn các mục chờ xác nhận.
+
 ## 2. Ma trận nghiệm thu để TV1 điều phối
 
 | Luồng | Phụ trách | Ca kiểm tra và kết quả mong đợi | Bằng chứng hiện có |
