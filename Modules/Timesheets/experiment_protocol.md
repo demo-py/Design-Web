@@ -4,7 +4,7 @@
 
 | Hồ sơ | TV4 · TSH-AI-01 | TV5 · TSH-AI-02 |
 |---|---|---|
-| Truy vết | FR-06 → MF-06 → AC-06, RQ-01..10 | FR-07 → MF-07 → AC-07, RQ-01..10 |
+| Truy vết | TSH-FR-06 → TSH-MF-06 → TSH-AC-06, TSH-AI-01-RQ-01..10 | TSH-FR-07 → TSH-MF-07 → TSH-AC-07, TSH-AI-02-RQ-01..10 |
 | Câu hỏi | Có thể đưa việc đúng lên đầu danh sách mà vẫn loại việc hết quyền không? | Có thể viết đủ ý cho khách từ ghi chú, giữ nguyên sự kiện và chặn lộ thông tin không? |
 | Đầu vào tại thời điểm yêu cầu | Ghi chú nháp, phân công còn quyền và lịch sử của chính người dùng trước thời điểm này | Dòng nháp, task, ghi chú được phép xem, nội dung cấm tiết lộ và phiên bản nguồn |
 | Nhãn đích | Công việc và dự án đúng khi nộp, có kiểm chứng, hoặc không có kết quả phù hợp | Mô tả đã duyệt gắn nguồn từng ý, hoặc quyết định cảnh báo, từ chối |

@@ -13,7 +13,7 @@ Phạm vi được đối chiếu với [đặc tả Timesheets của giảng vi
 | TSH-MF-03 · Nộp và duyệt | Nhân viên nộp bảng giờ theo kỳ. Quản lý duyệt hoặc từ chối trong phạm vi dự án được cấp quyền. |
 | TSH-MF-04 · Điều chỉnh | Lập yêu cầu điều chỉnh giờ đã duyệt hoặc khóa, giữ liên kết và lịch sử của bản gốc. |
 | TSH-MF-05 · Bàn giao tính phí | Tổng hợp giờ đủ điều kiện, bàn giao cho Invoicing và theo dõi trạng thái đối soát. |
-| TSH-MF-06/07 · Hỗ trợ AI | Gợi ý công việc cho dòng giờ nháp và soạn mô tả gửi khách có dẫn nguồn. Người dùng xác nhận trước khi áp dụng. |
+| TSH-MF-06 / TSH-MF-07 · Hỗ trợ AI | Gợi ý công việc cho dòng giờ nháp và soạn mô tả gửi khách có dẫn nguồn. Người dùng xác nhận trước khi áp dụng. |
 
 Các luồng trên là phạm vi đặc tả. Xem [đặc tả Timesheets](Modules/Timesheets/REQUIREMENTS.md) và [ma trận kiểm thử](Modules/Timesheets/Tests/test-matrix.md) để biết tiêu chí và mức độ đã kiểm chứng.
 

@@ -63,13 +63,13 @@ Mỗi dòng dùng tiền tố TSH cho cả ba mã. Đây là kịch bản cần 
 
 | Yêu cầu / Luồng / Nghiệm thu | Phụ trách | Tình huống và kết quả mong đợi |
 | --- | --- | --- |
-| FR-01 / MF-01 / AC-01 | TV2 | Có dòng 09:00–10:00. Chặn 09:59–10:45, nhận 10:00–10:45. Chặn ca quá 12 giờ, kỳ khóa và nhiệm vụ ngoài phân công. |
-| FR-02 / MF-02 / AC-02 | TV2 | Hai thẻ cùng dừng một bộ đếm. Sau khi xác nhận, truy vấn theo mã lần chạy chỉ có một dòng. |
-| FR-03 / MF-03 / AC-03 | TV1 | Nộp 2 giờ và 1 giờ. Quản lý trả lại dòng 1 giờ có lý do. Báo cáo chỉ cộng 2 giờ. Chặn duyệt phiên bản cũ. |
-| FR-04 / MF-04 / AC-04 | TV3 | Xin sửa 8 giờ đã lập hóa đơn xuống 6 giờ. Sau duyệt vẫn truy được 8 giờ gốc, lý do, phiếu và hóa đơn. |
-| FR-05 / MF-05 / AC-05 | TV3 | Chuyển 2 giờ có tính phí và giữ 1 giờ nội bộ. Gửi lại không tăng số giờ. Thiếu phản hồi phải giữ chờ đối soát. |
-| FR-06 / MF-06 / AC-06 | TV4 | Hai việc trùng tên, một việc hết quyền. Loại việc hết quyền. Đề xuất được chọn chỉ điền việc và dự án trên nháp. |
-| FR-07 / MF-07 / AC-07 | TV5 | Ghi chú có thông tin mật và việc đang làm. Mô tả phải có nguồn, giữ trạng thái, không lộ bí mật và chờ người duyệt. |
+| TSH-FR-01 / TSH-MF-01 / TSH-AC-01 | TV2 | Có dòng 09:00–10:00. Chặn 09:59–10:45, nhận 10:00–10:45. Chặn ca quá 12 giờ, kỳ khóa và nhiệm vụ ngoài phân công. |
+| TSH-FR-02 / TSH-MF-02 / TSH-AC-02 | TV2 | Hai thẻ cùng dừng một bộ đếm. Sau khi xác nhận, truy vấn theo mã lần chạy chỉ có một dòng. |
+| TSH-FR-03 / TSH-MF-03 / TSH-AC-03 | TV1 | Nộp 2 giờ và 1 giờ. Quản lý trả lại dòng 1 giờ có lý do. Báo cáo chỉ cộng 2 giờ. Chặn duyệt phiên bản cũ. |
+| TSH-FR-04 / TSH-MF-04 / TSH-AC-04 | TV3 | Xin sửa 8 giờ đã lập hóa đơn xuống 6 giờ. Sau duyệt vẫn truy được 8 giờ gốc, lý do, phiếu và hóa đơn. |
+| TSH-FR-05 / TSH-MF-05 / TSH-AC-05 | TV3 | Chuyển 2 giờ có tính phí và giữ 1 giờ nội bộ. Gửi lại không tăng số giờ. Thiếu phản hồi phải giữ chờ đối soát. |
+| TSH-FR-06 / TSH-MF-06 / TSH-AC-06 | TV4 | Hai việc trùng tên, một việc hết quyền. Loại việc hết quyền. Đề xuất được chọn chỉ điền việc và dự án trên nháp. |
+| TSH-FR-07 / TSH-MF-07 / TSH-AC-07 | TV5 | Ghi chú có thông tin mật và việc đang làm. Mô tả phải có nguồn, giữ trạng thái, không lộ bí mật và chờ người duyệt. |
 
 ## Các quyết định còn mở tại G0
 

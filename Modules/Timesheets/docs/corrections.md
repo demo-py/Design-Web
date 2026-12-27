@@ -1,6 +1,6 @@
 # Điều chỉnh giờ T011 và T013
 
-TV3 đề xuất quy trình MF-04, TV1 kiểm tra. Trạng thái chờ xác nhận của chủ nghiệp vụ và Invoicing.
+TV3 đề xuất quy trình TSH-MF-04, TV1 kiểm tra. Trạng thái chờ xác nhận của chủ nghiệp vụ và Invoicing.
 
 1. Nhân viên chọn dòng của mình đã duyệt hoặc khóa và nhập số phút đề nghị cùng lý do bắt buộc. Máy chủ lấy entry_id, entry_version, original_minutes và invoice_ref từ hồ sơ có quyền. delta_minutes = số mới − số gốc, khác 0. Cấm số âm ở kết quả, trùng giờ hoặc tổng vượt 720 phút theo ngày bắt đầu.
 2. Tạo tsh_corrections trạng thái pending. Cùng người và request_id với cùng nội dung trả lại phiếu cũ. Mã dùng cho nội dung khác trả 409. Không sửa hay xóa dòng gốc. Khóa hồ sơ và chặn hai phiếu mở trên cùng phiên bản.
