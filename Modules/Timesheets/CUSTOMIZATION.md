@@ -1,8 +1,42 @@
-# Timesheets · Khai báo tùy chỉnh Tuần 1
+# Timesheets · Khai báo tùy chỉnh ERP.Core
+
+## Hồ sơ khai báo theo mục 4 của hướng dẫn giảng viên
+
+- **Mã thay đổi / phụ trách** — TSH-FR-01..07, T001–T025 là mã phân công nhóm. TV1 Ngô Kha Tuấn Tú tổng hợp; TV2 Huỳnh Lục Hoài Bảo phụ trách ghi giờ và cầu nối nguồn; TV3 Phan Trần Vi Vi phụ trách điều chỉnh, báo cáo và Invoicing; TV4 Nguyễn Tường Văn phụ trách AI-01; TV5 Võ Hoàng Hải Yến phụ trách AI-02. Xem [bảng bàn giao](../../markdown.md).
+- **Mã liên quan** — TSH-FR-01..07, TSH-MF-01..07, TSH-AC-01..07, TSH-RQ-CORE-01..05 và TSH-AI-01/02-RQ-01..10. Bảng truy vết phía dưới và [đặc tả](REQUIREMENTS.md) phân biệt từng luồng.
+- **Nguồn nghiệp vụ** — [Đặc tả Timesheets](REQUIREMENTS.md) mục 11–13 và [sổ nguồn ERP.Core](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/REFERENCE_SOURCES.md) tại bản `1cc701c`. ERPNext Timesheet, tài liệu trực tuyến đối chiếu 15/12/2026, [ERPNEXT-TIME](https://docs.frappe.io/erpnext/timesheets) hỗ trợ ghi giờ theo task/project và giờ tính phí. [ERPNEXT-AMEND](https://docs.frappe.io/erpnext/edit-submitted-document) hỗ trợ nguyên tắc sửa chứng từ đã nộp có kiểm soát. [D365-TIME](https://learn.microsoft.com/en-us/dynamics365/project-operations/time/copilot-in-time-entry) và [D365-TIME-FAQ](https://learn.microsoft.com/en-us/dynamics365/project-operations/responsible-ai/copilot-in-time-entry-faqs) tham khảo gợi ý nháp và mô tả có người kiểm tra. Các nguồn này không xác nhận thay chính sách nội bộ.
+- **Giữ nguyên / cần xác nhận** — Giữ đặc tả, ví dụ và cơ chế module của ERP.Core. Chính sách một cấp duyệt, 12 giờ/ngày, ca đêm, làm tròn 15 phút và điều chỉnh sau hóa đơn là phương án thiết kế nhóm. Xem [T005](../../docs/timesheets/T005-decisions.md) và [hồ sơ T007](../../docs/timesheets/t007-technical-review.md). Chủ nguồn và G0 còn cần xác nhận.
+- **Phạm vi đợt này** — Đã có ghi giờ thủ công, nộp và duyệt qua API, phiếu điều chỉnh, báo cáo, gửi đợt Invoicing và đầu nhận sự kiện nguồn. Timer hiện có bảng và chính sách thời gian; API start/stop, giao diện timer và nhắc việc chưa hoàn tất. AI mới có đề cương, manifest nháp và công cụ kiểm kê. Chưa có model tự huấn luyện hay nghiệm thu G0–G4.
+- **Route và kiểm soát** — [Routes/web.php](Routes/web.php) đặt tiền tố `/modules/timesheets` và tên `modules.timesheets.`. ERP.Core cung cấp middleware web, CSRF và module.active. Các tuyến yêu cầu đăng nhập và `access Timesheets`.
+
+| Method và đường dẫn sau tiền tố | Tên sau tiền tố | Đầu vào, kết quả và lỗi chính |
+| --- | --- | --- |
+| GET / | index | `day` tùy chọn dạng YYYY-MM-DD, hiển thị giờ của người đăng nhập. Ngày sai 422. |
+| GET /assets/{file} | assets.show | Chỉ nhận timesheets.css hoặc timesheets.js. Tệp khác 404. |
+| POST /entries | entries.store | day, assignment dạng id:version, start/end HH:mm, description, billable, request_id UUID. Lưu nháp rồi chuyển về ngày đã chọn. Kiểm tra quyền, trùng, kỳ và phiên bản. |
+| POST /sources/{source}/{company}/events | sources.events | Sự kiện có schema_version, event_id, company_ref, source_ref, source_version, occurred_at, correlation_id, type, payload. Trả status; sai quyền 403, xung đột 409. |
+| POST /companies/{company}/periods/{period}/submit | submissions.store | request_id và entries gồm id, version, reason tùy chọn. Trả kết quả nộp; chặn dữ liệu hoặc lịch không hợp lệ. |
+| POST /submission-lines/{line}/approve | approve | version. Trả trạng thái và phiên bản; 403 khi sai quyền, 409 khi xung đột. |
+| POST /companies/{company}/entries/{entry}/corrections | corrections.request | entry_version, delta_minutes, reason, request_id. Trả phiếu điều chỉnh. |
+| POST /companies/{company}/corrections/{correction}/approve | corrections.approve | version. Trả phiếu đã xử lý hoặc đang đối soát. |
+| POST /companies/{company}/corrections/{correction}/reject | corrections.reject | version, reason. Trả phiếu từ chối. |
+| GET /companies/{company}/projects/{project}/periods/{period}/report | report | Trả tổng phút trong phạm vi dự án, không trả ghi chú riêng. |
+| POST /companies/{company}/projects/{project}/billing-batches/{batch}/send | billing-batches.send | Chỉ gửi đợt đã lưu. Trả pending_confirmation hoặc confirmed; 503 khi chưa cấu hình, 502 khi phản hồi lỗi. |
+
+- **Vai trò và phạm vi** — Nhân viên chỉ ghi, nộp và đề nghị sửa giờ của mình. Quản lý cần `approve Timesheets {company}/{project}`, khác người gửi và còn quyền nguồn khi đã đồng bộ. Người tổng hợp cần `report Timesheets {company}/{project}`; gửi đợt cần cả `export` và `reconcile` theo cùng phạm vi. Tài khoản đồng bộ cần `sync Timesheets {source} {company}`. Cấp quyền qua quản trị ERP.Core, không tự cấp cho mọi tài khoản.
+- **Dữ liệu và khóa** — [ERD](docs/erd.md) mô tả 11 bảng tsh_ và khóa, chỉ mục, trạng thái. Timesheets sở hữu phân công chiếu, kỳ, dòng giờ, sự kiện, timer, lần nộp, dòng nộp, phiếu điều chỉnh, đợt và dòng tính phí, trạng thái nguồn. Employees, Project, Planning và Invoicing sở hữu dữ liệu nguồn tương ứng. Bảng users thuộc lõi.
+- **Migration và phục hồi** — [Migrations](Database/Migrations) gồm 11 tệp, bổ sung trạng thái nguồn, đối chiếu Planning và phiên bản hóa đơn. Sao lưu và kiểm tra dữ liệu cũ trước nâng cấp. [Docker smoke](docs/docker-smoke.md) thử hoàn tác theo đường dẫn module trên DB cách ly và đối chiếu bảng lõi. Khôi phục dữ liệu thật cần kế hoạch sao lưu được Leader duyệt.
+- **Service, sự kiện và tính lặp** — [DraftEntries](Services/DraftEntries.php), [SubmissionService](Services/SubmissionService.php), [SourceBridge](Services/SourceBridge.php) và [BillingReconciliationService](Services/BillingReconciliationService.php) dùng giao dịch, khóa và phiên bản. Sự kiện nguồn trùng nội dung được bỏ qua. Gửi hóa đơn lại dùng cùng request_id; chỉ xác nhận khi từng dòng và phiên bản khớp. Chưa có job gửi nhắc hoặc hàng đợi AI.
+- **Config và tích hợp** — [Config/invoicing.php](Config/invoicing.php) mặc định tắt kết nối. Chỉ bật sau khi chốt hợp đồng, dùng TIMESHEETS_INVOICING_ENABLED, TIMESHEETS_INVOICING_ENDPOINT (HTTPS) và TIMESHEETS_INVOICING_TOKEN qua môi trường bảo mật. Timeout mặc định 10 giây, không theo redirect. [Hợp đồng nguồn và hóa đơn](docs/integrations.md) ghi phạm vi đề xuất. Chưa kiểm thử API thật hoặc chứng từ bù.
+- **Kiểm thử và vận hành** — [Ma trận](Tests/test-matrix.md) ánh xạ AC và ca thử. [Kết quả Docker](docs/docker-smoke.md) ghi phạm vi kiểm tra, 11 migration và rollback MySQL/PostgreSQL. Bản `9880a3a` đạt SQLite 51/51, quyền 19/19, T007 24/24, mô phỏng 26/26 và TV3 58/58; TV3 đạt 58/58 trên MySQL và PostgreSQL. Chưa nghiệm thu xuyên phân hệ hoặc tải đồng thời.
+- **AI** — [Đề cương](experiment_protocol.md) nêu nhãn, baseline, ablation, metric, môi trường nội bộ và kiểm tra rò rỉ riêng cho hai tác vụ. [AI-01](AI/AI-01/dataset_manifest.json) và [AI-02](AI/AI-02/dataset_manifest.json) còn draft, G0/G1 pending. Chưa có quyền huấn luyện, checkpoint hay kết quả G2–G4. Không dùng API mô hình bên thứ ba để thay huấn luyện.
+- **Review / Leader / PR** — TV1 Ngô Kha Tuấn Tú tổng hợp. TV2 đã rà soát kỹ thuật T007 theo thông tin nhóm. Người review và Leader tích hợp vào repo gốc, số PR và ngày phê duyệt còn chờ xác nhận. Git nhóm là nơi bàn giao, chưa có bằng chứng PR vào repo thầy. Cần Leader kiểm tra quyền hosting và kết quả tích hợp trước khi chốt.
+
+Hồ sơ này mô tả hiện trạng sau triển khai. Chưa có bằng chứng thời điểm khai báo trước khi viết code cho mọi thay đổi. Khi làm tiếp, bổ sung khai báo và review trước khi sửa.
 
 **TSH-FR-01..07 · T002–T015.** Nhóm lấy cấu hình Odoo của trường do người phụ trách cung cấp làm căn cứ thiết kế. Các giá trị này áp dụng cho bài làm của nhóm. Chưa có biên bản phê duyệt G0, hợp đồng xác nhận từ các phân hệ hoặc dữ liệu nghiệm thu G1.
 
-## Thông số tham chiếu đã chốt cho thiết kế
+## Thông số tham chiếu cho thiết kế nội bộ
 
 | Phạm vi | Quy tắc | Ví dụ và ranh giới |
 |---|---|---|
@@ -69,6 +103,6 @@ Ghi nháp, tra cứu và cộng giờ theo ngày bắt đầu của người đ�
 
 ## Triển khai và kiểm tra
 
-[verify.php](Tests/verify.php) đạt **51/51** sau khi tách tài nguyên giao diện, [approval-access.php](Tests/approval-access.php) đạt **19/19** trên SQLite trong bộ nhớ. Bản tuần 1 có 43 kiểm tra. Laravel nhận 3 route nghiệp vụ, 8 route thực hành và 1 route tài nguyên. [Ma trận kiểm thử](Tests/test-matrix.md) ghi phạm vi thử. Chưa nghiệm thu xuyên suốt TSH-MF-01 đến TSH-MF-07.
+[verify.php](Tests/verify.php) đạt **51/51** sau khi tách tài nguyên giao diện, [approval-access.php](Tests/approval-access.php) đạt **19/19** trên SQLite trong bộ nhớ. Bản tuần 1 ban đầu có 43 kiểm tra. Danh sách tuyến hiện tại nằm trong bảng khai báo ở đầu file; tuyến thực hành được đăng ký riêng. [Ma trận kiểm thử](Tests/test-matrix.md) ghi phạm vi thử. Chưa nghiệm thu xuyên suốt TSH-MF-01 đến TSH-MF-07.
 
 Đặt phần bổ sung vào cây ERP.Core, giữ thư mục Examples của giảng viên, chạy migration, kiểm tra đăng nhập và ca 09:00–10:00, 09:59–10:45, 10:00–10:45. Thử thêm thời lượng âm, bản cũ, quyền bị thu hồi, kỳ khóa, tải lại và gửi lặp. Chạy lại với hai kết nối đồng thời trên MySQL, PostgreSQL và SQL Server trước khi nghiệm thu. Sao lưu trước khi triển khai. Trên môi trường trống có thể chạy down riêng cho migration mới để gỡ bảng theo thứ tự phụ thuộc. Khi đã có dữ liệu phải sao lưu, kiểm tra phục hồi và phối hợp Leader trước khi gỡ.
