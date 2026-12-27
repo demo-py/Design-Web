@@ -91,6 +91,8 @@ Design-Web/
 │       │   ├── integrations.md                                                       # Hợp đồng tích hợp với phân hệ khác
 │       │   ├── invoicing-contract.md                                                 # Hợp đồng bàn giao đề xuất với Invoicing
 │       │   ├── report-sample.md                                                      # Mẫu báo cáo giờ và tính phí
+│       │   ├── t011-t012-review.md                                                    # Rà soát điều chỉnh và hợp đồng Invoicing
+│       │   ├── tv3-ai02-cross-review.md                                               # Kết quả rà soát chéo AI-02 của TV3
 │       │   └── tv3-week1-handover.md                                                 # Bàn giao T011–T015 của TV3
 │       ├── Examples/
 │       │   ├── ai_contract.json                                                      # Hợp đồng hai chức năng AI
@@ -124,6 +126,7 @@ Design-Web/
 │       │   ├── BillingReconciliationService.php                                      # Xử lý điều chỉnh, bàn giao và tổng hợp giờ
 │       │   ├── DraftEntries.php                                                      # Kiểm tra và lưu dòng giờ nháp
 │       │   ├── InvoicingClient.php                                                  # Gửi đợt tính phí và kiểm tra phản hồi HTTPS
+│       │   ├── InvoicingException.php                                               # Lỗi kết nối Invoicing kèm mã HTTP
 │       │   └── TimePolicy.php                                                        # Quy tắc tính và kiểm tra thời gian
 │       ├── Tests/
 │       │   ├── docker/
