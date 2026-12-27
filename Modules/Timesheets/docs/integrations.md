@@ -6,7 +6,11 @@
 
 Sau khi chạy migration, gửi lần lượt Employees (nhân viên), Project (phân công và quản lý), Planning (lịch công bố). Mỗi sự kiện theo hợp đồng bên dưới và bắt đầu phiên bản 1 cho mỗi khóa nguồn. Gửi lại cùng sự kiện trả `duplicate`; xung đột hoặc thiếu phiên bản cần đối soát. Trạng thái và ánh xạ phân công được lưu trong giao dịch. Khi một doanh nghiệp bắt đầu đồng bộ, việc ghi giờ và duyệt chỉ dùng phân công đã nhập; duyệt còn cần quyền dự án và quản lý còn hiệu lực trong dữ liệu nguồn.
 
-Đây là đầu nhận phía Timesheets. ERP.Core hiện chỉ có tuyến thực hành cho ba nguồn. Cần chủ nguồn xác nhận hợp đồng, cấp quyền và triển khai bên gửi sự kiện thật. Lịch đã được lưu và có hàm đối chiếu, chưa nối vào luồng nộp bảng giờ. Chưa bật hoặc xác minh kết nối liên phân hệ thật. Chạy `php Modules/Timesheets/Tests/SourceBridgeTest.php` trong ERP.Core thử riêng để kiểm tra cầu nối.
+Planning gửi thêm `coverage_from`, `coverage_until` theo ngày địa phương, bao gồm hai đầu. Mỗi sự kiện là toàn bộ lịch đã công bố của nhân viên trong khoảng bao phủ. Dữ liệu mới thay bản lịch trước. Ngoài khoảng bao phủ hoặc sai múi giờ, hệ thống giữ trạng thái chờ.
+
+Nộp giờ qua `POST /modules/timesheets/companies/{company}/periods/{period}/submit` với `request_id` và `entries` gồm `id`, `version`, `reason` tùy trường hợp. Giờ ngoài lịch cần giải trình. Khi duyệt, hệ thống kiểm tra lại quyền quản lý và phiên bản lịch đã đối chiếu. Lịch thay đổi trả 409 để đối soát.
+
+Đây là đầu nhận phía Timesheets. ERP.Core tại commit 1cc701c hiện chỉ có tuyến thực hành cho ba nguồn. Cần chủ nguồn xác nhận hợp đồng, cấp quyền và triển khai bên gửi sự kiện thật. Chưa xác minh kết nối liên phân hệ thực tế. Chạy `php Modules/Timesheets/Tests/SourceBridgeTest.php` trong ERP.Core thử riêng để kiểm tra cầu nối và luồng nộp, duyệt.
 
 Trạng thái đề xuất v1. TV2 đối chiếu ba nguồn nhân sự và công việc. TV3 đối chiếu hóa đơn. Chưa có xác nhận của các chủ phân hệ. Các tên sự kiện dưới đây là đề xuất nội bộ. Không suy ra có API bên ngoài đang hoạt động.
 

@@ -41,6 +41,46 @@ final class SourceProjection
             $this->assignments, fn ($item) => $item['company'] === $company
         )));
     }
+
+    public function timezoneForAssignment(string $company, int $assignmentId): ?string
+    {
+        foreach ($this->assignments as $item) {
+            if ($item['company'] === $company && (int) $item['id'] === $assignmentId) {
+                return $this->employees[$company.'/'.$item['payload']['employee_ref']]['timezone'] ?? null;
+            }
+        }
+        return null;
+    }
+
+    public function assessEntry(string $company, int $assignmentId, string $day, int $start, int $end, string $timezone): array
+    {
+        foreach ($this->assignments as $item) {
+            if ($item['company'] !== $company || (int) $item['id'] !== $assignmentId) {
+                continue;
+            }
+            $ref = $item['payload']['employee_ref'];
+            $employee = $this->employees[$company.'/'.$ref] ?? null;
+            $schedule = $this->schedules[$company.'/'.$ref] ?? null;
+            if (!$employee || !$employee['active'] || !$schedule || $employee['timezone'] !== $timezone
+                || $schedule['timezone'] !== $timezone) {
+                return ['status' => 'pending'];
+            }
+            $this->day($day);
+            $this->require($start >= 0 && $end > $start && $end <= 2880, 'invalid work interval');
+            $midnight = new DateTimeImmutable($day.' 00:00:00', new DateTimeZone($timezone));
+            $lastDay = $midnight->modify('+'.($end - 1).' minutes')->format('Y-m-d');
+            if (!isset($schedule['coverage_from'], $schedule['coverage_until'])
+                || $day < $schedule['coverage_from'] || $lastDay > $schedule['coverage_until']) {
+                return ['status' => 'pending'];
+            }
+            $a = $midnight->modify("+$start minutes")->format('Y-m-d\TH:i:sP');
+            $b = $midnight->modify("+$end minutes")->format('Y-m-d\TH:i:sP');
+            return ['status' => $this->assessSchedule($company, $ref, $a, $b),
+                'employee_ref' => $ref, 'schedule_version' => $this->versions[$company.'/schedule.published/'.$ref] ?? null,
+                'timezone' => $timezone];
+        }
+        return ['status' => 'pending'];
+    }
     private function require(bool $condition, string $message): void
     {
         if (!$condition) {
@@ -171,6 +211,9 @@ final class SourceProjection
             $this->require($this->ref($p['employee_ref'] ?? null) === $ref
                 && isset($this->employees[$company.'/'.$ref]), 'schedule employee missing');
             $this->zone($p['timezone'] ?? null);
+            if (isset($p['coverage_from']) || isset($p['coverage_until'])) {
+                $this->range($p, 'coverage_from', 'coverage_until');
+            }
             $this->require(is_bool($p['absence'] ?? null) && is_array($p['intervals'] ?? null), 'invalid schedule');
             $previous = null;
             foreach ($p['intervals'] as $interval) {

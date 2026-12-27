@@ -29,4 +29,6 @@ Các quyết định nghiệp vụ còn mở được theo dõi tại [T005](../
 
 [SourceBridge](../Services/SourceBridge.php) lưu trạng thái nguồn và ánh xạ phân công trong giao dịch. [Tuyến nhận sự kiện](../Http/Controllers/SourceEventController.php) kiểm tra quyền theo nguồn và doanh nghiệp. [Bộ thử](../Tests/SourceBridgeTest.php) kiểm tra gửi lặp, sai nguồn, lịch và thu hồi. Xem [hướng dẫn đồng bộ](integrations.md).
 
-Đây là đầu nhận phía Timesheets. Cần bên Employees, Project và Planning gửi sự kiện đã xác thực và kiểm thử liên phân hệ thực tế. Đối chiếu lịch chưa được nối vào luồng nộp giờ.
+Đầu nhận phía Timesheets đã nối đối chiếu Planning vào luồng nộp và duyệt giờ. Lịch thiếu phạm vi bao phủ giữ chờ, giờ ngoài lịch cần giải trình. Khi phiên bản lịch đổi, thao tác duyệt bị chặn để đối soát. Xem [hướng dẫn tích hợp](integrations.md).
+
+Cần bên Employees, Project và Planning gửi sự kiện đã xác thực và kiểm thử liên phân hệ thực tế. Các phép thử hiện dùng sự kiện thử trong ERP.Core biệt lập.

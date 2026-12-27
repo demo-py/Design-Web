@@ -11,7 +11,7 @@ final class SourceBridge
         'employee.changed' => ['employee_ref', 'user_id', 'active', 'effective_from', 'effective_to', 'timezone'],
         'assignment.changed' => ['assignment_ref', 'employee_ref', 'project_ref', 'task_ref', 'project_name', 'task_name', 'active', 'valid_from', 'valid_until'],
         'manager.changed' => ['company_ref', 'user_id', 'project_ref', 'active', 'valid_from', 'valid_until'],
-        'schedule.published' => ['employee_ref', 'timezone', 'absence', 'intervals'],
+        'schedule.published' => ['employee_ref', 'timezone', 'absence', 'intervals', 'coverage_from', 'coverage_until'],
     ];
 
     public function receive(string $source, string $company, array $event): string
@@ -36,9 +36,13 @@ final class SourceBridge
         }, 3);
     }
 
-    public function projection(string $company): ?SourceProjection
+    public function projection(string $company, bool $lock = false): ?SourceProjection
     {
-        $state = DB::table('tsh_source_states')->where('company_ref', $company)->value('state');
+        $query = DB::table('tsh_source_states')->where('company_ref', $company);
+        if ($lock) {
+            $query->lockForUpdate();
+        }
+        $state = $query->value('state');
         return $state === null ? null : new SourceProjection(json_decode($state, true, 512, JSON_THROW_ON_ERROR));
     }
 }

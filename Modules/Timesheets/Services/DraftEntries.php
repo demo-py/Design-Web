@@ -108,7 +108,8 @@ final class DraftEntries
             $now = now();
             $id = DB::table('tsh_entries')->insertGetId($fields + [
                 'period_id' => $periods->first()->id, 'period_version' => $periods->first()->version,
-                'timezone' => config('app.timezone'), 'status' => 'draft', 'version' => 1,
+                'timezone' => $projection?->timezoneForAssignment($assignment->company_ref, (int) $assignment->id)
+                    ?? config('app.timezone'), 'status' => 'draft', 'version' => 1,
                 'created_at' => $now, 'updated_at' => $now,
             ]);
             DB::table('tsh_events')->insert([

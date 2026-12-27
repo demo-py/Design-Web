@@ -31,3 +31,7 @@ TV2 đã xác nhận đối chiếu kỹ thuật nội bộ theo thông tin nhó
 Docker đã chạy 26/26 kiểm tra trên MySQL 8.4.13 và 26/26 trên PostgreSQL 16.16. Để chạy lại hai hệ, dùng [kịch bản T007](../../Modules/Timesheets/Tests/docker/test-t007.ps1) với tham số `-Framework` trỏ đến ERP.Core đã cài Composer và image `timesheets-tv3-dbtest:local`.
 
 Phạm vi đã chốt là rà soát kỹ thuật nội bộ tuần 1. Bộ mô phỏng lưu phiên bản sự kiện trong bộ nhớ, chưa có kênh xác thực, lưu sự kiện bền vững hay đồng bộ quyền Spatie thật. Lịch chỉ trả kết quả đối chiếu và chưa được nối vào luồng nộp. Xác nhận hợp đồng với chủ nguồn và kiểm thử liên phân hệ thật còn cần thực hiện.
+
+## Bổ sung cầu nối Timesheets
+
+[Cầu nối](../../Modules/Timesheets/docs/integrations.md) bổ sung lưu trạng thái, đầu nhận sự kiện có quyền theo nguồn và doanh nghiệp, cùng kiểm tra Planning khi nộp và duyệt. [SourceBridgeTest](../../Modules/Timesheets/Tests/SourceBridgeTest.php) kiểm tra bằng sự kiện thử trong môi trường cách ly. Cần triển khai bên gửi ở Employees, Project, Planning và kiểm thử với dữ liệu nguồn thật trước khi chốt tích hợp liên phân hệ.

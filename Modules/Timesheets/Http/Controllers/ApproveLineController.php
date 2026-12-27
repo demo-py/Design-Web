@@ -25,6 +25,7 @@ final class ApproveLineController
             abort_unless($actor->getAllPermissions()->contains(
                 fn ($p) => $p->guard_name === 'web' && $p->name === $permission
             ), 403);
+            $projection = app(SourceBridge::class)->projection($snapshot->company_ref, true);
 
             // Serialize reviewers at the parent before changing any line.
             $batch = DB::table('tsh_submissions')->lockForUpdate()->find($snapshot->submission_id);
@@ -38,10 +39,14 @@ final class ApproveLineController
             abort_unless($assignment && $assignment->active && $assignment->user_id === $entry->user_id
                 && $assignment->company_ref === $item->company_ref && $assignment->project_ref === $item->project_ref
                 && $assignment->valid_from <= $entry->work_date && $assignment->valid_until >= $entry->work_date, 403);
-            $projection = app(SourceBridge::class)->projection($item->company_ref);
             if ($projection !== null) {
                 abort_unless(in_array((int) $assignment->id, $projection->assignmentIds($item->company_ref), true)
                     && $projection->canApprove($item->company_ref, (int) $actor->id, $item->project_ref, $entry->work_date), 403);
+                $stored = $item->planning_review ? json_decode($item->planning_review, true, 512, JSON_THROW_ON_ERROR) : null;
+                $review = $projection->assessEntry($item->company_ref, (int) $assignment->id, $entry->work_date,
+                    (int) $entry->start_minute, (int) $entry->end_minute, $entry->timezone);
+                abort_unless($stored && $review['status'] !== 'pending'
+                    && array_intersect_key($stored, $review) === $review, 409, 'Lịch Planning đã thay đổi. Cần đối soát lại.');
             }
             $period = DB::table('tsh_periods')->lockForUpdate()->find($batch->period_id);
             abort_unless($period && $period->company_ref === $item->company_ref
