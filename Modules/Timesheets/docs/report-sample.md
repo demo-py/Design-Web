@@ -16,4 +16,4 @@ Nếu có giờ giữ chỗ, báo cáo hiển thị riêng số phút reserved v
 
 Kiểm tra 180 = 60 + 120, 120 − 90 = 30. Không cộng thêm cột đã chuyển vào tổng duyệt. Nếu tổng đã chuyển vượt giờ hiệu lực, hiển thị chênh lệch để đối soát. Mô tả phải có mã nguồn, phiên bản, người duyệt và quyền xuất. Chưa có bản duyệt thì để trống, không dùng ghi chú riêng thay thế.
 
-Chờ TV1 và TV5 xác nhận mẫu, phương án lưu mã mô tả và quy tắc đối soát cùng Invoicing.
+TV3 đã đối chiếu phép tính và API tổng hợp. Nhánh TV3 ghi TV1 và TV5 đã xác nhận mẫu ngày 27/12/2026. Cần lưu liên kết bằng chứng xác nhận, gồm quyền xuất và nguồn của mô tả khách hàng. API tổng hợp hiện không trả văn bản ghi chú hay mô tả khách hàng. Quy tắc đối soát chứng từ bù với Invoicing còn cần kiểm thử thực tế.

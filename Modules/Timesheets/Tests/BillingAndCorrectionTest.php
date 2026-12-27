@@ -2,9 +2,11 @@
 // Isolated SQLite integration checks. Run from ERP.Core with the Timesheets module installed.
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Modules\Timesheets\Services\BillingReconciliationService;
+use Modules\Timesheets\Services\InvoicingClient;
 use Modules\Timesheets\Services\DraftEntries;
 use Spatie\Permission\Models\Permission;
 
@@ -109,7 +111,67 @@ try {
 } catch (RuntimeException $e) {
     check(str_contains($e->getMessage(), '409'), 'changed selection rejected');
 }
-$service->confirmBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id, 'INV8');
+// HTTP contract test only. No external Invoicing system is contacted.
+$client = new InvoicingClient($service);
+config(['timesheets_invoicing.enabled' => false]);
+try {
+    $client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id);
+    check(false, 'disabled client blocked');
+} catch (RuntimeException $e) {
+    check(str_contains($e->getMessage(), 'cấu hình'), 'disabled client blocked');
+}
+config(['timesheets_invoicing' => ['enabled' => true, 'endpoint' => 'https://invoicing.example.test/batches',
+    'token' => 'test-only-token', 'timeout_seconds' => 5]]);
+$mode = 'mismatch';
+$calls = [];
+Http::fake(function ($httpRequest) use (&$mode, &$calls) {
+    $body = json_decode($httpRequest->body(), true, 512, JSON_THROW_ON_ERROR);
+    $calls[] = ['body' => $body, 'idempotency' => $httpRequest->hasHeader('Idempotency-Key', $body['request_id']),
+        'auth' => $httpRequest->hasHeader('Authorization', 'Bearer test-only-token')];
+    if ($mode === 'timeout') {
+        throw new \Illuminate\Http\Client\ConnectionException('Simulated timeout');
+    }
+    if ($mode === 'unavailable') {
+        return Http::response([], 503);
+    }
+    $ack = ['request_id' => $body['request_id'], 'company_ref' => $body['company_ref'],
+        'project_ref' => $body['project_ref'], 'status' => 'confirmed', 'invoice_ref' => 'INV8'];
+    if ($mode === 'mismatch') {
+        $ack['request_id'] = 'wrong';
+    } elseif ($mode === 'pending') {
+        $ack['status'] = 'pending_confirmation';
+    }
+    return Http::response($ack, 200);
+});
+try {
+    $client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id);
+    check(false, 'mismatched acknowledgement rejected');
+} catch (RuntimeException $e) {
+    check(str_contains($e->getMessage(), 'không khớp')
+        && DB::table('tsh_billing_batches')->find($handoff['batch_id'])->status === 'pending_confirmation',
+        'mismatched acknowledgement rejected');
+}
+foreach (['timeout', 'unavailable'] as $mode) {
+    try {
+        $client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id);
+        check(false, "$mode keeps batch pending");
+    } catch (RuntimeException $e) {
+        check(DB::table('tsh_billing_batches')->find($handoff['batch_id'])->status === 'pending_confirmation',
+            "$mode keeps batch pending");
+    }
+}
+$mode = 'pending';
+check($client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id)['status'] === 'pending_confirmation',
+    'pending acknowledgement keeps reservation');
+$mode = 'confirmed';
+$result = $client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id);
+check($result['invoice_ref'] === 'INV8' && $result['status'] === 'confirmed', 'verified acknowledgement recorded');
+check($calls[0]['idempotency'] && $calls[0]['auth'] && count($calls[0]['body']['lines']) === 1
+    && $calls[0]['body']['lines'][0]['minutes'] === 120
+    && $calls[0]['body']['lines'][0]['entry_id'] === $entries[0]
+    && $calls[0]['body']['lines'][0]['entry_version'] === 2, 'client sends scoped source and billable payload with idempotency key');
+$client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id);
+check(count($calls) === 5, 'confirmed batch does not send again');
 $correctionRequest = (string) Str::uuid();
 $correction = $service->requestCorrection('C1', $entries[0], 3, $owner->id, -30, 'Trùng giờ', $correctionRequest);
 $correctionRetry = $service->requestCorrection('C1', $entries[0], 3, $owner->id, -30, 'Trùng giờ', $correctionRequest);
@@ -157,5 +219,28 @@ $response = billingVisit($reviewer, 'POST', "/companies/C1/corrections/$id/rejec
     'version' => 1, 'reason' => 'Giữ nguyên',
 ]);
 check($response->getStatusCode() === 200 && $response->getData(true)['decision_reason'] === 'Giữ nguyên', 'reviewer rejects over HTTP with reason');
+
+// T011 acceptance example: an invoiced eight-hour line is corrected to six hours.
+$entryRequest = (string) Str::uuid();
+app(DraftEntries::class)->create($owner->id, [
+    'assignment_id' => 1, 'assignment_version' => 1, 'day' => '2026-12-24',
+    'start' => '08:00', 'end' => '16:00', 'billable' => true,
+    'description' => 'T011 fixture', 'request_id' => $entryRequest,
+]);
+$eight = DB::table('tsh_entries')->where('request_id', $entryRequest)->value('id');
+DB::table('tsh_entries')->where('id', $eight)->update(['status' => 'approved', 'version' => 3]);
+DB::table('tsh_submission_lines')->insert([
+    'submission_id' => $batch, 'entry_id' => $eight, 'entry_version' => 2, 'company_ref' => 'C1',
+    'project_ref' => 'P1', 'minutes' => 480, 'billable' => true, 'status' => 'approved',
+]);
+$eightBatch = $service->handoffBillableHours((string) Str::uuid(), 'C1', 'P1', $period, $reviewer->id, [$eight], $contract);
+$service->confirmBatch('C1', 'P1', $eightBatch['batch_id'], $reviewer->id, 'INV-T011');
+$eightCorrection = $service->requestCorrection('C1', $eight, 3, $owner->id, -120, 'Đối chiếu lại giờ', (string) Str::uuid());
+$decision = $service->approveCorrection('C1', $eightCorrection['id'], $reviewer->id, 1);
+check($decision['status'] === 'reconciling' && $decision['invoice_ref'] === 'INV-T011'
+    && $decision['original_minutes'] === 480 && $decision['delta_minutes'] === -120,
+    'T011 invoiced correction retains original and waits for credit note');
+check((int) DB::table('tsh_submission_lines')->where('entry_id', $eight)->value('minutes') === 480,
+    'T011 original 480 minutes remain unchanged');
 rollbackModule();
 echo "$checks checks passed.\n";

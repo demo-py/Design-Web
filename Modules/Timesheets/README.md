@@ -21,7 +21,7 @@ Module nằm trong `Modules/Timesheets/` và cần ERP.Core để chạy Laravel
 Ví dụ dùng PowerShell, PHP và Composer trên máy. Tạo thư mục làm việc mới, đặt hai repo cạnh nhau. Nhánh bên dưới chứa bản đang phát triển, có thể dùng `main` sau khi nhóm đã hợp nhất.
 
 ~~~powershell
-git clone --branch feat/timesheets-ui-odoo https://github.com/demo-py/Design-Web.git
+git clone --branch main https://github.com/demo-py/Design-Web.git
 git clone https://github.com/ChienNguyensrdn/project-php-hk1-2026.git
 git -C project-php-hk1-2026 checkout --detach 1cc701cd7e665cac809556e568fd24106a5cdff3
 Set-Location Design-Web
@@ -110,6 +110,24 @@ try {
 Các bộ thử hiện dự kiến báo `51 checks passed.` và `19 checks passed.`. Xem [hướng dẫn Docker và kết quả trước đây](docs/docker-smoke.md) cùng [kịch bản Docker](Tests/docker/smoke.sh). Chạy kịch bản từ gốc repo trong shell phù hợp sau khi đã cài thư viện vào `.timesheets-test/`. Kịch bản tạo và dọn tài nguyên Docker thử riêng, cần đủ dung lượng tải image.
 
 ## 5. Cấu trúc và tài liệu
+
+### Kết nối Invoicing
+
+[InvoicingClient.php](Services/InvoicingClient.php) gửi đợt giờ đã giữ chỗ qua HTTPS và chỉ ghi nhận hóa đơn khi phản hồi khớp mã yêu cầu, doanh nghiệp và dự án. [Cấu hình](Config/invoicing.php) mặc định tắt. Hợp đồng HTTP hiện là đề xuất, cần đối chiếu với Invoicing thật trước khi bật.
+
+Trong `.env` của ERP.Core, cấu hình các biến sau bằng thông tin do bên Invoicing cấp. Không commit token hoặc `.env`.
+
+~~~dotenv
+TIMESHEETS_INVOICING_ENABLED=true
+TIMESHEETS_INVOICING_ENDPOINT=https://invoicing.example.test/api/timesheet-batches
+TIMESHEETS_INVOICING_TOKEN=replace-with-secret
+~~~
+
+Địa chỉ trên là ví dụ. Chỉ bật khi có endpoint HTTPS và token thật. Nếu dùng cache cấu hình, nạp lại bằng `php artisan config:clear` trong môi trường thử.
+
+Từ mã nghiệp vụ, lấy `Modules\Timesheets\Services\InvoicingClient` qua dependency injection hoặc `app()`, rồi gọi `$client->sendBatch($company, $project, $batchId, $actor)`. Đợt phải được tạo trước bằng `handoffBillableHours`. Người gọi cần quyền `export Timesheets {company}/{project}` và `reconcile Timesheets {company}/{project}`. Khi lỗi hoặc timeout, giữ đợt chờ đối soát và dùng lại cùng `request_id` khi thử lại.
+
+Chạy `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php` từ ERP.Core để kiểm thử hợp đồng bằng HTTP giả lập. Xem [hợp đồng Invoicing](docs/invoicing-contract.md) cho định dạng yêu cầu và phản hồi. Kiểm thử thật cần Invoicing đang chạy.
 
 - [Routes](Routes/web.php), [controllers](Http/Controllers/EntryController.php), [services](Services/) xử lý yêu cầu và nghiệp vụ.
 - [Giao diện Blade](Resources/views/) gồm trang ngày và các phần giao diện. [CSS](Resources/assets/css/timesheets.css) và [JavaScript](Resources/assets/js/timesheets.js) quản lý trình bày và xem trước thời lượng.

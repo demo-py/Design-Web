@@ -10,9 +10,15 @@ Phan Trần Vi Vi phụ trách T011–T015 theo phân công nhóm. Các mã T l�
 | T014 | TSH-RQ-CORE-05 / TSH-AC-05 | Migration đợt và dòng tính phí, dịch vụ giữ chỗ và kiểm tra quyền. Kiểm thử loại giờ nội bộ, gửi lại và từ chối nội dung thay đổi. |
 | T015 | TSH-MF-03 / TSH-MF-05 / TSH-AC-03 / TSH-AC-05 | [Báo cáo mẫu](report-sample.md), API tổng hợp theo dự án, tách giờ hiệu lực, đã chuyển, đang giữ chỗ và còn có thể bàn giao. API chỉ trả số liệu tổng hợp, không xuất ghi chú riêng. |
 
+Xem [rà soát T011 và T012](t011-t012-review.md) để tra bằng chứng và phần còn chờ.
+
+Xem [kết quả rà soát kỹ thuật AI-02 của TV5](tv3-ai02-cross-review.md) cho T025. TV3 cần xác nhận các nhận xét trước khi chốt.
+
 ## Kết quả kiểm tra
 
 `Tests/BillingAndCorrectionTest.php` kiểm tra dịch vụ và HTTP trên cơ sở dữ liệu cách ly. Chạy từ ERP.Core bằng `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php`. Lệnh `Tests/docker/test-tv3.ps1` chạy lại trên MySQL 8.4 và PostgreSQL 16 với tham số `-Framework` trỏ tới ERP.Core thử nghiệm. Không gọi hệ thống Invoicing thật.
+
+Lượt kiểm tra bản làm việc đạt 38/38 trên SQLite, MySQL và PostgreSQL. Kiểm tra HTTP Invoicing dùng phản hồi giả lập.
 
 ## API nội bộ
 

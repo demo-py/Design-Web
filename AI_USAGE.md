@@ -37,3 +37,11 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 | TSH · Rà soát TV3 | AI hỗ trợ sửa truy vấn điều chỉnh, bàn giao và báo cáo theo schema hiện tại. | Docker SQLite đạt 51/51, 19/19 và 11/11. Bộ TV3 đạt 11/11 trên MySQL 8.4.13 và PostgreSQL 16.16. Chưa xác minh API Invoicing thật. |
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.
+
+## T012 · Client Invoicing
+
+AI hỗ trợ viết client HTTPS, cấu hình mặc định tắt, cập nhật tài liệu và kiểm thử hợp đồng. Kiểm tra bằng Docker trên SQLite, MySQL, PostgreSQL với HTTP giả lập. Cần xác minh hợp đồng và kết nối với Invoicing thật trước khi bật.
+
+## TSH · TV3 rà soát T011–T015 và T025
+
+AI hỗ trợ bổ sung ca điều chỉnh sau hóa đơn, rà soát báo cáo và đối chiếu hồ sơ AI-02 của TV5. Docker đạt 38/38 trên SQLite, MySQL và PostgreSQL. Chưa xác minh Invoicing thật, dữ liệu riêng của TV5 hoặc chữ ký xác nhận.

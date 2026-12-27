@@ -16,4 +16,10 @@
 3. Khi Invoicing xác nhận, lưu invoice_ref, thời điểm và chuyển đợt, dòng sang confirmed. Không tự xác nhận khi chỉ mới tạo đợt.
 4. Điều chỉnh giờ đã xuất hóa đơn chuyển reconciling. Chủ nguồn cần thống nhất cách phát hành và lưu chứng từ bù trước khi xác nhận thật.
 
-Các hàm trong [dịch vụ](../Services/BillingReconciliationService.php) mô phỏng điểm gọi và xác nhận có kiểm tra quyền. Chưa có kết nối mạng, cơ chế xác thực phản hồi Invoicing hoặc lưu mã chứng từ bù riêng. Không dùng mô phỏng để tuyên bố tích hợp thật đã đạt.
+[InvoicingClient](../Services/InvoicingClient.php) có thể gửi HTTPS khi được cấu hình. [Dịch vụ](../Services/BillingReconciliationService.php) kiểm tra quyền và lấy dữ liệu từ đợt đã lưu. Chưa kiểm thử với Invoicing thật hoặc lưu mã chứng từ bù riêng.
+
+## Hợp đồng HTTP đề xuất
+
+Client gửi JSON gồm `request_id`, `company_ref`, `project_ref`, `period_id`, `contract_ref`, `currency` và `lines`. Mỗi dòng gồm `allocation_id`, `submission_line_id`, `entry_id`, `entry_version`, `offset_minutes`, `minutes`, `hourly_rate`, `rate_version`. Các mã dòng và phiên bản giúp truy nguyên về bản giờ đã nộp. Header `Idempotency-Key` dùng `request_id`; xác thực bằng Bearer token qua HTTPS. Invoicing phải chống trùng theo doanh nghiệp và mã yêu cầu, đồng thời từ chối nội dung thay đổi.
+
+Phản hồi JSON cần có `request_id`, `company_ref`, `project_ref`, `status`. Khi `status` là `confirmed`, trả thêm `invoice_ref`. Khi `status` là `pending_confirmation`, Timesheets giữ chỗ và chờ gửi lại cùng mã. Phản hồi sai phạm vi hoặc lỗi HTTP không được ghi nhận thành công. Các trường này cần được đối chiếu với hợp đồng thực tế của Invoicing trước khi bật.

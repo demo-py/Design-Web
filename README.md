@@ -72,7 +72,8 @@ Design-Web/
 │       │   ├── prepare.py                                                            # Kiểm tra và chia dữ liệu cho hai AI
 │       │   └── README.md                                                             # Hướng dẫn chuẩn bị dữ liệu AI
 │       ├── Config/
-│       │   └── config.php                                                            # Cấu hình module Laravel
+│       │   ├── config.php                                                            # Cấu hình module Laravel
+│       │   └── invoicing.php                                                         # Cấu hình kết nối Invoicing
 │       ├── Database/
 │       │   └── Migrations/
 │       │       ├── 2026_12_23_000001_create_timesheet_drafts.php                     # Tạo bảng dòng giờ nháp
@@ -81,14 +82,16 @@ Design-Web/
 │       │       ├── 2026_12_23_000004_create_tsh_submission_lines.php                 # Tạo bảng dòng giờ nộp
 │       │       ├── 2026_12_23_000005_create_tsh_corrections.php                      # Tạo bảng phiếu điều chỉnh
 │       │       ├── 2026_12_23_000006_create_tsh_billing_batches.php                  # Tạo bảng đợt bàn giao tính phí
-│       │       └── 2026_12_23_000007_create_tsh_billing_lines.php                    # Tạo bảng dòng bàn giao tính phí
+│       │       ├── 2026_12_23_000007_create_tsh_billing_lines.php                    # Tạo bảng dòng bàn giao tính phí
+│       │       └── 2026_12_23_000008_add_tsh_decision_and_handoff_audit_fields.php    # Thêm lý do từ chối và fingerprint bàn giao
 │       ├── docs/
 │       │   ├── corrections.md                                                        # Thiết kế điều chỉnh giờ đã duyệt
 │       │   ├── docker-smoke.md                                                       # Kết quả kiểm thử Docker
 │       │   ├── erd.md                                                                # Sơ đồ và quan hệ các bảng dữ liệu
 │       │   ├── integrations.md                                                       # Hợp đồng tích hợp với phân hệ khác
 │       │   ├── invoicing-contract.md                                                 # Hợp đồng bàn giao đề xuất với Invoicing
-│       │   └── report-sample.md                                                      # Mẫu báo cáo giờ và tính phí
+│       │   ├── report-sample.md                                                      # Mẫu báo cáo giờ và tính phí
+│       │   └── tv3-week1-handover.md                                                 # Bàn giao T011–T015 của TV3
 │       ├── Examples/
 │       │   ├── ai_contract.json                                                      # Hợp đồng hai chức năng AI
 │       │   ├── fixtures.json                                                         # Dữ liệu mẫu cho luồng thực hành
@@ -98,6 +101,7 @@ Design-Web/
 │       │   └── Controllers/
 │       │       ├── ApproveLineController.php                                         # Tiếp nhận thao tác duyệt dòng giờ
 │       │       ├── AssetController.php                                               # Phục vụ CSS và JavaScript của module
+│       │       ├── BillingCorrectionController.php                                  # API điều chỉnh và báo cáo giờ
 │       │       └── EntryController.php                                               # Xử lý yêu cầu bảng giờ cá nhân
 │       ├── Providers/
 │       │   └── ModuleServiceProvider.php                                             # Nạp thành phần của module
@@ -119,6 +123,7 @@ Design-Web/
 │       ├── Services/
 │       │   ├── BillingReconciliationService.php                                      # Xử lý điều chỉnh, bàn giao và tổng hợp giờ
 │       │   ├── DraftEntries.php                                                      # Kiểm tra và lưu dòng giờ nháp
+│       │   ├── InvoicingClient.php                                                  # Gửi đợt tính phí và kiểm tra phản hồi HTTPS
 │       │   └── TimePolicy.php                                                        # Quy tắc tính và kiểm tra thời gian
 │       ├── Tests/
 │       │   ├── docker/

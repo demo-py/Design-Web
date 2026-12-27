@@ -261,6 +261,38 @@ final class BillingReconciliationService
         }, 3);
     }
 
+    public function invoicingPayload(string $company, string $project, int $batchId, int $actor): array
+    {
+        // The sender must also be allowed to record a verified confirmation.
+        $this->permission($actor, 'export', $company, $project);
+        $this->permission($actor, 'reconcile', $company, $project);
+        $batch = DB::table('tsh_billing_batches')->where('company_ref', $company)->find($batchId);
+        $lines = DB::table('tsh_billing_lines as b')->join('tsh_submission_lines as l', 'l.id', '=', 'b.submission_line_id')
+            ->where('b.batch_id', $batchId)->orderBy('b.id')
+            ->get(['b.allocation_id', 'b.offset_minutes', 'b.minutes', 'b.hourly_rate', 'b.rate_version',
+                'b.status', 'l.id as submission_line_id', 'l.entry_id', 'l.entry_version',
+                'l.company_ref', 'l.project_ref', 'l.billable']);
+        if (!$batch || $lines->isEmpty() || $lines->contains(fn ($l) => $l->company_ref !== $company
+            || $l->project_ref !== $project || !$l->billable)) {
+            throw new RuntimeException('Đợt không thuộc phạm vi.');
+        }
+        if (!in_array($batch->status, ['pending_confirmation', 'confirmed'], true)) {
+            throw new RuntimeException('Đợt chưa sẵn sàng bàn giao (409).');
+        }
+        return [
+            'request_id' => $batch->request_id, 'company_ref' => $company, 'project_ref' => $project,
+            'period_id' => (int) $batch->period_id, 'contract_ref' => $batch->contract_ref,
+            'currency' => $batch->currency, 'status' => $batch->status, 'invoice_ref' => $batch->invoice_ref,
+            'lines' => $lines->map(fn ($l) => [
+                'allocation_id' => $l->allocation_id, 'offset_minutes' => (int) $l->offset_minutes,
+                'submission_line_id' => (int) $l->submission_line_id, 'entry_id' => (int) $l->entry_id,
+                'entry_version' => (int) $l->entry_version,
+                'minutes' => (int) $l->minutes, 'hourly_rate' => (string) $l->hourly_rate,
+                'rate_version' => $l->rate_version,
+            ])->all(),
+        ];
+    }
+
     public function confirmBatch(string $company, string $project, int $batchId, int $actor, string $invoice): void
     {
         $this->permission($actor, 'reconcile', $company, $project);
