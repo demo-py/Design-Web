@@ -42,6 +42,7 @@ python -B -m unittest discover -s Modules/Timesheets/Tests -p test_prepare.py
 - [Khai báo tùy chỉnh](Modules/Timesheets/CUSTOMIZATION.md) · quy tắc nghiệp vụ và phạm vi thay đổi.
 - [Sơ đồ dữ liệu](Modules/Timesheets/docs/erd.md) · các bảng và quan hệ.
 - [Tích hợp](Modules/Timesheets/docs/integrations.md) · hợp đồng với các phân hệ liên quan.
+- [Rà soát nội bộ TV1](docs/timesheets/tv1-review-week1.md) · [Hồ sơ T005](docs/timesheets/T005-decisions.md).
 - [Tiến độ tuần 1](docs/timesheets/tuan-1.md) · [Báo cáo thành viên](markdown.md).
 - [Hướng dẫn dữ liệu AI](Modules/Timesheets/AI/README.md) · [Đề cương thực nghiệm](Modules/Timesheets/experiment_protocol.md) · [Chuẩn AI của giảng viên](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md).
 - [Quy tắc làm việc](AGENTS.md) · [Nhật ký sử dụng AI](AI_USAGE.md).
@@ -54,7 +55,9 @@ Cây dưới đây liệt kê các tệp được theo dõi trong repo nhóm. Ch
 Design-Web/
 ├── docs/
 │   └── timesheets/
-│       └── tuan-1.md                                                                 # Theo dõi đầu việc và bằng chứng tuần 1
+│       ├── tuan-1.md                                                                 # Theo dõi đầu việc và bằng chứng tuần 1
+│       ├── T005-decisions.md                                                         # Hồ sơ lựa chọn nghiệp vụ và xác nhận T005
+│       └── tv1-review-week1.md                                                       # Kết quả rà soát nội bộ tuần 1
 ├── Modules/
 │   └── Timesheets/
 │       ├── AI/
@@ -84,6 +87,7 @@ Design-Web/
 │       │   ├── docker-smoke.md                                                       # Kết quả kiểm thử Docker
 │       │   ├── erd.md                                                                # Sơ đồ và quan hệ các bảng dữ liệu
 │       │   ├── integrations.md                                                       # Hợp đồng tích hợp với phân hệ khác
+│       │   ├── invoicing-contract.md                                                 # Hợp đồng bàn giao đề xuất với Invoicing
 │       │   └── report-sample.md                                                      # Mẫu báo cáo giờ và tính phí
 │       ├── Examples/
 │       │   ├── ai_contract.json                                                      # Hợp đồng hai chức năng AI
@@ -113,6 +117,7 @@ Design-Web/
 │       ├── Routes/
 │       │   └── web.php                                                               # Khai báo route Laravel
 │       ├── Services/
+│       │   ├── BillingReconciliationService.php                                      # Xử lý điều chỉnh, bàn giao và tổng hợp giờ
 │       │   ├── DraftEntries.php                                                      # Kiểm tra và lưu dòng giờ nháp
 │       │   └── TimePolicy.php                                                        # Quy tắc tính và kiểm tra thời gian
 │       ├── Tests/
@@ -120,15 +125,22 @@ Design-Web/
 │       │   │   ├── .gitattributes                                                    # Quy định định dạng dòng cho bộ thử Docker
 │       │   │   ├── compose.yaml                                                      # Cấu hình dịch vụ kiểm thử Docker
 │       │   │   ├── Dockerfile                                                        # Định nghĩa môi trường kiểm thử Docker
+│       │   │   ├── Dockerfile.tv3                                                    # Môi trường PHP kiểm thử TV3
 │       │   │   ├── http.sh                                                           # Kiểm tra truy cập HTTP trong môi trường thử
+│       │   │   ├── test-tv3.ps1                                                      # Chạy kiểm thử TV3 trên MySQL và PostgreSQL
 │       │   │   └── smoke.sh                                                          # Chạy kiểm tra nhanh bằng Docker
 │       │   ├── fixtures/
 │       │   │   └── week.php                                                          # Dữ liệu thử cho một tuần
+│       │   ├── audit_t005.py                                                         # Kiểm tra hồ sơ quyết định T005
+│       │   ├── BillingAndCorrectionTest.php                                          # Kiểm thử điều chỉnh và bàn giao TV3
 │       │   ├── approval-access.php                                                   # Kiểm thử phạm vi quyền duyệt
 │       │   ├── bootstrap.php                                                         # Khởi tạo môi trường kiểm thử PHP
 │       │   ├── schema-sql.php                                                        # Kiểm tra SQL sinh từ migration
 │       │   ├── seed-local.php                                                        # Tạo dữ liệu thử trong môi trường riêng
+│       │   ├── t007_contract.py                                                      # Hợp đồng tham chiếu T007 ngoại tuyến
 │       │   ├── test-matrix.md                                                        # Ma trận ca kiểm thử và bằng chứng
+│       │   ├── test_t005_record.py                                                   # Kiểm thử hồ sơ T005
+│       │   ├── test_t007_contract.py                                                 # Kiểm thử hợp đồng T007
 │       │   ├── test_prepare.py                                                       # Kiểm thử công cụ chuẩn bị dữ liệu AI
 │       │   └── verify.php                                                            # Chạy bộ kiểm tra module Timesheets
 │       ├── CUSTOMIZATION.md                                                          # Phạm vi thay đổi và quy tắc nghiệp vụ

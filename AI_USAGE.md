@@ -32,6 +32,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 ## Ghi nhận lần sử dụng tiếp theo
 
+| TSH · Rà soát tuần 1 của TV1 | AI hỗ trợ đối chiếu T005, T007, T011–T015, tổng hợp G0/G1 và cập nhật báo cáo dự thảo. | Python đạt 29/29; Docker SQLite đạt 51/51, 19/19 và 11/11 TV3. TV3 đạt 11/11 trên MySQL và PostgreSQL. Các xác nhận còn thiếu được ghi riêng. |
+
 | TSH · Rà soát TV3 | AI hỗ trợ sửa truy vấn điều chỉnh, bàn giao và báo cáo theo schema hiện tại. | Docker SQLite đạt 51/51, 19/19 và 11/11. Bộ TV3 đạt 11/11 trên MySQL 8.4.13 và PostgreSQL 16.16. Chưa xác minh API Invoicing thật. |
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.
