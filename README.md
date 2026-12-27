@@ -57,6 +57,7 @@ Design-Web/
 │   └── timesheets/
 │       ├── tuan-1.md                                                                 # Theo dõi đầu việc và bằng chứng tuần 1
 │       ├── T005-decisions.md                                                         # Hồ sơ lựa chọn nghiệp vụ và xác nhận T005
+│       ├── t007-technical-review.md                                                 # Xác nhận kỹ thuật nội bộ T007
 │       └── tv1-review-week1.md                                                       # Kết quả rà soát nội bộ tuần 1
 ├── Modules/
 │   └── Timesheets/

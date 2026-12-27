@@ -33,6 +33,8 @@ Mỗi chủ nguồn cần cung cấp mã phiên bản hợp đồng, người du
 
 ## T007 · Đối chiếu nguồnEmployees, Project và Planning
 
+Xem [kết quả xác nhận kỹ thuật nội bộ](../../../docs/timesheets/t007-technical-review.md). Các ca thử dùng dữ liệu giả; xác nhận của chủ nguồn vẫn được theo dõi riêng.
+
 **Trạng thái** đã rà soát đặc tả và mã nền, còn chờ chủ nguồn xác nhận. Các tên trường và sự kiện bên dưới là đề xuất trao đổi của Timesheets. Chưa có API đồng bộ hoặc xác nhận quyền sử dụng dữ liệu thực trong mã nền đã đối chiếu.
 
 ### Căn cứ tại ERP.Core 1cc701c

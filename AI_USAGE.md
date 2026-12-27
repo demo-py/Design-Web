@@ -57,3 +57,7 @@ AI hỗ trợ ghi nhận người dùng đồng ý 8 quy tắc và sửa mục 2
 ## TSH · T015 xác nhận báo cáo
 
 AI hỗ trợ đối chiếu API và báo cáo mẫu, ghi nhận người dùng đồng ý 6 quy tắc và cập nhật tiến độ tuần 1. API tổng hợp chỉ trả số liệu theo quyền.
+
+## TSH · T007 rà soát kỹ thuật
+
+AI hỗ trợ đối chiếu đặc tả Employees, Project, Planning và kiểm tra hợp đồng tham chiếu. Python đạt 29/29, Docker SQLite đạt 51/51 và 19/19. Xác nhận của chủ nguồn và kết nối thật vẫn cần thực hiện.
