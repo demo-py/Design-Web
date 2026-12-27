@@ -5,6 +5,7 @@ use Illuminate\Support\Str;
 use Modules\Timesheets\Services\SourceBridge;
 use Modules\Timesheets\Services\DraftEntries;
 use Modules\Timesheets\Services\SubmissionService;
+use Modules\Timesheets\Services\BillingReconciliationService;
 use Spatie\Permission\Models\Permission;
 
 require __DIR__.'/bootstrap.php';
@@ -97,6 +98,25 @@ $request = Illuminate\Http\Request::create('http://localhost/modules/timesheets/
 check($kernel->handle($request)->getStatusCode() === 409, 'changed Planning snapshot blocks approval');
 check($bridge->projection('C1')->assessEntry('C1', $id, '2027-01-04', 540, 600, 'Asia/Ho_Chi_Minh')['status'] === 'pending',
     'uncovered day remains pending');
+$billing = app(BillingReconciliationService::class);
+$approvedVersion = (int) DB::table('tsh_entries')->find($entry->id)->version;
+$correction = $billing->requestCorrection('C1', $entry->id, $approvedVersion, $owner->id, -5, 'Correction', (string) Str::uuid());
+$manager['active'] = false;
+$bridge->receive('Project', 'C1', bridgeEvent('manager.changed', 'M1', $manager, 4));
+foreach (['approve', 'reject'] as $action) {
+    try {
+        if ($action === 'approve') {
+            $billing->approveCorrection('C1', $correction['id'], $other->id, 1);
+        } else {
+            $billing->rejectCorrection('C1', $correction['id'], $other->id, 1, 'Reason');
+        }
+        check(false, 'revoked manager cannot '.$action.' correction');
+    } catch (RuntimeException $e) {
+        check(str_contains($e->getMessage(), '403')
+            && DB::table('tsh_corrections')->find($correction['id'])->status === 'pending',
+            'revoked manager cannot '.$action.' correction');
+    }
+}
 $employee['active'] = false;
 $bridge->receive('Employees', 'C1', bridgeEvent('employee.changed', 'EMP-1', $employee, 2));
 check(!DB::table('tsh_assignments')->where('id', $id)->value('active'), 'revocation persisted');

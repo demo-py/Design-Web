@@ -156,11 +156,28 @@ Http::fake(function ($httpRequest) use (&$mode, &$calls, &$invoiceRef) {
         return Http::response([], 503);
     }
     $ack = ['request_id' => $body['request_id'], 'company_ref' => $body['company_ref'],
-        'project_ref' => $body['project_ref'], 'status' => 'confirmed', 'invoice_ref' => $invoiceRef];
+        'project_ref' => $body['project_ref'], 'status' => 'confirmed', 'invoice_ref' => $invoiceRef,
+        'invoice_version' => 1, 'lines' => array_map(fn ($line) => [
+            'allocation_id' => $line['allocation_id'], 'invoice_line_ref' => 'IL-'.$line['allocation_id'],
+            'minutes' => $line['minutes'], 'entry_version' => $line['entry_version'],
+            'rate_version' => $line['rate_version'],
+        ], $body['lines'])];
     if ($mode === 'mismatch') {
         $ack['request_id'] = 'wrong';
     } elseif ($mode === 'pending') {
         $ack['status'] = 'pending_confirmation';
+    } elseif ($mode === 'missing_lines') {
+        $ack['lines'] = [];
+    } elseif ($mode === 'wrong_minutes') {
+        $ack['lines'][0]['minutes']++;
+    } elseif ($mode === 'wrong_version') {
+        $ack['lines'][0]['entry_version']++;
+    } elseif ($mode === 'wrong_rate') {
+        $ack['lines'][0]['rate_version'] = 'wrong';
+    } elseif ($mode === 'missing_invoice_version') {
+        unset($ack['invoice_version']);
+    } elseif ($mode === 'missing_line_ref') {
+        unset($ack['lines'][0]['invoice_line_ref']);
     }
     return Http::response($ack, 200);
 });
@@ -172,10 +189,11 @@ try {
         && DB::table('tsh_billing_batches')->find($handoff['batch_id'])->status === 'pending_confirmation',
         'mismatched acknowledgement rejected');
 }
-foreach (['timeout', 'unavailable'] as $mode) {
+foreach (['timeout', 'unavailable', 'missing_lines', 'wrong_minutes', 'wrong_version', 'wrong_rate',
+    'missing_invoice_version', 'missing_line_ref'] as $mode) {
     try {
         $client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id);
-        check(false, "$mode keeps batch pending");
+        check(false, "$mode must be rejected");
     } catch (RuntimeException $e) {
         check(DB::table('tsh_billing_batches')->find($handoff['batch_id'])->status === 'pending_confirmation',
             "$mode keeps batch pending");
@@ -187,12 +205,16 @@ check($client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id)['statu
 $mode = 'confirmed';
 $result = $client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id);
 check($result['invoice_ref'] === 'INV8' && $result['status'] === 'confirmed', 'verified acknowledgement recorded');
+check(DB::table('tsh_billing_batches')->find($handoff['batch_id'])->invoice_version == 1
+    && DB::table('tsh_billing_lines')->where('batch_id', $handoff['batch_id'])->whereNotNull('invoice_line_ref')->exists(),
+    'invoice version and line references stored');
 check($calls[0]['idempotency'] && $calls[0]['auth'] && count($calls[0]['body']['lines']) === 1
     && $calls[0]['body']['lines'][0]['minutes'] === 120
     && $calls[0]['body']['lines'][0]['entry_id'] === $entries[0]
     && $calls[0]['body']['lines'][0]['entry_version'] === 2, 'client sends scoped source and billable payload with idempotency key');
+$callCount = count($calls);
 $client->sendBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id);
-check(count($calls) === 5, 'confirmed batch does not send again');
+check(count($calls) === $callCount, 'confirmed batch does not send again');
 $correctionRequest = (string) Str::uuid();
 $correction = $service->requestCorrection('C1', $entries[0], 3, $owner->id, -30, 'Trùng giờ', $correctionRequest);
 $correctionRetry = $service->requestCorrection('C1', $entries[0], 3, $owner->id, -30, 'Trùng giờ', $correctionRequest);

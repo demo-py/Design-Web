@@ -25,7 +25,7 @@ Mỗi thông điệp mang schema_version, event_id (UUID), company_ref, source_r
 | Project → Timesheets, manager.changed | user_id, company_ref, project_ref, valid_from/until, active, version | Cấp hoặc thu hồi quyền Spatie `approve Timesheets C1/P1` theo đúng phạm vi. Chỉ chấp nhận mã an toàn gồm chữ, số, dấu chấm, gạch ngang, gạch dưới. Kiểm tra thêm quyền vào module. Danh sách gán quyền thử không thay thế đồng bộ thực. |
 | Planning → Timesheets, schedule.lookup | employee_ref, company_ref, timezone, intervals[].start/end, revision, absence | Đối chiếu lịch tại thời điểm nộp, kể cả ngày tiếp theo của ca đêm. Ngoài lịch yêu cầu giải trình. Mất nguồn thì không tự duyệt. Không biến lịch dự kiến thành giờ thực. |
 | Timesheets → Invoicing, billing.request | request_id, period_id, contract_ref, currency, lines[] theo mô tả dưới | Chỉ dòng đã duyệt, đúng doanh nghiệp, có tính phí. Không đủ đơn giá hoặc hợp đồng thì giữ nháp. |
-| Invoicing → Timesheets, billing.result | request_id, status, invoice_ref, invoice_version, lines[].allocation_id, invoice_line_ref, minutes, error_code, retryable | Đối chiếu mã, phiên bản và số phút. Chỉ xác nhận đủ dòng mới chốt đợt. Lỗi một phần giữ chờ đối soát, không tạo đợt mới thay cho lần thử lại. |
+| Invoicing → Timesheets, billing.result | request_id, status, invoice_ref, invoice_version, lines[].allocation_id, invoice_line_ref, minutes, entry_version, rate_version, error_code, retryable | Đối chiếu mã, phiên bản và số phút. Chỉ xác nhận đủ dòng mới chốt đợt. Lỗi một phần giữ chờ đối soát, không tạo đợt mới thay cho lần thử lại. |
 
 ## Phần giờ và đơn giá
 

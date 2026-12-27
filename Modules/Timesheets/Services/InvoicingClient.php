@@ -55,7 +55,7 @@ final class InvoicingClient
             || trim($invoice) === '' || mb_strlen($invoice) > 100) {
             throw new InvoicingException('Thiếu xác nhận hóa đơn hợp lệ. Đợt vẫn chờ đối soát.', 502);
         }
-        $this->billing->confirmBatch($company, $project, $batchId, $actor, $invoice);
+        $this->billing->confirmBatch($company, $project, $batchId, $actor, $ack);
         return ['status' => 'confirmed', 'invoice_ref' => $invoice];
     }
 }

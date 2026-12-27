@@ -21,7 +21,7 @@ API nộp giờ kiểm tra phân công và lịch đã đồng bộ theo doanh n
 
 - TV1 quản lý [ERD](docs/erd.md), quyền và kỳ. TV2 phụ trách timer, nhập giờ và [bộ thử](Tests/test-matrix.md). TV3 phụ trách [tích hợp](docs/integrations.md), [điều chỉnh](docs/corrections.md) và [báo cáo](docs/report-sample.md). TV4–TV5 theo [hướng dẫn kiểm kê AI](AI/README.md).
 - TSH-MF-03 bổ sung POST `/modules/timesheets/submission-lines/{line}/approve`, tên `modules.timesheets.approve`. Yêu cầu phiên đăng nhập, CSRF, module bật, quyền truy cập và quyền quản lý đúng doanh nghiệp/dự án. Chỉ nhận `version` của dòng nộp. Trả JSON 200, chưa đăng nhập 401, thiếu quyền 403, không có dòng 404, xung đột 409, dữ liệu sai 422. Không có màn hình duyệt hoặc gửi thông báo ở giai đoạn này.
-- Module có 10 tệp migration tạo 11 bảng. Các migration mới bổ sung trạng thái nguồn và đối chiếu Planning. Phục hồi theo thứ tự ngược trên môi trường thử. Trước khi nâng cấp dữ liệu thật cần sao lưu, kiểm tra kỳ cũ không đủ bảy ngày, dòng trùng và tổng vượt 720 phút. Không tự chia lại kỳ hoặc sửa hóa đơn. Không bổ sung secret, queue hay API bên ngoài.
+- Module có 11 tệp migration tạo 11 bảng. Các migration mới bổ sung trạng thái nguồn và đối chiếu Planning. Phục hồi theo thứ tự ngược trên môi trường thử. Trước khi nâng cấp dữ liệu thật cần sao lưu, kiểm tra kỳ cũ không đủ bảy ngày, dòng trùng và tổng vượt 720 phút. Không tự chia lại kỳ hoặc sửa hóa đơn. Không bổ sung secret, queue hay API bên ngoài.
 
 ## 12 quy tắc nghiệp vụ cốt lõi
 

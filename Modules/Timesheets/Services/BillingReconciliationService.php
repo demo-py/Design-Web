@@ -34,6 +34,17 @@ final class BillingReconciliationService
         return $line;
     }
 
+    private function correctionReviewer(string $company, object $line, int $reviewer, ?SourceProjection $projection): void
+    {
+        $this->permission($reviewer, 'approve', $company, $line->project_ref);
+        if ($projection !== null) {
+            $day = DB::table('tsh_entries')->where('id', $line->entry_id)->value('work_date');
+            if (!$day || !$projection->canApprove($company, $reviewer, $line->project_ref, $day)) {
+                throw new RuntimeException('Quyền quản lý nguồn đã hết hiệu lực (403).');
+            }
+        }
+    }
+
     private function invoiceForLine(int $lineId): ?string
     {
         $billing = DB::table('tsh_billing_lines as l')->join('tsh_billing_batches as b', 'b.id', '=', 'l.batch_id')
@@ -107,6 +118,7 @@ final class BillingReconciliationService
     public function approveCorrection(string $company, int $id, int $reviewer, int $version): array
     {
         return DB::transaction(function () use ($company, $id, $reviewer, $version) {
+            $projection = app(SourceBridge::class)->projection($company, true);
             $owner = DB::table('tsh_corrections')->where('id', $id)->value('requested_by');
             if (!$owner) {
                 throw new RuntimeException('Không tìm thấy phiếu (409).');
@@ -117,7 +129,7 @@ final class BillingReconciliationService
                 throw new RuntimeException('Phiếu hoặc phiên bản không còn hợp lệ (409).');
             }
             $line = $this->line($company, $c->entry_id);
-            $this->permission($reviewer, 'approve', $company, $line->project_ref);
+            $this->correctionReviewer($company, $line, $reviewer, $projection);
             if ($c->requested_by == $reviewer) {
                 throw new RuntimeException('Không tự duyệt (403).');
             }
@@ -143,12 +155,13 @@ final class BillingReconciliationService
             throw new RuntimeException('Cần lý do từ chối tối đa 500 ký tự.');
         }
         return DB::transaction(function () use ($company, $id, $reviewer, $version, $reason) {
+            $projection = app(SourceBridge::class)->projection($company, true);
             $c = DB::table('tsh_corrections')->lockForUpdate()->find($id);
             if (!$c || $c->status !== 'pending' || $c->version != $version) {
                 throw new RuntimeException('Phiếu hoặc phiên bản không còn hợp lệ (409).');
             }
             $line = $this->line($company, $c->entry_id);
-            $this->permission($reviewer, 'approve', $company, $line->project_ref);
+            $this->correctionReviewer($company, $line, $reviewer, $projection);
             if ($c->requested_by == $reviewer) {
                 throw new RuntimeException('Không tự duyệt (403).');
             }
@@ -293,28 +306,64 @@ final class BillingReconciliationService
         ];
     }
 
-    public function confirmBatch(string $company, string $project, int $batchId, int $actor, string $invoice): void
+    public function confirmBatch(string $company, string $project, int $batchId, int $actor, array $ack): void
     {
         $this->permission($actor, 'reconcile', $company, $project);
-        if (trim($invoice) === '') {
-            throw new RuntimeException('Thiếu mã hóa đơn xác nhận.');
-        }
-        DB::transaction(function () use ($company, $project, $batchId, $invoice) {
+        DB::transaction(function () use ($company, $project, $batchId, $ack) {
             $batch = DB::table('tsh_billing_batches')->where('company_ref', $company)->lockForUpdate()->find($batchId);
             $lines = DB::table('tsh_billing_lines as b')->join('tsh_submission_lines as l', 'l.id', '=', 'b.submission_line_id')
-                ->where('b.batch_id', $batchId)->get(['l.project_ref', 'l.company_ref']);
+                ->where('b.batch_id', $batchId)->get(['b.id', 'b.allocation_id', 'b.minutes', 'b.rate_version',
+                    'b.status', 'b.invoice_line_ref', 'l.entry_version', 'l.project_ref', 'l.company_ref']);
             if (!$batch || $lines->isEmpty() || $lines->contains(fn ($l) => $l->project_ref !== $project || $l->company_ref !== $company)) {
                 throw new RuntimeException('Đợt không thuộc phạm vi.');
             }
-            if ($batch->status === 'confirmed' && $batch->invoice_ref === $invoice) {
+            $invoice = $ack['invoice_ref'] ?? null;
+            $version = $ack['invoice_version'] ?? null;
+            $received = $ack['lines'] ?? null;
+            $invalid = fn () => throw new InvoicingException('Phản hồi hóa đơn thiếu hoặc không khớp từng dòng. Đợt cần đối soát.', 502);
+            if (($ack['status'] ?? null) !== 'confirmed' || ($ack['request_id'] ?? null) !== $batch->request_id
+                || ($ack['company_ref'] ?? null) !== $company || ($ack['project_ref'] ?? null) !== $project
+                || !is_string($invoice) || trim($invoice) === '' || mb_strlen($invoice) > 100
+                || !is_int($version) || $version < 1 || !is_array($received) || !array_is_list($received)
+                || count($received) !== $lines->count()) {
+                $invalid();
+            }
+            $byId = [];
+            $refs = [];
+            foreach ($received as $item) {
+                if (!is_array($item) || !is_string($item['allocation_id'] ?? null)
+                    || !is_string($item['invoice_line_ref'] ?? null) || trim($item['invoice_line_ref']) === ''
+                    || mb_strlen($item['invoice_line_ref']) > 100 || isset($byId[$item['allocation_id']])
+                    || isset($refs[$item['invoice_line_ref']])) {
+                    $invalid();
+                }
+                $byId[$item['allocation_id']] = $item;
+                $refs[$item['invoice_line_ref']] = true;
+            }
+            foreach ($lines as $line) {
+                $item = $byId[$line->allocation_id] ?? null;
+                if (!$item || ($item['minutes'] ?? null) !== (int) $line->minutes
+                    || ($item['entry_version'] ?? null) !== (int) $line->entry_version
+                    || ($item['rate_version'] ?? null) !== $line->rate_version) {
+                    $invalid();
+                }
+            }
+            if ($batch->status === 'confirmed' && $batch->invoice_ref === $invoice
+                && (int) $batch->invoice_version === $version
+                && $lines->every(fn ($line) => $line->invoice_line_ref === $byId[$line->allocation_id]['invoice_line_ref'])) {
                 return;
             }
-            if ($batch->status !== 'pending_confirmation') {
+            if ($batch->status !== 'pending_confirmation' || $lines->contains(fn ($line) => $line->status !== 'reserved')) {
                 throw new RuntimeException('Đợt không còn chờ xác nhận (409).');
             }
-            DB::table('tsh_billing_lines')->where('batch_id', $batchId)->update(['status' => 'confirmed', 'updated_at' => now()]);
+            foreach ($lines as $line) {
+                DB::table('tsh_billing_lines')->where('id', $line->id)->update([
+                    'status' => 'confirmed', 'invoice_line_ref' => $byId[$line->allocation_id]['invoice_line_ref'],
+                    'updated_at' => now(),
+                ]);
+            }
             DB::table('tsh_billing_batches')->where('id', $batchId)->update([
-                'status' => 'confirmed', 'invoice_ref' => $invoice, 'confirmed_at' => now(),
+                'status' => 'confirmed', 'invoice_ref' => $invoice, 'invoice_version' => $version, 'confirmed_at' => now(),
                 'version' => $batch->version + 1, 'updated_at' => now(),
             ]);
         }, 3);

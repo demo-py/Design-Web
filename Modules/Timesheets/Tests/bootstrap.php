@@ -89,7 +89,7 @@ foreach (glob(dirname(__DIR__).'/Database/Migrations/*.php') as $file) {
     $migration->up();
     $migrations[] = $migration;
 }
-check(count($migrations) === 10 && count(timesheetTables()) === 11, 'all module migrations up (10 files, 11 tables)');
+check(count($migrations) === 11 && count(timesheetTables()) === 11, 'all module migrations up (11 files, 11 tables)');
 
 function rollbackModule(): void
 {

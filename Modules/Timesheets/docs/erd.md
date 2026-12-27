@@ -131,6 +131,7 @@ erDiagram
         varchar currency
         varchar status
         varchar invoice_ref "nullable"
+        int invoice_version "nullable"
         datetime sent_at "nullable"
         datetime confirmed_at "nullable"
         varchar error_code "nullable"

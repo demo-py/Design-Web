@@ -91,7 +91,8 @@ Design-Web/
 │       │       ├── 2026_12_23_000007_create_tsh_billing_lines.php                    # Tạo bảng dòng bàn giao tính phí
 │       │       ├── 2026_12_23_000008_add_tsh_decision_and_handoff_audit_fields.php    # Thêm lý do từ chối và fingerprint bàn giao
 │       │       ├── 2026_12_23_000009_create_tsh_source_states.php                     # Lưu trạng thái đồng bộ nguồn
-│       │       └── 2026_12_23_000010_add_tsh_planning_review.php                      # Lưu đối chiếu lịch và fingerprint nộp giờ
+│       │       ├── 2026_12_23_000010_add_tsh_planning_review.php                      # Lưu đối chiếu lịch và fingerprint nộp giờ
+│       │       └── 2026_12_23_000011_add_tsh_invoice_version.php                    # Lưu phiên bản hóa đơn đã đối soát
 │       ├── docs/
 │       │   ├── corrections.md                                                        # Thiết kế điều chỉnh giờ đã duyệt
 │       │   ├── docker-smoke.md                                                       # Kết quả kiểm thử Docker
