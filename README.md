@@ -41,7 +41,7 @@ python -B -m unittest discover -s Modules/Timesheets/Tests -p test_prepare.py
 
 - [Khai báo tùy chỉnh](Modules/Timesheets/CUSTOMIZATION.md) · quy tắc nghiệp vụ và phạm vi thay đổi.
 - [Sơ đồ dữ liệu](Modules/Timesheets/docs/erd.md) · các bảng và quan hệ.
-- [Tích hợp](Modules/Timesheets/docs/integrations.md) · hợp đồng với các phân hệ liên quan.
+- [Tích hợp](Modules/Timesheets/docs/integrations.md) · hợp đồng, đầu nhận sự kiện và luồng nộp giờ. Cầu nối đã được thử bằng dữ liệu cách ly; kết nối nguồn thật còn chờ.
 - [T006](Modules/Timesheets/docs/t006-ui-flow.md) · giao diện và luồng ghi giờ.
 - [T007](Modules/Timesheets/docs/t007-source-contract.md) · hợp đồng nguồn và giới hạn mô phỏng.
 - [T010](Modules/Timesheets/docs/t010-test-handover.md) · ma trận kiểm thử và bàn giao.
@@ -89,7 +89,9 @@ Design-Web/
 │       │       ├── 2026_12_23_000005_create_tsh_corrections.php                      # Tạo bảng phiếu điều chỉnh
 │       │       ├── 2026_12_23_000006_create_tsh_billing_batches.php                  # Tạo bảng đợt bàn giao tính phí
 │       │       ├── 2026_12_23_000007_create_tsh_billing_lines.php                    # Tạo bảng dòng bàn giao tính phí
-│       │       └── 2026_12_23_000008_add_tsh_decision_and_handoff_audit_fields.php    # Thêm lý do từ chối và fingerprint bàn giao
+│       │       ├── 2026_12_23_000008_add_tsh_decision_and_handoff_audit_fields.php    # Thêm lý do từ chối và fingerprint bàn giao
+│       │       ├── 2026_12_23_000009_create_tsh_source_states.php                     # Lưu trạng thái đồng bộ nguồn
+│       │       └── 2026_12_23_000010_add_tsh_planning_review.php                      # Lưu đối chiếu lịch và fingerprint nộp giờ
 │       ├── docs/
 │       │   ├── corrections.md                                                        # Thiết kế điều chỉnh giờ đã duyệt
 │       │   ├── docker-smoke.md                                                       # Kết quả kiểm thử Docker
@@ -113,7 +115,9 @@ Design-Web/
 │       │       ├── ApproveLineController.php                                         # Tiếp nhận thao tác duyệt dòng giờ
 │       │       ├── AssetController.php                                               # Phục vụ CSS và JavaScript của module
 │       │       ├── BillingCorrectionController.php                                  # API điều chỉnh và báo cáo giờ
-│       │       └── EntryController.php                                               # Xử lý yêu cầu bảng giờ cá nhân
+│       │       ├── EntryController.php                                               # Xử lý yêu cầu bảng giờ cá nhân
+│       │       ├── SourceEventController.php                                         # Nhận sự kiện nguồn theo quyền
+│       │       └── SubmitTimesheetController.php                                     # Tiếp nhận yêu cầu nộp giờ
 │       ├── Providers/
 │       │   └── ModuleServiceProvider.php                                             # Nạp thành phần của module
 │       ├── Resources/
@@ -136,6 +140,9 @@ Design-Web/
 │       │   ├── DraftEntries.php                                                      # Kiểm tra và lưu dòng giờ nháp
 │       │   ├── InvoicingClient.php                                                  # Gửi đợt tính phí và kiểm tra phản hồi HTTPS
 │       │   ├── InvoicingException.php                                               # Lỗi kết nối Invoicing kèm mã HTTP
+│       │   ├── SourceBridge.php                                                      # Lưu trạng thái đồng bộ nguồn
+│       │   ├── SourceProjection.php                                                  # Ánh xạ nguồn và đối chiếu lịch
+│       │   ├── SubmissionService.php                                                 # Nộp giờ và lưu kết quả đối chiếu
 │       │   └── TimePolicy.php                                                        # Quy tắc tính và kiểm tra thời gian
 │       ├── Tests/
 │       │   ├── docker/
@@ -154,6 +161,7 @@ Design-Web/
 │       │   ├── audit_t005.py                                                         # Kiểm tra hồ sơ quyết định T005
 │       │   ├── BillingAndCorrectionTest.php                                          # Kiểm thử điều chỉnh và bàn giao TV3
 │       │   ├── SourceIntegrationSimulationTest.php                                     # Kiểm thử mô phỏng tích hợp T007
+│       │   ├── SourceBridgeTest.php                                                  # Kiểm thử cầu nối, nộp và duyệt giờ
 │       │   ├── approval-access.php                                                   # Kiểm thử phạm vi quyền duyệt
 │       │   ├── bootstrap.php                                                         # Khởi tạo môi trường kiểm thử PHP
 │       │   ├── schema-sql.php                                                        # Kiểm tra SQL sinh từ migration

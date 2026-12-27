@@ -1,6 +1,6 @@
 # Timesheets · Sơ đồ dữ liệu T003
 
-Bốn bảng nền và sáu bảng bổ sung dùng khóa chính id tự tăng. users thuộc lõi. Các mã bên ngoài là tham chiếu nghiệp vụ, không tạo khóa ngoại chéo cơ sở dữ liệu. Mũi quan hệ thể hiện khóa ngoại thực ở từng bảng. ID người duyệt cho phép trống đến lúc ra quyết định.
+Bốn bảng nền và sáu bảng nghiệp vụ dùng khóa chính id tự tăng. Bảng trạng thái nguồn dùng company_ref làm khóa chính. users thuộc lõi. Các mã bên ngoài là tham chiếu nghiệp vụ, không tạo khóa ngoại chéo cơ sở dữ liệu. Mũi quan hệ thể hiện khóa ngoại thực ở từng bảng. ID người duyệt cho phép trống đến lúc ra quyết định.
 
 ```mermaid
 erDiagram
@@ -79,6 +79,7 @@ erDiagram
         bigint period_id FK
         int period_version
         uuid request_id
+        varchar request_fingerprint "nullable"
         datetime submitted_at
         varchar status
         int version
@@ -98,6 +99,7 @@ erDiagram
         bigint reviewer_id FK "nullable"
         datetime decided_at "nullable"
         varchar reason "nullable"
+        text planning_review "nullable"
         int version
         datetime created_at "nullable"
         datetime updated_at "nullable"
@@ -151,6 +153,10 @@ erDiagram
         datetime created_at "nullable"
         datetime updated_at "nullable"
     }
+    tsh_source_states {
+        varchar company_ref PK
+        text state
+    }
     users ||--o{ tsh_assignments : "user_id"
     users ||--o{ tsh_entries : "user_id"
     tsh_assignments ||--o{ tsh_entries : "assignment_id"
@@ -190,6 +196,9 @@ U là khóa duy nhất, I là chỉ mục tìm kiếm. Mỗi nhóm cột trong n
 | `tsh_corrections` | U(requested_by, request_id) · I(entry_id, entry_version) · I(reviewer_id, status) · I(invoice_ref) | pending → rejected hoặc approved → applied. Nếu đã lập hóa đơn thì qua reconciling trước applied. |
 | `tsh_billing_batches` | U(company_ref, request_id) · I(period_id, status) · I(created_by) · I(invoice_ref) | draft → sent → confirmed hoặc reconciling → confirmed / rejected. Giữ nguyên mã yêu cầu khi gửi lại. |
 | `tsh_billing_lines` | U(allocation_id) · U(submission_line_id, offset_minutes) · I(batch_id, status) | reserved → sent → confirmed. Khi chưa rõ phản hồi giữ reserved hoặc sent và đối soát đợt. Không gán phần đã chuyển cho hóa đơn khác. |
+| `tsh_source_states` | PK(company_ref) | Lưu ánh xạ, phiên bản, dấu vết sự kiện và lịch theo doanh nghiệp. Cập nhật trong giao dịch khi nhận sự kiện được cấp quyền. |
+
+`request_fingerprint` giúp kiểm tra gửi lại yêu cầu nộp giờ. `planning_review` lưu kết quả đối chiếu lịch, phiên bản và giải trình khi ngoài lịch. Xem [hợp đồng tích hợp](integrations.md).
 
 ## Ràng buộc giao dịch
 

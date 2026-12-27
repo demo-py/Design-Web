@@ -4,7 +4,7 @@
 
 Timesheets là phân hệ của ERP.Core giúp nhân viên ghi giờ theo dự án và công việc, quản lý kiểm tra giờ trong phạm vi được phân quyền, và chuẩn bị dữ liệu tổng hợp cho tính phí. Phân hệ hướng tới lưu lịch sử điều chỉnh và hỗ trợ AI có bước xác nhận của con người.
 
-Bản hiện tại có giao diện bảng giờ cá nhân, ghi giờ thủ công, kiểm tra trùng giờ và kỳ khóa, cùng API duyệt, điều chỉnh, báo cáo và gửi đợt tính phí. Kết nối Invoicing thật, bộ đếm, nộp bảng giờ và các chức năng AI còn cần hoàn thiện theo [đặc tả](REQUIREMENTS.md). Xem [ma trận kiểm thử](Tests/test-matrix.md) và [báo cáo tuần 1](../../markdown.md) để biết phạm vi đã kiểm chứng.
+Bản hiện tại có giao diện bảng giờ cá nhân, ghi giờ thủ công, kiểm tra trùng giờ và kỳ khóa, cùng API nộp, duyệt, điều chỉnh, báo cáo và gửi đợt tính phí. API nộp giờ đối chiếu lịch Planning đã đồng bộ. Kết nối nguồn thật, Invoicing thật, giao diện bộ đếm và các chức năng AI còn cần hoàn thiện theo [đặc tả](REQUIREMENTS.md). Xem [ma trận kiểm thử](Tests/test-matrix.md) và [báo cáo tuần 1](../../markdown.md) để biết phạm vi đã kiểm chứng.
 
 Tài liệu bàn giao gồm [T006 · giao diện](docs/t006-ui-flow.md), [T007 · hợp đồng nguồn](docs/t007-source-contract.md) và [T010 · kiểm thử](docs/t010-test-handover.md).
 
@@ -131,7 +131,7 @@ Từ mã nghiệp vụ, lấy `Modules\Timesheets\Services\InvoicingClient` qua 
 
 Chạy `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php` từ ERP.Core để kiểm thử hợp đồng bằng HTTP giả lập. Xem [hợp đồng Invoicing](docs/invoicing-contract.md) cho định dạng yêu cầu và phản hồi. Kiểm thử thật cần Invoicing đang chạy.
 
-Với T007, chạy `php Modules/Timesheets/Tests/SourceIntegrationSimulationTest.php` từ ERP.Core để kiểm tra ánh xạ và thu hồi bằng dữ liệu giả trong SQLite biệt lập. [Hồ sơ T007](../../docs/timesheets/t007-technical-review.md) ghi kết quả Docker và các giới hạn còn mở. Bộ mô phỏng chưa kết nối Employees, Project hoặc Planning thật.
+Với T007, chạy `php Modules/Timesheets/Tests/SourceBridgeTest.php` từ ERP.Core để kiểm tra cầu nối và đối chiếu Planning trong SQLite biệt lập. [Hướng dẫn tích hợp](docs/integrations.md) mô tả quyền, sự kiện và API nộp giờ. [Hồ sơ T007](../../docs/timesheets/t007-technical-review.md) ghi kết quả và các giới hạn còn mở. Cần đầu gửi từ Employees, Project và Planning để xác minh kết nối thật.
 
 - [Routes](Routes/web.php), [controllers](Http/Controllers/EntryController.php), [services](Services/) xử lý yêu cầu và nghiệp vụ.
 - [Giao diện Blade](Resources/views/) gồm trang ngày và các phần giao diện. [CSS](Resources/assets/css/timesheets.css) và [JavaScript](Resources/assets/js/timesheets.js) quản lý trình bày và xem trước thời lượng.

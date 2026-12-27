@@ -14,7 +14,7 @@ Theo [báo cáo phân công](../../markdown.md), tuần 1 tập trung bàn giao,
 | TV4 · Nguyễn Tường Văn | T009, T010, T023 | Bàn giao chính sách thời gian, ma trận kiểm thử và hướng dẫn nhãn AI-02. |
 | TV5 · Võ Hoàng Hải Yến | T014, T015, T025 | Bàn giao cấu trúc tính phí, báo cáo và rà soát chéo tài liệu AI-02. |
 
-Các tài liệu chi tiết nằm ở [T006](../../Modules/Timesheets/docs/t006-ui-flow.md), [T007](../../Modules/Timesheets/docs/t007-source-contract.md) và [T010](../../Modules/Timesheets/docs/t010-test-handover.md). T007 mới xác nhận rà soát và mô phỏng nội bộ. T010 còn kịch bản timer chờ triển khai.
+Các tài liệu chi tiết nằm ở [T006](../../Modules/Timesheets/docs/t006-ui-flow.md), [T007](../../Modules/Timesheets/docs/t007-source-contract.md) và [T010](../../Modules/Timesheets/docs/t010-test-handover.md). T007 có cầu nối Timesheets đạt 22/22 với dữ liệu thử. Kết nối nguồn thật còn chờ. T010 còn kịch bản timer chờ triển khai.
 
 ## Tuần 2 · 9 mã chuyển tiếp
 
@@ -24,7 +24,7 @@ Các tài liệu chi tiết nằm ở [T006](../../Modules/Timesheets/docs/t006-
 | TV4 | T016–T020 | Xác minh quyền nguồn AI-01, hoàn thiện manifest, gán nhãn, kiểm kê, chia tập và đề cương. |
 | TV5 | T021, T022, T024 | Xác minh quyền nguồn AI-02, hoàn thiện đề cương, gán nhãn, kiểm kê và chia tập. |
 
-TV2 hỗ trợ TV4 rà nguồn và quyền phân công. TV3 hỗ trợ TV5 rà căn cứ mô tả và trường hợp thiếu nguồn. TV4 và TV5 rà soát chéo. Ghi rõ người rà soát, ngày, phiên bản và nhận xét đã xử lý.
+TV2 theo dõi xác nhận hợp đồng, đầu gửi và kiểm thử kết nối thật với Employees, Project, Planning. TV2 hỗ trợ TV4 rà nguồn và quyền phân công. TV3 hỗ trợ TV5 rà căn cứ mô tả và trường hợp thiếu nguồn. TV4 và TV5 rà soát chéo. Ghi rõ người rà soát, ngày, phiên bản và nhận xét đã xử lý.
 
 ## Điều kiện kiểm tra dữ liệu
 

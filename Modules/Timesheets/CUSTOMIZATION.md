@@ -13,11 +13,15 @@
 | Nhắc việc | Lấy ngày cuối tuần (Chủ nhật) làm mốc. Nhắc nhân viên chưa nộp sau 1 ngày, nhắc người còn dòng chờ duyệt sau 3 ngày, tính theo ngày lịch. | Kỳ trên nhắc nộp thứ Hai 28/12, nhắc duyệt thứ Tư 30/12. Chống gửi lặp theo kỳ, người, loại nhắc. Chưa triển khai tác vụ gửi. |
 | Duyệt | Phương án kỹ thuật một cấp theo dự án. Quản lý không tự duyệt. Kiểm tra quyền tại thời điểm ra quyết định, khóa dòng và so phiên bản. | Chờ chủ nghiệp vụ xác nhận số cấp, người khóa/mở kỳ, xử lý ngoài lịch và điều chỉnh sau hóa đơn. |
 
+## Đối chiếu Planning khi nộp giờ
+
+API nộp giờ kiểm tra phân công và lịch đã đồng bộ theo doanh nghiệp. Lịch thiếu phạm vi hoặc sai múi giờ giữ chờ. Giờ ngoài lịch cần giải trình. Khi duyệt, hệ thống kiểm tra lại quyền quản lý và phiên bản lịch. Lịch thay đổi cần đối soát. Cầu nối hiện được thử với sự kiện cách ly. Chủ nguồn cần xác nhận hợp đồng và cung cấp đầu gửi thật theo [hướng dẫn tích hợp](docs/integrations.md).
+
 ## Phạm vi thay đổi và bàn giao
 
 - TV1 quản lý [ERD](docs/erd.md), quyền và kỳ. TV2 phụ trách timer, nhập giờ và [bộ thử](Tests/test-matrix.md). TV3 phụ trách [tích hợp](docs/integrations.md), [điều chỉnh](docs/corrections.md) và [báo cáo](docs/report-sample.md). TV4–TV5 theo [hướng dẫn kiểm kê AI](AI/README.md).
 - TSH-MF-03 bổ sung POST `/modules/timesheets/submission-lines/{line}/approve`, tên `modules.timesheets.approve`. Yêu cầu phiên đăng nhập, CSRF, module bật, quyền truy cập và quyền quản lý đúng doanh nghiệp/dự án. Chỉ nhận `version` của dòng nộp. Trả JSON 200, chưa đăng nhập 401, thiếu quyền 403, không có dòng 404, xung đột 409, dữ liệu sai 422. Không có màn hình duyệt hoặc gửi thông báo ở giai đoạn này.
-- Sáu migration thêm bảng, không xóa dữ liệu cũ. Phục hồi theo thứ tự ngược trên môi trường thử. Trước khi nâng cấp dữ liệu thật cần sao lưu, kiểm tra kỳ cũ không đủ bảy ngày, dòng trùng và tổng vượt 720 phút. Không tự chia lại kỳ hoặc sửa hóa đơn. Không bổ sung secret, queue hay API bên ngoài.
+- Module có 10 tệp migration tạo 11 bảng. Các migration mới bổ sung trạng thái nguồn và đối chiếu Planning. Phục hồi theo thứ tự ngược trên môi trường thử. Trước khi nâng cấp dữ liệu thật cần sao lưu, kiểm tra kỳ cũ không đủ bảy ngày, dòng trùng và tổng vượt 720 phút. Không tự chia lại kỳ hoặc sửa hóa đơn. Không bổ sung secret, queue hay API bên ngoài.
 
 ## 12 quy tắc nghiệp vụ cốt lõi
 

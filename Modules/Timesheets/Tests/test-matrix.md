@@ -2,7 +2,7 @@
 
 Số lượng migration hiện tại là 10 tệp và 11 bảng Timesheets. [SourceBridgeTest.php](SourceBridgeTest.php) kiểm tra lưu trạng thái nguồn, gửi lặp, từ chối sai nguồn, thu hồi phân công và đối chiếu Planning khi nộp, duyệt giờ.
 
-Từ thư mục ERP.Core thử đã nạp module và Composer, chạy `php Modules/Timesheets/Tests/verify.php` và `php Modules/Timesheets/Tests/approval-access.php`. Mặc định mỗi lệnh dùng SQLite trong bộ nhớ, bật khóa ngoại, chạy migration lõi và 9 migration Timesheets rồi gỡ 11 bảng theo thứ tự ngược. Không cần seed trước. `fixtures/week.php` tạo NV01 có A/P1 và B/P2, NV02 có C/P2, công ty C1. Tuần 21–27/12/2026 mở, tuần trước khóa. Dữ liệu hoàn toàn dành cho kiểm thử phần mềm, cấm đưa vào AI.
+Từ thư mục ERP.Core thử đã nạp module và Composer, chạy `php Modules/Timesheets/Tests/verify.php` và `php Modules/Timesheets/Tests/approval-access.php`. Mặc định mỗi lệnh dùng SQLite trong bộ nhớ, bật khóa ngoại, chạy migration lõi và 10 migration Timesheets rồi gỡ 11 bảng theo thứ tự ngược. Không cần seed trước. `fixtures/week.php` tạo NV01 có A/P1 và B/P2, NV02 có C/P2, công ty C1. Tuần 21–27/12/2026 mở, tuần trước khóa. Dữ liệu hoàn toàn dành cho kiểm thử phần mềm, cấm đưa vào AI.
 
 | Nhóm | Dữ kiện hoặc thao tác | Kết quả mong đợi |
 |---|---|---|
