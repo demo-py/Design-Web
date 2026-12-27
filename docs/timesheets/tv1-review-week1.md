@@ -24,7 +24,7 @@ Phạm vi đối chiếu gồm TSH-MF-01, TSH-MF-03, TSH-MF-05 và TSH-RQ-CORE-0
 | Project | Phân công, phiên bản và quyền quản lý được mô tả. | Khóa nguồn ổn định, quyền theo thời hạn và sự kiện thật. |
 | Planning | Có đề xuất so lịch công bố theo múi giờ và ca qua ngày. | Nguồn lịch, nghỉ phép và cách xử lý ngoài lịch. |
 
-Công cụ hợp đồng chạy ngoại tuyến. Chưa xác minh tích hợp với ba chủ nguồn. TV2 thu thập phiên bản hợp đồng, người xác nhận, ngày và bằng chứng.
+Công cụ hợp đồng chạy ngoại tuyến và bộ mô phỏng Laravel đạt 26/26 trên ba hệ DB. TV2 đã xác nhận theo thông tin nhóm, TV1 chốt hoàn thành rà soát T007 tuần 1. Tích hợp với ba chủ nguồn còn chờ phiên bản hợp đồng, người xác nhận, ngày và bằng chứng kiểm thử thật.
 
 ## T011–T015
 

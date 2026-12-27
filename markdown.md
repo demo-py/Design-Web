@@ -20,7 +20,7 @@ Xem [kết quả rà soát nội bộ mới](docs/timesheets/tv1-review-week1.md
 | Ngô Kha Tuấn Tú | T004 | TSH-RQ-CORE-01 / TSH-RQ-CORE-02 / TSH-RQ-CORE-03 / TSH-RQ-CORE-04 / TSH-RQ-CORE-05 | Tuần 1 · Ngày 4 | 100% | Hoàn thành | [Migration](Modules/Timesheets/Database/Migrations), [kiểm thử quyền](Modules/Timesheets/Tests/approval-access.php) |
 | Ngô Kha Tuấn Tú | T005 | TSH-RQ-CORE-01 / TSH-RQ-CORE-02 / TSH-RQ-CORE-03 / TSH-RQ-CORE-04 / TSH-RQ-CORE-05 / TSH-AI-01-RQ-04 / TSH-AI-01-RQ-08 / TSH-AI-02-RQ-04 / TSH-AI-02-RQ-08 | Tuần 1 · Ngày 5 | 0% | Chờ rà soát | [Hồ sơ T005](docs/timesheets/T005-decisions.md), đã đồng ý 8 lựa chọn nội bộ; còn chờ xác nhận nguồn và G0 |
 | Huỳnh Lục Hoài Bảo | T006 | TSH-MF-01 / TSH-RQ-CORE-01 | Tuần 1 · Ngày 1 | 100% | Hoàn thành | [Giao diện](Modules/Timesheets/Resources/views/day.blade.php), timer còn ở mức thiết kế |
-| Huỳnh Lục Hoài Bảo | T007 | TSH-MF-01 / TSH-MF-03 / TSH-MF-05 / TSH-RQ-CORE-01 / TSH-RQ-CORE-03 / TSH-RQ-CORE-05 | Tuần 1 · Ngày 2 | 0% | Chờ rà soát | [Rà soát và mô phỏng kỹ thuật](docs/timesheets/t007-technical-review.md) đạt 26/26 trên ba hệ DB; còn chờ chủ Employees, Project và Planning xác nhận |
+| Huỳnh Lục Hoài Bảo | T007 | TSH-MF-01 / TSH-MF-03 / TSH-MF-05 / TSH-RQ-CORE-01 / TSH-RQ-CORE-03 / TSH-RQ-CORE-05 | Tuần 1 · Ngày 2 | 100% | Hoàn thành rà soát tuần 1 | [Rà soát và mô phỏng kỹ thuật](docs/timesheets/t007-technical-review.md) đạt 26/26 trên ba hệ DB; TV2 đã xác nhận theo thông tin nhóm. Xác nhận của Employees, Project và Planning và kết nối thật còn theo dõi riêng |
 | Huỳnh Lục Hoài Bảo | T008 | TSH-MF-01 / TSH-RQ-CORE-01 | Tuần 1 · Ngày 3 | 100% | Hoàn thành | [Xử lý dòng giờ](Modules/Timesheets/Services/DraftEntries.php) |
 | Huỳnh Lục Hoài Bảo | T009 | TSH-MF-02 / TSH-RQ-CORE-02 | Tuần 1 · Ngày 4 | 100% | Hoàn thành | [Chính sách thời gian](Modules/Timesheets/Services/TimePolicy.php), [migration timer](Modules/Timesheets/Database/Migrations/2026_12_23_000002_create_tsh_timer_runs.php) |
 | Huỳnh Lục Hoài Bảo | T010 | TSH-AC-01 / TSH-AC-02 | Tuần 1 · Ngày 5 | 100% | Hoàn thành | [Dữ liệu thử](Modules/Timesheets/Tests/fixtures/week.php), TV1 còn cần xác nhận bàn giao |
@@ -44,13 +44,13 @@ Xem [kết quả rà soát nội bộ mới](docs/timesheets/tv1-review-week1.md
 
 | Thành viên | Tiến độ trung bình | Việc còn lại |
 | --- | ---: | --- |
-| Ngô Kha Tuấn Tú | 80% · 4/5 | T005 | TSH-RQ-CORE-01 / TSH-RQ-CORE-02 / TSH-RQ-CORE-03 / TSH-RQ-CORE-04 / TSH-RQ-CORE-05 / TSH-AI-01-RQ-04 / TSH-AI-01-RQ-08 / TSH-AI-02-RQ-04 / TSH-AI-02-RQ-08 |
-| Huỳnh Lục Hoài Bảo | 80% · 4/5 | T007 | TSH-MF-01 / TSH-MF-03 / TSH-MF-05 / TSH-RQ-CORE-01 / TSH-RQ-CORE-03 / TSH-RQ-CORE-05 |
+| Ngô Kha Tuấn Tú | 80% · 4/5 | T005 · TSH-RQ-CORE-01 / TSH-RQ-CORE-02 / TSH-RQ-CORE-03 / TSH-RQ-CORE-04 / TSH-RQ-CORE-05 / TSH-AI-01-RQ-04 / TSH-AI-01-RQ-08 / TSH-AI-02-RQ-04 / TSH-AI-02-RQ-08 |
+| Huỳnh Lục Hoài Bảo | 100% · 5/5 | Đã hoàn thành rà soát tuần 1; tích hợp thật T007 còn theo dõi riêng |
 | Phan Trần Vi Vi | 100% · 5/5 | Đã hoàn thành nhiệm vụ tuần 1 |
 | Nguyễn Tường Văn | 0% · 0/5 | T016–T020 |
 | Võ Hoàng Hải Yến | 40% · 2/5 | T021, T022, T024 |
 
-**Cả nhóm** — 15/25 đầu việc có sản phẩm bàn giao (60%).
+**Cả nhóm** — 16/25 đầu việc có sản phẩm bàn giao (64%).
 
 Tính trung bình cộng phần trăm các nhiệm vụ của mỗi thành viên khi các nhiệm vụ có trọng số bằng nhau. Nếu nhóm dùng trọng số khác nhau, thống nhất trọng số trước khi tổng hợp.
 

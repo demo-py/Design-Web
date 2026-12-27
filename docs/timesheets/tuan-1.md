@@ -2,6 +2,8 @@
 
 Phần bên dưới lưu mốc tiến độ ban đầu. Xem [báo cáo rà soát mới](tv1-review-week1.md) và [bảng thành viên](../../markdown.md) để đối chiếu mã chính thức của thầy, kết quả TV3 và các xác nhận còn thiếu.
 
+Nhóm đã chốt T007 hoàn thành phạm vi rà soát kỹ thuật tuần 1 theo xác nhận của TV2. Việc xác nhận với Employees, Project, Planning và tích hợp thật được theo dõi riêng trong [hồ sơ T007](t007-technical-review.md).
+
 Cập nhật 27/12/2026 theo thông tin nhóm. T025 đã được người dùng xác nhận Vi Vi rà soát chéo, xem [biên bản](../../Modules/Timesheets/docs/tv3-ai02-cross-review.md). T012 hoàn thành hợp đồng tuần 1 theo xác nhận của người dùng, có API gửi đợt và kiểm thử giả lập. Kết nối Invoicing thật còn chờ tích hợp. Bảng mốc ban đầu bên dưới được giữ để theo dõi lịch sử.
 
 Người dùng đã đồng ý T011 và sửa mục 2 để thời lượng hiệu lực sau điều chỉnh phải lớn hơn 0. Xem [quy tắc điều chỉnh](../../Modules/Timesheets/docs/corrections.md) và [bảng tiến độ](../../markdown.md) để theo dõi mốc mới.

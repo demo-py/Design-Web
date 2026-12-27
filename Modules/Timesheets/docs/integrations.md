@@ -109,4 +109,4 @@ Các ca trên là tiêu chí bàn giao cho tích hợp thật. Bộ thử Timesh
 | Project | Khóa phân công, phiên bản, quyền quản lý và thu hồi | Chờ xác nhận |
 | Planning | Lịch công bố, múi giờ, nghỉ và ngoại lệ ngoài lịch | Chờ xác nhận |
 
-TV2 gửi bảng này cho chủ nguồn, thu thập phiên bản hợp đồng, người xác nhận, ngày và liên kết bằng chứng cho từng ca. TV1 dùng kết quả để chốt T005/G0. T007 chỉ chuyển sang đạt khi có xác nhận thực tế của cả ba nguồn. T012 về Invoicing do TV3 phụ trách và vẫn theo dõi riêng.
+TV2 đã xác nhận rà soát kỹ thuật T007 theo thông tin nhóm. TV1 chốt phạm vi rà soát tuần 1. Việc thu thập phiên bản hợp đồng, người xác nhận, ngày và bằng chứng từ ba chủ nguồn cùng kiểm thử kết nối thật được theo dõi riêng trước khi bật đồng bộ. Kết quả này chưa xác nhận T005/G0. T012 về Invoicing do TV3 phụ trách và vẫn theo dõi riêng.
