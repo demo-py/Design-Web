@@ -19,7 +19,7 @@ Các luồng trên là phạm vi đặc tả. Xem [đặc tả Timesheets](Modul
 
 ## Trạng thái tuần 1
 
-Theo [báo cáo thành viên](markdown.md), 16/25 đầu việc đã được ghi nhận hoàn thành ở phạm vi tuần 1. Bản thử đã có luồng ghi giờ và kiểm tra quyền duyệt. Xem [kế hoạch hỗ trợ](docs/timesheets/ke-hoach-ho-tro-tuan-1.md) để biết phần còn thiếu và cách phối hợp.
+Theo [báo cáo thành viên](markdown.md), 16/25 sản phẩm đã được ghi nhận cho phạm vi tuần 1. Phân công tiếp nhận cho 5 thành viên cần xác nhận bàn giao trước khi tính 100% cá nhân. Chín mã còn mở chuyển sang tuần 2. Bản thử đã có luồng ghi giờ và kiểm tra quyền duyệt. Xem [kế hoạch hỗ trợ](docs/timesheets/ke-hoach-ho-tro-tuan-1.md) để biết phần còn thiếu và cách phối hợp.
 
 ## Người dùng và phân quyền
 
@@ -42,6 +42,10 @@ python -B -m unittest discover -s Modules/Timesheets/Tests -p test_prepare.py
 - [Khai báo tùy chỉnh](Modules/Timesheets/CUSTOMIZATION.md) · quy tắc nghiệp vụ và phạm vi thay đổi.
 - [Sơ đồ dữ liệu](Modules/Timesheets/docs/erd.md) · các bảng và quan hệ.
 - [Tích hợp](Modules/Timesheets/docs/integrations.md) · hợp đồng với các phân hệ liên quan.
+- [T006](Modules/Timesheets/docs/t006-ui-flow.md) · giao diện và luồng ghi giờ.
+- [T007](Modules/Timesheets/docs/t007-source-contract.md) · hợp đồng nguồn và giới hạn mô phỏng.
+- [T010](Modules/Timesheets/docs/t010-test-handover.md) · ma trận kiểm thử và bàn giao.
+- [Kế hoạch hỗ trợ](docs/timesheets/ke-hoach-ho-tro-tuan-1.md) · phạm vi tuần 1 và việc chuyển tiếp tuần 2.
 - [Rà soát nội bộ TV1](docs/timesheets/tv1-review-week1.md) · [Hồ sơ T005](docs/timesheets/T005-decisions.md).
 - [Tiến độ tuần 1](docs/timesheets/tuan-1.md) · [Báo cáo thành viên](markdown.md).
 - [Hướng dẫn dữ liệu AI](Modules/Timesheets/AI/README.md) · [Đề cương thực nghiệm](Modules/Timesheets/experiment_protocol.md) · [Chuẩn AI của giảng viên](https://github.com/ChienNguyensrdn/project-php-hk1-2026/blob/1cc701cd7e665cac809556e568fd24106a5cdff3/AI_REQUIREMENTS_STANDARD.md).
@@ -93,6 +97,9 @@ Design-Web/
 │       │   ├── integrations.md                                                       # Hợp đồng tích hợp với phân hệ khác
 │       │   ├── invoicing-contract.md                                                 # Hợp đồng bàn giao đề xuất với Invoicing
 │       │   ├── report-sample.md                                                      # Mẫu báo cáo giờ và tính phí
+│       │   ├── t006-ui-flow.md                                                        # Luồng giao diện và phạm vi T006
+│       │   ├── t007-source-contract.md                                                # Hợp đồng nguồn và bằng chứng T007
+│       │   ├── t010-test-handover.md                                                  # Ca thử và bàn giao T010
 │       │   ├── t011-t012-review.md                                                    # Rà soát điều chỉnh và hợp đồng Invoicing
 │       │   ├── tv3-ai02-cross-review.md                                               # Kết quả rà soát chéo AI-02 của TV3
 │       │   └── tv3-week1-handover.md                                                 # Bàn giao T011–T015 của TV3

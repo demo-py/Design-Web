@@ -4,7 +4,9 @@
 
 Timesheets là phân hệ của ERP.Core giúp nhân viên ghi giờ theo dự án và công việc, quản lý kiểm tra giờ trong phạm vi được phân quyền, và chuẩn bị dữ liệu tổng hợp cho tính phí. Phân hệ hướng tới lưu lịch sử điều chỉnh và hỗ trợ AI có bước xác nhận của con người.
 
-Bản hiện tại có giao diện bảng giờ cá nhân, ghi giờ thủ công, kiểm tra trùng giờ và kỳ khóa, cùng kiểm tra quyền duyệt dòng giờ. Các luồng bộ đếm, nộp bảng giờ, điều chỉnh, bàn giao tính phí và AI vẫn cần triển khai hoặc tích hợp theo [đặc tả](REQUIREMENTS.md). Xem [ma trận kiểm thử](Tests/test-matrix.md) và [tiến độ tuần 1](../../docs/timesheets/tuan-1.md) để biết phạm vi đã kiểm chứng.
+Bản hiện tại có giao diện bảng giờ cá nhân, ghi giờ thủ công, kiểm tra trùng giờ và kỳ khóa, cùng API duyệt, điều chỉnh, báo cáo và gửi đợt tính phí. Kết nối Invoicing thật, bộ đếm, nộp bảng giờ và các chức năng AI còn cần hoàn thiện theo [đặc tả](REQUIREMENTS.md). Xem [ma trận kiểm thử](Tests/test-matrix.md) và [báo cáo tuần 1](../../markdown.md) để biết phạm vi đã kiểm chứng.
+
+Tài liệu bàn giao gồm [T006 · giao diện](docs/t006-ui-flow.md), [T007 · hợp đồng nguồn](docs/t007-source-contract.md) và [T010 · kiểm thử](docs/t010-test-handover.md).
 
 ## 2. Yêu cầu và phụ thuộc
 
