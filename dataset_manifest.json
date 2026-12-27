@@ -1,0 +1,100 @@
+{
+  "manifest_version": "0.1",
+  "task_id": "TSH-AI-02",
+  "status": "draft",
+  "approval": {
+    "g0": "approved",
+    "g1": "pending",
+    "reviewer": "Leader & TV3 - Phan Trần Vi Vi (rà soát chéo)",
+    "decision_ref": "", 
+    "date": "2026-12-27"
+  },
+  "third_party_api_allowed": false,
+  "training_authorized": false,
+  "source": {
+    "owner": "Nhóm TSH-AI-02 (TV5 - Võ Hoàng Hải Yến quản lý)",
+    "source_ref": "TweetSumm (1.099 hội thoại, 11.179 tweet) + twcs.csv (Kaggle: thoughtvector/customer-support-on-twitter); đã tạo queue.csv (650 hội thoại ứng viên, SHA-256: 903A3138061B7290EA7FE5022F5A251FE010155051021EF0EA39F7A7ACF49B75); twcs.csv SHA-256: CD297FCFA1BF6F99938BE242E8E578980BC6D1B96ADC8691ABEC9A39175B03C0",
+    "license_or_consent_ref": "TweetSumm: CDLA-Sharing 1.0; twcs.csv: CC BY-NC-SA 4.0 (Kaggle, phi thương mại); LICENSE gửi kèm: CC0 1.0 (đã được chốt tại G0)",
+    "access_scope": "Kho nội bộ ngoài Git: D:\\HK5 2026-2027\\Lập trình web\\DuLieu_AI02\\",
+    "collected_at": "2026-12-27T00:00:00+07:00",
+    "period_start": null,
+    "period_end": null,
+    "timezone": "+07:00",
+    "retention_policy_ref": "Không commit dữ liệu thô, danh sách ID hay file phân xử lên Git",
+    "deidentification_review_ref": "Chờ rà soát ẩn danh thủ công từng dòng ở G1 (redaction_checked: true)",
+    "shared_dataset_refs": []
+  },
+  "dataset": {
+    "version": null,
+    "unit": "reviewed_note_comment_pair",
+    "schema_version": "draft-0.2",
+    "schema": {
+      "input_id": "string",
+      "group_id": "string",
+      "as_of": "datetime",
+      "entry_ref": "string",
+      "source_refs": "string[]",
+      "source_status": "ok|missing|conflicting",
+      "claim_spans": "array of {claim_id,source_ref,start,end}",
+      "decision": "answer|warn|abstain|unknown",
+      "comment_ref": "string|null",
+      "required_claim_ids": "string[]",
+      "redaction_checked": "boolean",
+      "review_ref": "string"
+    },
+    "cutoff_rule": "as_of_request",
+    "label_horizon": null,
+    "sha256": null,
+    "raw_count": null,
+    "clean_count": null,
+    "excluded_count": null,
+    "exclusions_by_reason": {},
+    "label_distribution": {},
+    "slice_counts": {}
+  },
+  "requirements": {
+    "min_reviewed_pairs": 500,
+    "min_test_inputs": 100,
+    "min_missing_or_conflicting_source_fraction_of_test": 0.2
+  },
+  "observed": {
+    "reviewed_pairs": null,
+    "test_inputs": null,
+    "missing_or_conflicting_test_inputs": null,
+    "missing_or_conflicting_source_fraction_of_test": null
+  },
+  "split": {
+    "status": "proposed",
+    "strategy": "group_by_original_record_and_variants",
+    "unit": "input_id",
+    "target_fractions": {
+      "train": 0.65,
+      "validation": 0.15,
+      "test": 0.2
+    },
+    "train": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "validation": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "test": {
+      "count": null,
+      "ids_ref": null,
+      "ids_sha256": null
+    },
+    "leakage_audit_ref": null
+  },
+  "annotation": {
+    "guide": "labeling_guide.md",
+    "min_independent_double_review_fraction": 0.2,
+    "double_review_fraction": null,
+    "agreement": null,
+    "adjudication_ref": null,
+    "test_validation_ref": null
+  }
+}
