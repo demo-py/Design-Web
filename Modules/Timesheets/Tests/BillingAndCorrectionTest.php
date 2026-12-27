@@ -1,85 +1,68 @@
 <?php
-
-namespace Modules\Timesheets\Tests;
-
-use Illuminate\Foundation\Testing\RefreshDatabase;
+// Isolated SQLite integration checks. Run from ERP.Core with the Timesheets module installed.
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Modules\Timesheets\Services\BillingReconciliationService;
-use Tests\TestCase;
+use Modules\Timesheets\Services\DraftEntries;
+use Spatie\Permission\Models\Permission;
 
-class BillingAndCorrectionTest extends TestCase
-{
-    use RefreshDatabase;
+require __DIR__.'/bootstrap.php';
 
-    /**
-     * Ca nghiệm thu AC-04 (INV8): Xin sửa 480 phút (8h) đã lập hóa đơn xuống 360 phút (6h)
-     */
-    public function test_ac04_correction_on_invoiced_entry_preserves_original_and_reconciles(): void
-    {
-        $service = new BillingReconciliationService();
-
-        DB::table('tsh_submission_lines')->insert([
-            'company_id' => 1, 'project_id' => 10, 'period_id' => 1, 'user_id' => 101,
-            'entry_id' => 5001, 'work_date' => '2026-12-22', 'approved_minutes' => 480,
-            'is_billable' => true, 'status' => 'locked', 'version' => 1,
-        ]);
-
-        DB::table('tsh_billing_lines')->insert([
-            'company_id' => 1, 'project_id' => 10, 'period_id' => 1,
-            'allocation_id' => 'ALLOC-08', 'request_id' => 'REQ-INV8',
-            'entry_id' => 5001, 'entry_version' => 1, 'billable_minutes' => 480,
-            'unit_rate' => 100000, 'rate_version' => 'v1', 'amount' => 800000,
-            'status' => 'confirmed', 'invoice_ref' => 'INV8',
-        ]);
-
-        // Tạo phiếu giảm -120 phút
-        $correction = $service->requestCorrection(
-            1, 5001, 1, 101, -120, 'Giảm do trùng thời gian', 'REQ-CORR-01'
-        );
-        $this->assertEquals('INV8', $correction['invoice_ref']);
-        $this->assertEquals(360, $correction['new_minutes']);
-
-        // Quản lý duyệt -> chuyển reconciling chờ chứng từ bù trừ
-        $approved = $service->approveCorrection($correction['id'], 202, 1);
-        $this->assertEquals('reconciling', $approved['status']);
-
-        // Giờ gốc trên tsh_submission_lines vẫn giữ nguyên 480 phút
-        $original = DB::table('tsh_submission_lines')->where('entry_id', 5001)->first();
-        $this->assertEquals(480, $original->approved_minutes);
-    }
-
-    /**
-     * Ca nghiệm thu AC-05: Chuyển 2 giờ (120p) tính phí, giữ 1 giờ (60p) nội bộ, gửi lại không tăng giờ
-     */
-    public function test_ac05_handoff_excludes_internal_hours_and_enforces_idempotency(): void
-    {
-        $service = new BillingReconciliationService();
-
-        DB::table('tsh_submission_lines')->insert([
-            [
-                'company_id' => 1, 'project_id' => 10, 'period_id' => 1, 'user_id' => 101,
-                'entry_id' => 6001, 'work_date' => '2026-12-23', 'approved_minutes' => 120,
-                'is_billable' => true, 'status' => 'approved', 'version' => 1,
-                'approved_external_comment' => 'Kiểm thử giỏ hàng.', 'ai_comment_approved_by' => 202,
-            ],
-            [
-                'company_id' => 1, 'project_id' => 10, 'period_id' => 1, 'user_id' => 101,
-                'entry_id' => 6002, 'work_date' => '2026-12-23', 'approved_minutes' => 60,
-                'is_billable' => false, 'status' => 'approved', 'version' => 1,
-                'approved_external_comment' => null, 'ai_comment_approved_by' => null,
-            ],
-        ]);
-
-        $rates = [10 => ['rate' => 120000, 'version' => 'v1']];
-
-        // Gửi lần 1
-        $res1 = $service->handoffBillableHours('REQ-HANDOFF-01', 'ALLOC-01', 1, 10, 1, [6001, 6002], $rates);
-        $this->assertEquals(120, $res1['total_minutes']); // Chỉ chuyển 120p tính phí, bỏ 60p nội bộ
-        $this->assertEquals('pending_confirmation', $res1['status']); // Giữ chờ đối soát
-
-        // Gửi lặp lần 2 cùng request_id -> không tăng số giờ
-        $res2 = $service->handoffBillableHours('REQ-HANDOFF-01', 'ALLOC-01', 1, 10, 1, [6001, 6002], $rates);
-        $this->assertTrue($res2['idempotent_hit']);
-        $this->assertEquals(120, $res2['total_minutes']);
-    }
+$reviewer = $other;
+foreach (['approve', 'export', 'report', 'reconcile'] as $action) {
+    $reviewer->givePermissionTo(Permission::findOrCreate("$action Timesheets C1/P1", 'web'));
 }
+$batch = DB::table('tsh_submissions')->insertGetId([
+    'user_id' => $owner->id, 'period_id' => $period, 'period_version' => 1,
+    'request_id' => (string) Str::uuid(), 'submitted_at' => now(), 'status' => 'approved',
+]);
+$entries = [];
+foreach ([['09:00', '11:00', true], ['11:00', '12:00', false]] as [$start, $end, $billable]) {
+    $uuid = (string) Str::uuid();
+    app(DraftEntries::class)->create($owner->id, [
+        'assignment_id' => 1, 'assignment_version' => 1, 'day' => '2026-12-23',
+        'start' => $start, 'end' => $end, 'billable' => $billable,
+        'description' => 'Fixture', 'request_id' => $uuid,
+    ]);
+    $id = DB::table('tsh_entries')->where('request_id', $uuid)->value('id');
+    DB::table('tsh_entries')->where('id', $id)->update(['status' => 'approved', 'version' => 3]);
+    $entries[] = $id;
+    DB::table('tsh_submission_lines')->insert([
+        'submission_id' => $batch, 'entry_id' => $id, 'entry_version' => 2,
+        'company_ref' => 'C1', 'project_ref' => 'P1', 'minutes' => $billable ? 120 : 60,
+        'billable' => $billable, 'status' => 'approved',
+    ]);
+}
+$service = new BillingReconciliationService();
+$contract = ['ref' => 'H1', 'version' => 'v1', 'rate' => 120000, 'currency' => 'VND'];
+$request = (string) Str::uuid();
+try {
+    $service->handoffBillableHours($request, 'C1', 'P1', $period, $owner->id, $entries, $contract);
+    check(false, 'unauthorized export blocked');
+} catch (RuntimeException $e) {
+    check(str_contains($e->getMessage(), '403'), 'unauthorized export blocked');
+}
+$handoff = $service->handoffBillableHours($request, 'C1', 'P1', $period, $reviewer->id, $entries, $contract);
+check($handoff['total_minutes'] === 120, 'T014 excludes internal time');
+$retry = $service->handoffBillableHours($request, 'C1', 'P1', $period, $reviewer->id, $entries, $contract);
+check($retry['idempotent_hit'] && $retry['batch_id'] === $handoff['batch_id'], 'T014 retry does not duplicate');
+try {
+    $service->handoffBillableHours($request, 'C1', 'P1', $period, $reviewer->id, $entries, array_merge($contract, ['rate' => 1]));
+    check(false, 'changed payload rejected');
+} catch (RuntimeException $e) {
+    check(str_contains($e->getMessage(), '409'), 'changed payload rejected');
+}
+$service->confirmBatch('C1', 'P1', $handoff['batch_id'], $reviewer->id, 'INV8');
+$correction = $service->requestCorrection('C1', $entries[0], 3, $owner->id, -30, 'Trùng giờ', (string) Str::uuid());
+$approved = $service->approveCorrection('C1', $correction['id'], $reviewer->id, 1);
+check($approved['status'] === 'reconciling' && $approved['invoice_ref'] === 'INV8', 'T013 invoice correction waits for reconciliation');
+check((int) DB::table('tsh_submission_lines')->where('entry_id', $entries[0])->value('minutes') === 120, 'original snapshot unchanged');
+$internalCorrection = $service->requestCorrection('C1', $entries[1], 3, $owner->id, -30, 'Sai thời lượng', (string) Str::uuid());
+$internalApproved = $service->approveCorrection('C1', $internalCorrection['id'], $reviewer->id, 1);
+check($internalApproved['status'] === 'applied', 'T013 applies unbilled correction');
+$summary = $service->buildPeriodReportSummary('C1', 'P1', $period, $reviewer->id);
+check($summary['approved_minutes'] === 150 && $summary['internal_approved_minutes'] === 30
+    && $summary['billable_approved_minutes'] === 120 && $summary['transferred_minutes'] === 120,
+    'T015 reports effective and transferred minutes separately');
+rollbackModule();
+echo "$checks checks passed.\n";

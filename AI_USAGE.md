@@ -32,4 +32,6 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 ## Ghi nhận lần sử dụng tiếp theo
 
+| TSH · Rà soát TV3 | AI hỗ trợ sửa truy vấn điều chỉnh, bàn giao và báo cáo theo schema hiện tại. | Docker PHP và SQLite đạt 51/51, 19/19 và 11/11 kiểm tra. Chưa xác minh API Invoicing thật hoặc MySQL, PostgreSQL cho phần TV3 mới. |
+
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

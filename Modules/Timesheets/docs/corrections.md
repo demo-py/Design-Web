@@ -12,9 +12,9 @@ TV3 đề xuất quy trình TSH-MF-04, TV1 kiểm tra. Trạng thái chờ xác 
 
 Hóa đơn INV8 có 480 phút. Đề nghị giảm còn 360 phút do trùng thời gian, tạo phiếu −120 phút. Duyệt khi INV8 đã phát hành thì số gốc vẫn là 480. Sau xác nhận chứng từ bù, số hiệu lực là 360. Gửi lại cùng yêu cầu vẫn là 360. Dùng phiên bản cũ bị chặn. Chưa xác nhận chính sách phát hành chứng từ bù nên chỉ mô phỏng trong kiểm thử.
 
-## Quyết định chốt G0 & Quy tắc đối soát Invoicing (T011)
+## Đề xuất G0 và quy tắc đối soát Invoicing (T011)
 
-- **Ngày chốt:** 26/12/2026 | **Người đề xuất:** TV3 | **Người rà soát:** TV1
+- **Ngày đề xuất:** 26/12/2026 | **Người đề xuất:** TV3 | **Rà soát:** Chờ TV1 xác nhận
 - **Nguồn đơn giá & Phiên bản áp dụng:** Đơn giá lấy từ cấu hình hợp đồng theo dự án tại thời điểm lập đợt bàn giao (`allocation_id`) và lưu cố định cùng mã phiên bản giá (`rate_version`). Thiếu đơn giá thì chặn bàn giao và giữ ở hàng chờ.
 - **Vòng đời xử lý điều chỉnh sau hóa đơn (`INV8`):**
   1. Nhân viên tạo phiếu điều chỉnh (`pending`) trên phiên bản mới nhất của dòng giờ gốc (`480 phút`, `delta_minutes = -120`).
