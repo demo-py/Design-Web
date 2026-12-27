@@ -24,7 +24,7 @@ Xem [kết quả rà soát nội bộ mới](docs/timesheets/tv1-review-week1.md
 | Huỳnh Lục Hoài Bảo | T008 | TSH-MF-01 / TSH-RQ-CORE-01 | Tuần 1 · Ngày 3 | 100% | Hoàn thành | [Xử lý dòng giờ](Modules/Timesheets/Services/DraftEntries.php) |
 | Huỳnh Lục Hoài Bảo | T009 | TSH-MF-02 / TSH-RQ-CORE-02 | Tuần 1 · Ngày 4 | 100% | Hoàn thành | [Chính sách thời gian](Modules/Timesheets/Services/TimePolicy.php), [migration timer](Modules/Timesheets/Database/Migrations/2026_12_23_000002_create_tsh_timer_runs.php) |
 | Huỳnh Lục Hoài Bảo | T010 | TSH-AC-01 / TSH-AC-02 | Tuần 1 · Ngày 5 | 100% | Hoàn thành | [Dữ liệu thử](Modules/Timesheets/Tests/fixtures/week.php), TV1 còn cần xác nhận bàn giao |
-| Phan Trần Vi Vi | T011 | TSH-MF-04 / TSH-RQ-CORE-04 | Tuần 1 · Ngày 1 | 0% | Chờ rà soát | [Thiết kế điều chỉnh](Modules/Timesheets/docs/corrections.md), TV1 đã đối chiếu nội bộ, chờ xác nhận chứng từ bù |
+| Phan Trần Vi Vi | T011 | TSH-MF-04 / TSH-RQ-CORE-04 | Tuần 1 · Ngày 1 | 100% | Hoàn thành | [Quy tắc điều chỉnh](Modules/Timesheets/docs/corrections.md), người dùng đồng ý 8 mục và sửa mục 2; chứng từ bù thật chờ Invoicing |
 | Phan Trần Vi Vi | T012 | TSH-MF-05 / TSH-RQ-CORE-05 | Tuần 1 · Ngày 2 | 100% | Hoàn thành | [Hợp đồng Invoicing](Modules/Timesheets/docs/invoicing-contract.md), người dùng xác nhận hợp đồng; API thật chờ tích hợp |
 | Phan Trần Vi Vi | T013 | TSH-RQ-CORE-04 | Tuần 1 · Ngày 3 | 100% | Hoàn thành | [Migration](Modules/Timesheets/Database/Migrations) |
 | Phan Trần Vi Vi | T014 | TSH-RQ-CORE-05 | Tuần 1 · Ngày 4 | 100% | Hoàn thành | [Migration](Modules/Timesheets/Database/Migrations) |
@@ -46,11 +46,11 @@ Xem [kết quả rà soát nội bộ mới](docs/timesheets/tv1-review-week1.md
 | --- | ---: | --- |
 | Ngô Kha Tuấn Tú | 80% · 4/5 | T005 | TSH-RQ-CORE-01 / TSH-RQ-CORE-02 / TSH-RQ-CORE-03 / TSH-RQ-CORE-04 / TSH-RQ-CORE-05 / TSH-AI-01-RQ-04 / TSH-AI-01-RQ-08 / TSH-AI-02-RQ-04 / TSH-AI-02-RQ-08 |
 | Huỳnh Lục Hoài Bảo | 80% · 4/5 | T007 | TSH-MF-01 / TSH-MF-03 / TSH-MF-05 / TSH-RQ-CORE-01 / TSH-RQ-CORE-03 / TSH-RQ-CORE-05 |
-| Phan Trần Vi Vi | 60% · 3/5 | T011, T015 |
+| Phan Trần Vi Vi | 80% · 4/5 | T015 |
 | Nguyễn Tường Văn | 0% · 0/5 | T016–T020 |
 | Võ Hoàng Hải Yến | 40% · 2/5 | T021, T022, T024 |
 
-**Cả nhóm** — 13/25 đầu việc có sản phẩm bàn giao (52%).
+**Cả nhóm** — 14/25 đầu việc có sản phẩm bàn giao (56%).
 
 Tính trung bình cộng phần trăm các nhiệm vụ của mỗi thành viên khi các nhiệm vụ có trọng số bằng nhau. Nếu nhóm dùng trọng số khác nhau, thống nhất trọng số trước khi tổng hợp.
 

@@ -18,7 +18,7 @@ Xem [kết quả rà soát kỹ thuật AI-02 của TV5](tv3-ai02-cross-review.m
 
 `Tests/BillingAndCorrectionTest.php` kiểm tra dịch vụ và HTTP trên cơ sở dữ liệu cách ly. Chạy từ ERP.Core bằng `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php`. Lệnh `Tests/docker/test-tv3.ps1` chạy lại trên MySQL 8.4 và PostgreSQL 16 với tham số `-Framework` trỏ tới ERP.Core thử nghiệm. Không gọi hệ thống Invoicing thật.
 
-Lượt kiểm tra bản làm việc đạt 46/46 trên SQLite, MySQL và PostgreSQL. Kiểm tra HTTP Invoicing dùng phản hồi giả lập.
+Lượt kiểm tra bản làm việc đạt 51/51 trên SQLite, MySQL và PostgreSQL. Kiểm tra HTTP Invoicing dùng phản hồi giả lập. Người dùng đã đồng ý 8 quy tắc T011 và sửa mục 2 theo [quy trình](corrections.md).
 
 ## API nội bộ
 

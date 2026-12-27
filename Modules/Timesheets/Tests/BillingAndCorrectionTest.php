@@ -46,7 +46,27 @@ try {
 } catch (RuntimeException $e) {
     check(str_contains($e->getMessage(), 'giới hạn'), 'daily limit enforced');
 }
+foreach ([-120, -121] as $delta) {
+    try {
+        $service->requestCorrection('C1', $entries[0], 3, $owner->id, $delta, 'Kiểm tra giới hạn', (string) Str::uuid());
+        check(false, 'T011 zero or negative effective time blocked');
+    } catch (RuntimeException $e) {
+        check(str_contains($e->getMessage(), 'lớn hơn 0'), 'T011 zero or negative effective time blocked');
+    }
+}
 $pending = $service->requestCorrection('C1', $entries[0], 3, $owner->id, -10, 'Kiểm tra lại', (string) Str::uuid());
+$pendingSummary = $service->buildPeriodReportSummary('C1', 'P1', $period, $reviewer->id);
+check($pendingSummary['original_minutes'] === 180 && $pendingSummary['applied_correction_minutes'] === 0
+    && $pendingSummary['pending_correction_minutes'] === -10 && $pendingSummary['effective_minutes'] === 180,
+    'T011 report separates original, applied, pending and effective minutes');
+DB::table('tsh_corrections')->where('id', $pending['id'])->update(['delta_minutes' => -120]);
+try {
+    $service->approveCorrection('C1', $pending['id'], $reviewer->id, 1);
+    check(false, 'T011 approval rechecks positive effective time');
+} catch (RuntimeException $e) {
+    check(str_contains($e->getMessage(), 'lớn hơn 0'), 'T011 approval rechecks positive effective time');
+}
+DB::table('tsh_corrections')->where('id', $pending['id'])->update(['delta_minutes' => -10]);
 try {
     $service->handoffBillableHours($request, 'C1', 'P1', $period, $reviewer->id, $entries, $contract);
     check(false, 'handoff blocked while correction pending');
@@ -193,6 +213,9 @@ $summary = $service->buildPeriodReportSummary('C1', 'P1', $period, $reviewer->id
 check($summary['approved_minutes'] === 150 && $summary['internal_approved_minutes'] === 30
     && $summary['billable_approved_minutes'] === 120 && $summary['transferred_minutes'] === 120,
     'T015 reports effective and transferred minutes separately');
+check($summary['original_minutes'] === 180 && $summary['applied_correction_minutes'] === -30
+    && $summary['pending_correction_minutes'] === -30 && $summary['effective_minutes'] === 150,
+    'T011 report separates applied and reconciling corrections');
 
 function billingVisit($user, string $method, string $path, array $data = [])
 {

@@ -17,3 +17,14 @@ Nếu có giờ giữ chỗ, báo cáo hiển thị riêng số phút reserved v
 Kiểm tra 180 = 60 + 120, 120 − 90 = 30. Không cộng thêm cột đã chuyển vào tổng duyệt. Nếu tổng đã chuyển vượt giờ hiệu lực, hiển thị chênh lệch để đối soát. Mô tả phải có mã nguồn, phiên bản, người duyệt và quyền xuất. Chưa có bản duyệt thì để trống, không dùng ghi chú riêng thay thế.
 
 TV3 đã đối chiếu phép tính và API tổng hợp. Nhánh TV3 ghi TV1 và TV5 đã xác nhận mẫu ngày 27/12/2026. Cần lưu liên kết bằng chứng xác nhận, gồm quyền xuất và nguồn của mô tả khách hàng. API tổng hợp hiện không trả văn bản ghi chú hay mô tả khách hàng. Quy tắc đối soát chứng từ bù với Invoicing còn cần kiểm thử thực tế.
+
+## Tách chênh lệch T011
+
+API trả phút gốc `original_minutes`, chênh lệch đã áp dụng `applied_correction_minutes`, chênh lệch đang chờ `pending_correction_minutes` và phút hiệu lực `effective_minutes`. Chênh lệch đang chờ gồm phiếu chờ duyệt hoặc chờ đối soát, chưa cộng vào hiệu lực.
+
+| Ví dụ | Gốc | Đã áp dụng | Đang chờ | Hiệu lực |
+| --- | ---: | ---: | ---: | ---: |
+| Giảm 120 phút, chờ đối soát | 480 | 0 | -120 | 480 |
+| Sau xác nhận chứng từ bù (kịch bản dự kiến) | 480 | -120 | 0 | 360 |
+
+Luồng nhận chứng từ bù thật chưa được triển khai.

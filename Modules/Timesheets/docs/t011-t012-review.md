@@ -13,7 +13,7 @@
 
 Các ca nằm trong [BillingAndCorrectionTest.php](../Tests/BillingAndCorrectionTest.php). Hóa đơn trong ca thử là mô phỏng. Chưa có luồng nhận chứng từ bù thật để chuyển phiếu sang applied. Phiếu hiện điều chỉnh số phút, cần chốt quy tắc khoảng giờ nếu muốn sửa mốc bắt đầu/kết thúc.
 
-Người dùng đã đồng ý phương án D05 trong T005. TV1 cần lưu bằng chứng rà soát T011 khi chốt bàn giao.
+Người dùng đã đồng ý 8 quy tắc T011 ngày 27/12/2026 và bổ sung mục 2. Thời lượng hiệu lực sau điều chỉnh phải lớn hơn 0. Dịch vụ kiểm tra khi gửi và khi duyệt. Xem [quy tắc đã đồng ý](corrections.md). Luồng chứng từ bù thực tế vẫn chờ Invoicing.
 
 Đối chiếu nhánh TV3 ghi nhận ba điểm phù hợp T005: quyền duyệt khác người gửi, giữ dòng gốc và chuyển phiếu đã có hóa đơn sang `reconciling`. Tham khảo [quy trình](corrections.md) và [hồ sơ bàn giao](tv3-week1-handover.md). Xác nhận chứng từ bù cần được lưu riêng khi Invoicing cung cấp luồng thật.
 

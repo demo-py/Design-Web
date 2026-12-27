@@ -49,3 +49,7 @@ AI hỗ trợ bổ sung ca điều chỉnh sau hóa đơn, rà soát báo cáo v
 ## TSH · T012 và T025
 
 AI hỗ trợ thêm điểm gửi Invoicing có kiểm tra quyền, thử lỗi và gửi lại. Docker đạt 46/46 trên SQLite, MySQL và PostgreSQL với HTTP giả lập. Người dùng xác nhận Vi Vi đã rà soát T025. Kết nối Invoicing thật và quyết định G0/G1 vẫn cần bằng chứng riêng.
+
+## TSH · T011 rà soát nghiệp vụ
+
+AI hỗ trợ ghi nhận người dùng đồng ý 8 quy tắc và sửa mục 2. Dịch vụ chặn thời lượng sau điều chỉnh bằng 0 hoặc âm khi gửi và duyệt. Báo cáo tách phút gốc, chênh lệch đã áp dụng, chờ và hiệu lực. Docker đạt 51/51 trên SQLite, MySQL và PostgreSQL.

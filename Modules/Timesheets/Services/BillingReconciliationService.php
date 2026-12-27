@@ -59,8 +59,8 @@ final class BillingReconciliationService
             $total += $other->minutes + DB::table('tsh_corrections')->where('entry_id', $other->entry_id)
                 ->where('status', 'applied')->sum('delta_minutes');
         }
-        if ($newMinutes < 0 || $total > 720) {
-            throw new RuntimeException('Thời lượng sau điều chỉnh ngoài giới hạn.');
+        if ($newMinutes <= 0 || $total > 720) {
+            throw new RuntimeException('Thời lượng sau điều chỉnh phải lớn hơn 0 và trong giới hạn.');
         }
     }
 
@@ -327,9 +327,16 @@ final class BillingReconciliationService
             ->where('l.company_ref', $company)->where('l.project_ref', $project)->where('s.period_id', $period)
             ->whereIn('l.status', ['approved', 'locked'])->select('l.*')->get();
         $internal = $billable = $confirmed = $reserved = $gap = $available = 0;
+        $original = $applied = $pendingCorrection = 0;
         foreach ($lines as $line) {
-            $minutes = $line->minutes + DB::table('tsh_corrections')->where('entry_id', $line->entry_id)
+            $delta = (int) DB::table('tsh_corrections')->where('entry_id', $line->entry_id)
                 ->where('status', 'applied')->sum('delta_minutes');
+            $pendingDelta = (int) DB::table('tsh_corrections')->where('entry_id', $line->entry_id)
+                ->whereIn('status', ['pending', 'reconciling'])->sum('delta_minutes');
+            $original += (int) $line->minutes;
+            $applied += $delta;
+            $pendingCorrection += $pendingDelta;
+            $minutes = $line->minutes + $delta;
             $line->billable ? $billable += $minutes : $internal += $minutes;
             $transferred = (int) DB::table('tsh_billing_lines')->where('submission_line_id', $line->id)
                 ->where('status', 'confirmed')->sum('minutes');
@@ -344,6 +351,8 @@ final class BillingReconciliationService
             }
         }
         return ['approved_minutes' => $internal + $billable, 'internal_approved_minutes' => $internal,
+            'original_minutes' => $original, 'applied_correction_minutes' => $applied,
+            'pending_correction_minutes' => $pendingCorrection, 'effective_minutes' => $internal + $billable,
             'billable_approved_minutes' => $billable, 'transferred_minutes' => $confirmed,
             'remaining_billable_minutes' => max(0, $billable - $confirmed),
             'reserved_minutes' => $reserved,
