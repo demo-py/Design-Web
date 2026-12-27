@@ -42,6 +42,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 ## Ghi nhận lần sử dụng tiếp theo
 
+| TSH · Phản hồi TV5 | AI hỗ trợ ghi nhận phản hồi TV5 về mục 8 T005 theo thông tin người dùng báo. | Chưa có liên kết phản hồi trực tiếp; G1 AI-02 vẫn chờ bằng chứng dữ liệu. |
+
 | TSH · Ghi nhận T005 | AI hỗ trợ ghi lại 8 lựa chọn thiết kế người dùng đồng ý ngày 27/12/2026. | 29 kiểm thử Python đạt. Xác nhận nguồn và G0/G1 vẫn chờ theo hồ sơ T005. |
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

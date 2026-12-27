@@ -29,6 +29,8 @@ Ngày 27/12/2026, người dùng trả lời “Tui đồng ý” với cả 8 p
 | 7 | TSH-AI-01-RQ-04 / TSH-AI-01-RQ-08 | AI-01 gợi ý tối đa 3 công việc còn quyền, có nguồn. Người dùng tự nhập hoặc xác nhận thời lượng. |
 | 8 | TSH-AI-02-RQ-04 / TSH-AI-02-RQ-08 | AI-02 sinh mô tả có nguồn, chặn thông tin mật và cần người có quyền duyệt trước khi gửi khách. |
 
+Ngày 27/12/2026, người dùng báo TV5 (Võ Hoàng Hải Yến) đã đồng ý mục 8 về AI-02. Đây là phản hồi được người dùng thuật lại. Chưa có liên kết phản hồi trực tiếp hoặc bằng chứng G1; TV5 vẫn cần cung cấp hồ sơ dữ liệu và rà soát chéo theo mục 3.
+
 | Mã | Lựa chọn đề xuất và căn cứ | Người chuẩn bị | Cần xác nhận |
 | --- | --- | --- | --- |
 | TSH-RQ-CORE-01 | Máy chủ chỉ cho ghi việc được phân công còn hiệu lực, đúng người và doanh nghiệp, phân biệt giờ tính phí và nội bộ. Chặn kỳ khóa và giờ trùng. Đề xuất tối đa 720 phút/ngày, ca qua ngày tính vào ngày bắt đầu. | TV2 | Employees và Project xác nhận ánh xạ tài khoản, quyền thu hồi. Chủ nghiệp vụ chốt múi giờ, giới hạn ngày và quyền mở kỳ. |
