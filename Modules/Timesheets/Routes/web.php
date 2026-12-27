@@ -24,6 +24,8 @@ Route::prefix('modules/timesheets')->name('modules.timesheets.')
             ->whereNumber('correction')->name('corrections.reject');
         Route::get('/companies/{company}/projects/{project}/periods/{period}/report', [BillingCorrectionController::class, 'report'])
             ->whereNumber('period')->name('report');
+        Route::post('/companies/{company}/projects/{project}/billing-batches/{batch}/send', [BillingCorrectionController::class, 'sendBatch'])
+            ->whereNumber('batch')->name('billing-batches.send');
     });
 
 // Keep the training workflow separate from the personal time entries above.

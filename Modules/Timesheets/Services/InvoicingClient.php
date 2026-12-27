@@ -4,7 +4,6 @@ namespace Modules\Timesheets\Services;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
-use RuntimeException;
 
 final class InvoicingClient
 {
@@ -25,7 +24,7 @@ final class InvoicingClient
         if (($config['enabled'] ?? false) !== true || !$url || ($url['scheme'] ?? '') !== 'https'
             || empty($url['host']) || isset($url['user']) || isset($url['pass']) || isset($url['fragment'])
             || !is_string($token) || trim($token) === '') {
-            throw new RuntimeException('Kết nối Invoicing chưa được cấu hình HTTPS và token hợp lệ.');
+            throw new InvoicingException('Kết nối Invoicing chưa được cấu hình HTTPS và token hợp lệ.', 503);
         }
 
         $payload = $batch;
@@ -38,15 +37,15 @@ final class InvoicingClient
                 ->post($endpoint, $payload);
         } catch (ConnectionException) {
             // The remote side may have received the request. Keep the same batch and key.
-            throw new RuntimeException('Mất kết nối Invoicing. Đợt vẫn chờ đối soát; tra cứu hoặc gửi lại cùng request_id.');
+            throw new InvoicingException('Mất kết nối Invoicing. Đợt vẫn chờ đối soát; tra cứu hoặc gửi lại cùng request_id.', 502);
         }
         if (!$response->successful()) {
-            throw new RuntimeException('Invoicing trả HTTP '.$response->status().'. Đợt vẫn chờ đối soát.');
+            throw new InvoicingException('Invoicing trả HTTP '.$response->status().'. Đợt vẫn chờ đối soát.', 502);
         }
         $ack = $response->json();
         if (!is_array($ack) || ($ack['request_id'] ?? null) !== $batch['request_id']
             || ($ack['company_ref'] ?? null) !== $company || ($ack['project_ref'] ?? null) !== $project) {
-            throw new RuntimeException('Phản hồi Invoicing không khớp đợt. Đợt vẫn chờ đối soát.');
+            throw new InvoicingException('Phản hồi Invoicing không khớp đợt. Đợt vẫn chờ đối soát.', 502);
         }
         if (($ack['status'] ?? null) === 'pending_confirmation') {
             return ['status' => 'pending_confirmation'];
@@ -54,7 +53,7 @@ final class InvoicingClient
         $invoice = $ack['invoice_ref'] ?? null;
         if (($ack['status'] ?? null) !== 'confirmed' || !is_string($invoice)
             || trim($invoice) === '' || mb_strlen($invoice) > 100) {
-            throw new RuntimeException('Thiếu xác nhận hóa đơn hợp lệ. Đợt vẫn chờ đối soát.');
+            throw new InvoicingException('Thiếu xác nhận hóa đơn hợp lệ. Đợt vẫn chờ đối soát.', 502);
         }
         $this->billing->confirmBatch($company, $project, $batchId, $actor, $invoice);
         return ['status' => 'confirmed', 'invoice_ref' => $invoice];

@@ -31,6 +31,8 @@ Người dùng đã đồng ý phương án D05 trong T005. TV1 cần lưu bằn
 
 Payload HTTP đề xuất có mã allocation, dòng nộp, dòng giờ và phiên bản nguồn. Các trường bổ sung cần đối chiếu với endpoint thật. Kiểm thử HTTP hiện dùng phản hồi giả lập. Chưa xác minh tích hợp hai phân hệ trong môi trường thật.
 
+Đã bổ sung điểm gửi có xác thực cho đợt đã lưu. Quyền xuất và đối soát được kiểm tra phía máy chủ. Ca thử kiểm tra từ chối sai quyền, lỗi cấu hình, lỗi bên nhận và gửi lại. T012 tuần 1 ghi nhận hợp đồng theo xác nhận của người dùng. Kết nối thật thuộc phần tích hợp tiếp theo.
+
 ## Bàn giao
 
 Chạy `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php` từ ERP.Core thử nghiệm. Dùng `Tests/docker/test-tv3.ps1 -Framework <đường-dẫn-ERP.Core>` để chạy MySQL và PostgreSQL. Lưu kết quả cùng xác nhận của TV1 và chủ Invoicing trong hồ sơ bàn giao.

@@ -124,9 +124,10 @@ config(['timesheets_invoicing' => ['enabled' => true, 'endpoint' => 'https://inv
     'token' => 'test-only-token', 'timeout_seconds' => 5]]);
 $mode = 'mismatch';
 $calls = [];
-Http::fake(function ($httpRequest) use (&$mode, &$calls) {
+$invoiceRef = 'INV8';
+Http::fake(function ($httpRequest) use (&$mode, &$calls, &$invoiceRef) {
     $body = json_decode($httpRequest->body(), true, 512, JSON_THROW_ON_ERROR);
-    $calls[] = ['body' => $body, 'idempotency' => $httpRequest->hasHeader('Idempotency-Key', $body['request_id']),
+    $calls[] = ['body' => $body, 'url' => $httpRequest->url(), 'idempotency' => $httpRequest->hasHeader('Idempotency-Key', $body['request_id']),
         'auth' => $httpRequest->hasHeader('Authorization', 'Bearer test-only-token')];
     if ($mode === 'timeout') {
         throw new \Illuminate\Http\Client\ConnectionException('Simulated timeout');
@@ -135,7 +136,7 @@ Http::fake(function ($httpRequest) use (&$mode, &$calls) {
         return Http::response([], 503);
     }
     $ack = ['request_id' => $body['request_id'], 'company_ref' => $body['company_ref'],
-        'project_ref' => $body['project_ref'], 'status' => 'confirmed', 'invoice_ref' => 'INV8'];
+        'project_ref' => $body['project_ref'], 'status' => 'confirmed', 'invoice_ref' => $invoiceRef];
     if ($mode === 'mismatch') {
         $ack['request_id'] = 'wrong';
     } elseif ($mode === 'pending') {
@@ -234,7 +235,31 @@ DB::table('tsh_submission_lines')->insert([
     'project_ref' => 'P1', 'minutes' => 480, 'billable' => true, 'status' => 'approved',
 ]);
 $eightBatch = $service->handoffBillableHours((string) Str::uuid(), 'C1', 'P1', $period, $reviewer->id, [$eight], $contract);
-$service->confirmBatch('C1', 'P1', $eightBatch['batch_id'], $reviewer->id, 'INV-T011');
+$sendPath = "/companies/C1/projects/P1/billing-batches/{$eightBatch['batch_id']}/send";
+$before = count($calls);
+check(billingVisit(null, 'POST', $sendPath)->getStatusCode() === 401, 'T012 send requires authentication');
+check(billingVisit($owner, 'POST', $sendPath)->getStatusCode() === 403 && count($calls) === $before,
+    'T012 unauthorized sender cannot call Invoicing');
+check(billingVisit($reviewer, 'POST', str_replace('/P1/', '/P2/', $sendPath))->getStatusCode() === 403
+    && count($calls) === $before, 'T012 cross-project send blocked');
+config(['timesheets_invoicing.enabled' => false]);
+check(billingVisit($reviewer, 'POST', $sendPath)->getStatusCode() === 503 && count($calls) === $before,
+    'T012 disabled integration returns 503 without sending');
+config(['timesheets_invoicing.enabled' => true]);
+$mode = 'unavailable';
+check(billingVisit($reviewer, 'POST', $sendPath)->getStatusCode() === 502
+    && DB::table('tsh_billing_batches')->find($eightBatch['batch_id'])->status === 'pending_confirmation',
+    'T012 upstream failure returns 502 and keeps reservation');
+$mode = 'confirmed';
+$invoiceRef = 'INV-T011';
+$sent = billingVisit($reviewer, 'POST', $sendPath, ['endpoint' => 'https://ignored.example.test']);
+check($sent->getStatusCode() === 200 && $sent->getData(true)['invoice_ref'] === 'INV-T011',
+    'T012 authenticated route confirms stored batch via client');
+check($calls[array_key_last($calls)]['url'] === 'https://invoicing.example.test/batches',
+    'T012 ignores endpoint supplied by caller');
+$before = count($calls);
+check(billingVisit($reviewer, 'POST', $sendPath)->getStatusCode() === 200 && count($calls) === $before,
+    'T012 repeated route call does not resend confirmed batch');
 $eightCorrection = $service->requestCorrection('C1', $eight, 3, $owner->id, -120, 'Đối chiếu lại giờ', (string) Str::uuid());
 $decision = $service->approveCorrection('C1', $eightCorrection['id'], $reviewer->id, 1);
 check($decision['status'] === 'reconciling' && $decision['invoice_ref'] === 'INV-T011'

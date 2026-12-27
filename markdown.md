@@ -25,7 +25,7 @@ Xem [kết quả rà soát nội bộ mới](docs/timesheets/tv1-review-week1.md
 | Huỳnh Lục Hoài Bảo | T009 | TSH-MF-02 / TSH-RQ-CORE-02 | Tuần 1 · Ngày 4 | 100% | Hoàn thành | [Chính sách thời gian](Modules/Timesheets/Services/TimePolicy.php), [migration timer](Modules/Timesheets/Database/Migrations/2026_12_23_000002_create_tsh_timer_runs.php) |
 | Huỳnh Lục Hoài Bảo | T010 | TSH-AC-01 / TSH-AC-02 | Tuần 1 · Ngày 5 | 100% | Hoàn thành | [Dữ liệu thử](Modules/Timesheets/Tests/fixtures/week.php), TV1 còn cần xác nhận bàn giao |
 | Phan Trần Vi Vi | T011 | TSH-MF-04 / TSH-RQ-CORE-04 | Tuần 1 · Ngày 1 | 0% | Chờ rà soát | [Thiết kế điều chỉnh](Modules/Timesheets/docs/corrections.md), TV1 đã đối chiếu nội bộ, chờ xác nhận chứng từ bù |
-| Phan Trần Vi Vi | T012 | TSH-MF-05 / TSH-RQ-CORE-05 | Tuần 1 · Ngày 2 | 0% | Chờ rà soát | [Hợp đồng Invoicing](Modules/Timesheets/docs/invoicing-contract.md), chờ xác nhận liên phân hệ |
+| Phan Trần Vi Vi | T012 | TSH-MF-05 / TSH-RQ-CORE-05 | Tuần 1 · Ngày 2 | 100% | Hoàn thành | [Hợp đồng Invoicing](Modules/Timesheets/docs/invoicing-contract.md), người dùng xác nhận hợp đồng; API thật chờ tích hợp |
 | Phan Trần Vi Vi | T013 | TSH-RQ-CORE-04 | Tuần 1 · Ngày 3 | 100% | Hoàn thành | [Migration](Modules/Timesheets/Database/Migrations) |
 | Phan Trần Vi Vi | T014 | TSH-RQ-CORE-05 | Tuần 1 · Ngày 4 | 100% | Hoàn thành | [Migration](Modules/Timesheets/Database/Migrations) |
 | Phan Trần Vi Vi | T015 | TSH-MF-03 / TSH-MF-05 / TSH-AC-03 / TSH-AC-05 | Tuần 1 · Ngày 5 | 0% | Chờ rà soát | [Báo cáo mẫu](Modules/Timesheets/docs/report-sample.md), TV1 đã kiểm tra công thức, chờ TV5 rà soát quyền xuất |
@@ -38,7 +38,7 @@ Xem [kết quả rà soát nội bộ mới](docs/timesheets/tv1-review-week1.md
 | Võ Hoàng Hải Yến | T022 | TSH-AI-02-RQ-02 / TSH-AI-02-RQ-06 / TSH-AI-02-RQ-07 | Tuần 1 · Ngày 2 | 0% | Chờ rà soát | [Đề cương](Modules/Timesheets/experiment_protocol.md), chờ xác nhận |
 | Võ Hoàng Hải Yến | T023 | TSH-AI-02-RQ-01 / TSH-AI-02-RQ-05 | Tuần 1 · Ngày 3 | 100% | Hoàn thành | [Hướng dẫn nhãn](Modules/Timesheets/AI/AI-02/labeling_guide.md) |
 | Võ Hoàng Hải Yến | T024 | TSH-AI-02-RQ-03 | Tuần 1 · Ngày 4 | 0% | Chờ rà soát | [Công cụ kiểm kê](Modules/Timesheets/AI/README.md), chờ dữ liệu thật |
-| Võ Hoàng Hải Yến | T025 | TSH-AI-02-RQ-06 / TSH-AI-02-RQ-07 / TSH-AI-02-RQ-09 / TSH-AI-02-RQ-10 | Tuần 1 · Ngày 5 | 0% | Chờ rà soát | [Đề cương](Modules/Timesheets/experiment_protocol.md), chờ rà soát chéo |
+| Võ Hoàng Hải Yến | T025 | TSH-AI-02-RQ-06 / TSH-AI-02-RQ-07 / TSH-AI-02-RQ-09 / TSH-AI-02-RQ-10 | Tuần 1 · Ngày 5 | 100% | Hoàn thành | [Rà soát chéo](Modules/Timesheets/docs/tv3-ai02-cross-review.md), người dùng xác nhận Vi Vi đã rà soát |
 
 ## Tổng hợp tuần 1
 
@@ -46,11 +46,11 @@ Xem [kết quả rà soát nội bộ mới](docs/timesheets/tv1-review-week1.md
 | --- | ---: | --- |
 | Ngô Kha Tuấn Tú | 80% · 4/5 | T005 | TSH-RQ-CORE-01 / TSH-RQ-CORE-02 / TSH-RQ-CORE-03 / TSH-RQ-CORE-04 / TSH-RQ-CORE-05 / TSH-AI-01-RQ-04 / TSH-AI-01-RQ-08 / TSH-AI-02-RQ-04 / TSH-AI-02-RQ-08 |
 | Huỳnh Lục Hoài Bảo | 80% · 4/5 | T007 | TSH-MF-01 / TSH-MF-03 / TSH-MF-05 / TSH-RQ-CORE-01 / TSH-RQ-CORE-03 / TSH-RQ-CORE-05 |
-| Phan Trần Vi Vi | 40% · 2/5 | T011, T012, T015 |
+| Phan Trần Vi Vi | 60% · 3/5 | T011, T015 |
 | Nguyễn Tường Văn | 0% · 0/5 | T016–T020 |
-| Võ Hoàng Hải Yến | 20% · 1/5 | T021, T022, T024, T025 |
+| Võ Hoàng Hải Yến | 40% · 2/5 | T021, T022, T024 |
 
-**Cả nhóm** — 11/25 đầu việc có sản phẩm bàn giao (44%).
+**Cả nhóm** — 13/25 đầu việc có sản phẩm bàn giao (52%).
 
 Tính trung bình cộng phần trăm các nhiệm vụ của mỗi thành viên khi các nhiệm vụ có trọng số bằng nhau. Nếu nhóm dùng trọng số khác nhau, thống nhất trọng số trước khi tổng hợp.
 
@@ -64,4 +64,4 @@ Tính trung bình cộng phần trăm các nhiệm vụ của mỗi thành viên
 
 ## Cập nhật bàn giao TV3
 
-[Hồ sơ TV3](Modules/Timesheets/docs/tv3-week1-handover.md) ghi các thay đổi T011–T015 và kết quả kiểm thử 28/28 trên SQLite, MySQL và PostgreSQL. Người dùng báo đã xác nhận hợp đồng T012 với Invoicing. Bằng chứng xác nhận và kiểm thử kết nối thật còn chờ bổ sung. Bảng tiến độ trên giữ mốc bàn giao đã xác minh trước đó.
+[Hồ sơ TV3](Modules/Timesheets/docs/tv3-week1-handover.md) ghi các thay đổi T011–T015. API gửi đợt T012 đã có kiểm thử với Invoicing giả lập. Kết nối thật còn chờ cấu hình và đối chiếu hợp đồng. T025 ghi nhận người dùng xác nhận Vi Vi đã rà soát chéo. G0/G1 và dữ liệu AI-02 được theo dõi riêng.

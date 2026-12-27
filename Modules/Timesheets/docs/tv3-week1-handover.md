@@ -18,7 +18,7 @@ Xem [kết quả rà soát kỹ thuật AI-02 của TV5](tv3-ai02-cross-review.m
 
 `Tests/BillingAndCorrectionTest.php` kiểm tra dịch vụ và HTTP trên cơ sở dữ liệu cách ly. Chạy từ ERP.Core bằng `php Modules/Timesheets/Tests/BillingAndCorrectionTest.php`. Lệnh `Tests/docker/test-tv3.ps1` chạy lại trên MySQL 8.4 và PostgreSQL 16 với tham số `-Framework` trỏ tới ERP.Core thử nghiệm. Không gọi hệ thống Invoicing thật.
 
-Lượt kiểm tra bản làm việc đạt 38/38 trên SQLite, MySQL và PostgreSQL. Kiểm tra HTTP Invoicing dùng phản hồi giả lập.
+Lượt kiểm tra bản làm việc đạt 46/46 trên SQLite, MySQL và PostgreSQL. Kiểm tra HTTP Invoicing dùng phản hồi giả lập.
 
 ## API nội bộ
 
@@ -30,11 +30,12 @@ Các đường dẫn dưới `/modules/timesheets` cần đăng nhập và quy�
 | POST | `/companies/{company}/corrections/{correction}/approve` | `version` |
 | POST | `/companies/{company}/corrections/{correction}/reject` | `version`, `reason` |
 | GET | `/companies/{company}/projects/{project}/periods/{period}/report` | Số liệu tổng hợp theo kỳ |
+| POST | `/companies/{company}/projects/{project}/billing-batches/{batch}/send` | Gửi đợt đã lưu qua InvoicingClient khi được cấu hình |
 
-Các POST dùng phiên đăng nhập và CSRF của Laravel. Điểm bàn giao và xác nhận hóa đơn hiện là hàm dịch vụ cho kiểm thử hợp đồng.
+Các POST dùng phiên đăng nhập và CSRF của Laravel. Tạo đợt và chốt đơn giá qua dịch vụ phía máy chủ. Điểm gửi kiểm tra quyền export và reconcile theo doanh nghiệp, dự án.
 
 ## Việc cần xác nhận
 
 - TV1 rà soát các lựa chọn nghiệp vụ và bằng chứng. TV5 rà soát quyền xuất và nội dung mô tả gửi khách.
-- Người dùng báo chủ Invoicing đã xác nhận. Cần đính kèm phiên bản hợp đồng, người xác nhận và ngày, gồm nguồn đơn giá, chứng từ bù và phản hồi đối soát. Chưa có bằng chứng tích hợp API thật.
+- Người dùng báo chủ Invoicing đã xác nhận hợp đồng. Cần lưu biên bản nếu có. Tích hợp API thật và chứng từ bù vẫn chờ endpoint, thông tin xác thực và hợp đồng phía Invoicing.
 - Các kiểm thử hợp đồng đạt chưa thay thế nghiệm thu tích hợp thực tế. TV3 cập nhật liên kết bằng chứng khi có xác nhận.

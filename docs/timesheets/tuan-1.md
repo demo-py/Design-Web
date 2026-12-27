@@ -2,6 +2,8 @@
 
 Phần bên dưới lưu mốc tiến độ ban đầu. Xem [báo cáo rà soát mới](tv1-review-week1.md) và [bảng thành viên](../../markdown.md) để đối chiếu mã chính thức của thầy, kết quả TV3 và các xác nhận còn thiếu.
 
+Cập nhật 27/12/2026 theo thông tin nhóm. T025 đã được người dùng xác nhận Vi Vi rà soát chéo, xem [biên bản](../../Modules/Timesheets/docs/tv3-ai02-cross-review.md). T012 hoàn thành hợp đồng tuần 1 theo xác nhận của người dùng, có API gửi đợt và kiểm thử giả lập. Kết nối Invoicing thật còn chờ tích hợp. Bảng mốc ban đầu bên dưới được giữ để theo dõi lịch sử.
+
 ## Tiến độ G0–G1 trên feat/timesheets-week1
 
 **11/25 đầu việc có đủ sản phẩm để bàn giao (44%).** Mỗi mã tính một lần, không cộng điểm cho phần làm dở. T001 đã qua kiểm thử Docker trên hai hệ quản trị, nâng tiến độ từ 10/25 lên 11/25. T010 được tính khi bộ mẫu và hướng dẫn đã có trên nhánh dùng chung, chưa có biên bản TV1 chạy lại. T009 xét thiết kế lưu và ràng buộc, chưa xét màn hình timer. Cả 14 mã T002–T015 đã có phần kỹ thuật hoặc thiết kế. Năm mã trong đó còn chờ người liên quan xác nhận.

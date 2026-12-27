@@ -45,3 +45,7 @@ AI hỗ trợ viết client HTTPS, cấu hình mặc định tắt, cập nhật
 ## TSH · TV3 rà soát T011–T015 và T025
 
 AI hỗ trợ bổ sung ca điều chỉnh sau hóa đơn, rà soát báo cáo và đối chiếu hồ sơ AI-02 của TV5. Docker đạt 38/38 trên SQLite, MySQL và PostgreSQL. Chưa xác minh Invoicing thật, dữ liệu riêng của TV5 hoặc chữ ký xác nhận.
+
+## TSH · T012 và T025
+
+AI hỗ trợ thêm điểm gửi Invoicing có kiểm tra quyền, thử lỗi và gửi lại. Docker đạt 46/46 trên SQLite, MySQL và PostgreSQL với HTTP giả lập. Người dùng xác nhận Vi Vi đã rà soát T025. Kết nối Invoicing thật và quyết định G0/G1 vẫn cần bằng chứng riêng.

@@ -2,7 +2,7 @@
 
 **Phụ trách** Phan Trần Vi Vi (TV3). **Đối tượng** hồ sơ TV5 tại
 [4246a7c](https://github.com/demo-py/Design-Web/commit/4246a7c).
-**Kết quả** hồ sơ chuẩn bị có thể dùng để tiếp tục rà soát; còn các điểm cần làm rõ trước khi chốt G0/G1.
+**Kết quả T025** người dùng xác nhận TV3 đã rà soát chéo ngày 27/12/2026. Hồ sơ chuẩn bị có thể dùng để tiếp tục rà soát; còn các điểm cần làm rõ trước khi chốt G0/G1.
 
 ## Kết quả đối chiếu
 
@@ -16,4 +16,4 @@
 
 ## Phạm vi xác minh
 
-Đã đọc tài liệu và chạy 8 kiểm thử Python của nhánh TV5 trong lượt rà soát có AI hỗ trợ. Kết quả công cụ không xác minh được dữ liệu thô, giấy phép hay chữ ký của TV3. Báo cáo TV5 ghi đã rà soát trên PR, nhưng API GitHub chưa hiển thị PR cho nhánh AI-02 tại thời điểm kiểm tra. TV3 cần đối chiếu và xác nhận kết quả. Cần liên kết quyết định và bằng chứng rà soát thực tế trước khi ghi hoàn thành T025 hoặc chốt G0.
+Đã đọc tài liệu và chạy 8 kiểm thử Python của nhánh TV5 trong lượt rà soát có AI hỗ trợ. Người dùng xác nhận Vi Vi đã xác nhận T025 trong cuộc trao đổi ngày 27/12/2026. Kết quả công cụ chưa xác minh được dữ liệu thô và giấy phép. Liên kết biên bản rà soát hoặc quyết định G0 chưa có trong hồ sơ. Xác nhận T025 ở phạm vi rà soát tài liệu; các nhận xét còn mở trong bảng vẫn cần xử lý trước khi chốt G0/G1.
