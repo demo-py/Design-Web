@@ -47,6 +47,10 @@ final class DraftEntries
             $assignment = $this->assignments($user, $day)->where('id', $data['assignment_id'])
                 ->lockForUpdate()->first();
             abort_unless($assignment, 403, 'Bạn không được ghi giờ cho công việc này.');
+            $projection = app(SourceBridge::class)->projection($assignment->company_ref);
+            if ($projection !== null) {
+                abort_unless(in_array((int) $assignment->id, $projection->assignmentIds($assignment->company_ref), true), 403);
+            }
 
             $fields = [
                 'user_id' => $user,

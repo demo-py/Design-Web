@@ -6,6 +6,7 @@ use Modules\Timesheets\Http\Controllers\EntryController;
 use Modules\Timesheets\Http\Controllers\ApproveLineController;
 use Modules\Timesheets\Http\Controllers\AssetController;
 use Modules\Timesheets\Http\Controllers\BillingCorrectionController;
+use Modules\Timesheets\Http\Controllers\SourceEventController;
 
 // ERP.Core wraps these routes in web and module.active:Timesheets.
 Route::prefix('modules/timesheets')->name('modules.timesheets.')
@@ -14,6 +15,7 @@ Route::prefix('modules/timesheets')->name('modules.timesheets.')
         Route::get('/assets/{file}', AssetController::class)
             ->whereIn('file', ['timesheets.css', 'timesheets.js'])->name('assets.show');
         Route::post('/entries', [EntryController::class, 'store'])->name('entries.store');
+        Route::post('/sources/{source}/{company}/events', SourceEventController::class)->name('sources.events');
         Route::post('/submission-lines/{line}/approve', ApproveLineController::class)
             ->whereNumber('line')->name('approve');
         Route::post('/companies/{company}/entries/{entry}/corrections', [BillingCorrectionController::class, 'requestCorrection'])

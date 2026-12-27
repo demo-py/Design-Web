@@ -1,5 +1,13 @@
 # Hợp đồng tích hợp T007 và T012
 
+## Cầu nối T007 trong Timesheets
+
+[SourceBridge](../Services/SourceBridge.php) tiếp nhận sự kiện qua `POST /modules/timesheets/sources/{source}/{company}/events`. Tuyến dùng đăng nhập, quyền `access Timesheets` và quyền riêng `sync Timesheets {source} {company}` trên máy chủ. Chỉ cấp quyền đồng bộ cho tài khoản tích hợp được quản trị xác minh. Tuyến web yêu cầu CSRF theo middleware của ERP.Core.
+
+Sau khi chạy migration, gửi lần lượt Employees (nhân viên), Project (phân công và quản lý), Planning (lịch công bố). Mỗi sự kiện theo hợp đồng bên dưới và bắt đầu phiên bản 1 cho mỗi khóa nguồn. Gửi lại cùng sự kiện trả `duplicate`; xung đột hoặc thiếu phiên bản cần đối soát. Trạng thái và ánh xạ phân công được lưu trong giao dịch. Khi một doanh nghiệp bắt đầu đồng bộ, việc ghi giờ và duyệt chỉ dùng phân công đã nhập; duyệt còn cần quyền dự án và quản lý còn hiệu lực trong dữ liệu nguồn.
+
+Đây là đầu nhận phía Timesheets. ERP.Core hiện chỉ có tuyến thực hành cho ba nguồn. Cần chủ nguồn xác nhận hợp đồng, cấp quyền và triển khai bên gửi sự kiện thật. Lịch đã được lưu và có hàm đối chiếu, chưa nối vào luồng nộp bảng giờ. Chưa bật hoặc xác minh kết nối liên phân hệ thật. Chạy `php Modules/Timesheets/Tests/SourceBridgeTest.php` trong ERP.Core thử riêng để kiểm tra cầu nối.
+
 Trạng thái đề xuất v1. TV2 đối chiếu ba nguồn nhân sự và công việc. TV3 đối chiếu hóa đơn. Chưa có xác nhận của các chủ phân hệ. Các tên sự kiện dưới đây là đề xuất nội bộ. Không suy ra có API bên ngoài đang hoạt động.
 
 ## Quy ước chung

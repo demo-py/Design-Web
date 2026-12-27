@@ -5,6 +5,7 @@ namespace Modules\Timesheets\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Modules\Timesheets\Services\SourceBridge;
 
 final class ApproveLineController
 {
@@ -37,6 +38,11 @@ final class ApproveLineController
             abort_unless($assignment && $assignment->active && $assignment->user_id === $entry->user_id
                 && $assignment->company_ref === $item->company_ref && $assignment->project_ref === $item->project_ref
                 && $assignment->valid_from <= $entry->work_date && $assignment->valid_until >= $entry->work_date, 403);
+            $projection = app(SourceBridge::class)->projection($item->company_ref);
+            if ($projection !== null) {
+                abort_unless(in_array((int) $assignment->id, $projection->assignmentIds($item->company_ref), true)
+                    && $projection->canApprove($item->company_ref, (int) $actor->id, $item->project_ref, $entry->work_date), 403);
+            }
             $period = DB::table('tsh_periods')->lockForUpdate()->find($batch->period_id);
             abort_unless($period && $period->company_ref === $item->company_ref
                 && $period->id === $entry->period_id && $period->version === $batch->period_version

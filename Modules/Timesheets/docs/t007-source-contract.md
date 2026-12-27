@@ -24,3 +24,9 @@ Phụ trách rà soát tuần 1 là TV2 · Huỳnh Lục Hoài Bảo. Nhóm đã
 - Khóa định danh, phiên bản hợp đồng, người xác nhận và bằng chứng kiểm thử của từng nguồn.
 
 Các quyết định nghiệp vụ còn mở được theo dõi tại [T005](../../../docs/timesheets/T005-decisions.md). Không dùng kết quả mô phỏng làm bằng chứng kết nối thật.
+
+## Cầu nối phía Timesheets
+
+[SourceBridge](../Services/SourceBridge.php) lưu trạng thái nguồn và ánh xạ phân công trong giao dịch. [Tuyến nhận sự kiện](../Http/Controllers/SourceEventController.php) kiểm tra quyền theo nguồn và doanh nghiệp. [Bộ thử](../Tests/SourceBridgeTest.php) kiểm tra gửi lặp, sai nguồn, lịch và thu hồi. Xem [hướng dẫn đồng bộ](integrations.md).
+
+Đây là đầu nhận phía Timesheets. Cần bên Employees, Project và Planning gửi sự kiện đã xác thực và kiểm thử liên phân hệ thực tế. Đối chiếu lịch chưa được nối vào luồng nộp giờ.
