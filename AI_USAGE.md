@@ -38,6 +38,8 @@ Tài liệu ghi lại các lần dùng AI để hỗ trợ dự án Design-Web. 
 
 | TSH · Kiểm chứng T005/T007 | AI hỗ trợ thêm kiểm tra hồ sơ quyết định và hợp đồng tham chiếu ngoại tuyến. | 29/29 kiểm thử Python, 51/51 và 19/19 trên Docker cách ly. Cổng phê duyệt trả 2 vì còn chờ xác nhận chủ nguồn và G0/G1. |
 
+| TSH · Mã yêu cầu T005 | AI hỗ trợ đối chiếu đề xuất nghiệp vụ với mã trong đặc tả Timesheets của thầy và cập nhật công cụ kiểm tra. | Rà soát mã yêu cầu và chạy lại kiểm thử hồ sơ. Các lựa chọn chính sách vẫn chờ xác nhận. |
+
 ## Ghi nhận lần sử dụng tiếp theo
 
 Thêm một dòng vào bảng trên cho mỗi thay đổi có sử dụng AI. Ghi rõ phần cần người phụ trách kiểm tra nếu chưa thể xác minh kết quả. Tránh đưa mật khẩu, dữ liệu cá nhân và nội dung nội bộ vào nhật ký.

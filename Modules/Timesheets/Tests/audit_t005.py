@@ -7,7 +7,9 @@ import sys
 
 
 REGISTER = Path(__file__).resolve().parents[3] / "docs" / "timesheets" / "T005-decisions.md"
-DECISIONS = {f"D{i:02}" for i in range(1, 9)}
+DECISIONS = {f"TSH-RQ-CORE-{i:02}" for i in range(1, 6)} | {
+    "TSH-AI-01-RQ-04", "TSH-AI-02-RQ-04",
+}
 GATES = {"G0 AI-01", "G0 AI-02", "G1 AI-01", "G1 AI-02"}
 
 
@@ -24,10 +26,9 @@ def inspect_record(text):
             raise ValueError(f"Missing or duplicate section {prefix}")
         return matches[0]
 
-    proposals = [r[0].split(" · ")[0] for r in table_rows(section("1. "))
-                 if re.fullmatch(r"D\d{2} · .+", r[0])]
+    proposals = [r[0] for r in table_rows(section("1. ")) if r[0] in DECISIONS]
     if len(proposals) != len(DECISIONS) or set(proposals) != DECISIONS:
-        raise ValueError("Decision proposals must cover D01–D08 once")
+        raise ValueError("Decision proposals must cover each teacher requirement code once")
     flows = [r[0] for r in table_rows(section("2. ")) if re.fullmatch(r"MF-\d{2}", r[0])]
     if len(flows) != 7 or set(flows) != {f"MF-{i:02}" for i in range(1, 8)}:
         raise ValueError("Acceptance matrix must cover MF-01–MF-07 once")
